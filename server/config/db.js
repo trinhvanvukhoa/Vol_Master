@@ -1,17 +1,28 @@
 const mysql = require('mysql2/promise');
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 3306,
+const poolConfig = {
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'vocabmaster',
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4'
-});
+};
+
+if (process.env.DB_SOCKET_PATH) {
+  poolConfig.socketPath = process.env.DB_SOCKET_PATH;
+} else if (process.platform === 'darwin' && fs.existsSync('/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock')) {
+  console.log('💡 macOS: Auto-routing database connection via XAMPP socketPath');
+  poolConfig.socketPath = '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock';
+} else {
+  poolConfig.host = process.env.DB_HOST || 'localhost';
+  poolConfig.port = process.env.DB_PORT || 3306;
+}
+
+const pool = mysql.createPool(poolConfig);
 
 const DEFAULT_RETRIES = Number(process.env.DB_CONNECT_RETRIES) || 15;
 const DEFAULT_DELAY_MS = Number(process.env.DB_CONNECT_DELAY_MS) || 2000;

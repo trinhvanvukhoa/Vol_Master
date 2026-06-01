@@ -1,0 +1,40 @@
+<!-- Shared header (navbar) using project's main.css classes -->
+<nav class="navbar">
+  <div style="display: flex; align-items: center; gap: 32px;">
+    <a href="topics.html" class="navbar-brand">
+      <div class="brand-icon"><i class="ph-fill ph-books"></i></div>
+      Vocab<span>Master</span>
+    </a>
+
+    <div class="navbar-actions" style="gap: 8px;">
+      <a href="index.html" class="btn btn-ghost btn-sm" style="border: none; background: none; color: var(--text-muted); padding: 6px 12px;">Trang chủ</a>
+      <a href="topics.html" class="btn btn-ghost btn-sm" style="border: none; background: none; color: var(--text-muted); padding: 6px 12px; font-weight:700;">Thư viện</a>
+      <a href="quiz.html" class="btn btn-ghost btn-sm" style="border: none; background: none; color: var(--text-muted); padding: 6px 12px;">Kiểm tra</a>
+    </div>
+  </div>
+
+  <div class="navbar-actions">
+    <button class="btn-icon" id="darkToggle" title="Giao diện tối"><i class="ph ph-moon"></i></button>
+
+    <div style="position:relative">
+      <button id="notifBtn" class="btn-icon" title="Thông báo tiến độ">
+        <i class="ph ph-bell"></i>
+        <span id="notifBadge" style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:99px;padding:3px 6px;font-size:.65rem;display:none">0</span>
+      </button>
+      <div id="notifDropdown" class="dropdown" style="right:0;left:auto;width:260px;">
+        <div style="padding:10px;font-weight:700;border-bottom:1px solid var(--border)">Thông báo tiến độ</div>
+        <div id="notifList" style="max-height:220px;overflow:auto"></div>
+        <div style="padding:8px;border-top:1px solid var(--border);text-align:center"><a href="topics.html">Xem tất cả chủ đề</a></div>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <button class="avatar-btn" id="avatarBtn"><i class="ph ph-user"></i></button>
+      <div class="dropdown" id="userDropdown">
+        <a href="profile.html"><i class="ph ph-user-circle"></i> Hồ sơ của tôi</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" onclick="logout()" style="color:var(--red)"><i class="ph ph-sign-out"></i> Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -7,11 +7,11 @@
 <!-- Professional Icons (Phosphor Icons) -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <style>
-.study-wrap{max-width:760px;margin:0 auto;padding:32px 20px}
+.study-wrap{max-width:760px;margin:0 auto;padding:0 20px 8px 20px}
 
 /* Large screen (1440px+) */
 @media (min-width: 1440px) {
-  .study-wrap { max-width: 960px; padding: 48px 32px; }
+  .study-wrap { max-width: 960px; padding: 0 32px 12px 32px; }
   .flashcard-scene { height: 480px; }
   .card-word { font-size: 3.8rem; }
   .card-ipa { font-size: 1.3rem; }
@@ -26,7 +26,7 @@
 
 /* Extra large screen (1920px+ / 24-inch) */
 @media (min-width: 1920px) {
-  .study-wrap { max-width: 1200px; padding: 64px 48px; }
+  .study-wrap { max-width: 1200px; padding: 0 48px 16px 48px; }
   .flashcard-scene { height: 560px; }
   .card-word { font-size: 4.5rem; }
   .card-ipa { font-size: 1.5rem; }
@@ -554,7 +554,7 @@
 </style>
 </head>
 <body>
-<nav class="navbar">
+<div data-include="header"></div>
   <a href="topics.html" class="navbar-brand">
     <i class="ph-fill ph-books" style="color: var(--primary); font-size: 1.8rem;"></i>
     Vocab<span>Master</span>
@@ -567,7 +567,7 @@
   </div>
 </nav>
 
-<main style="margin-top:var(--nav-h)">
+<main style="margin-top:var(--nav-h); padding-top:3px">
 <div class="study-wrap">
   <!-- Exit fullscreen button (only shown in fullscreen) -->
   <button id="exitFullscreenBtn" class="exit-fs-btn" onclick="toggleFullscreen()" title="Thoát chế độ tập trung (Esc)">
@@ -724,6 +724,8 @@
   </div>
 </div>
 
+<div data-include="footer"></div>
+<script src="js/include-layout.js"></script>
 <script src="js/api.js"></script>
 <script src="js/speak.js"></script>
 <script>

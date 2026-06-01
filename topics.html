@@ -6,92 +6,57 @@
 <title>Chủ đề từ vựng - VocabMaster</title>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
+<!-- Project main stylesheet -->
+<link rel="stylesheet" href="css/main.css">
 <!-- Phosphor Icons -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          brand: {
-            50: '#f8fafc',
-            100: '#f1f5f9',
-            200: '#e2e8f0',
-            300: '#cbd5e1',
-            400: '#94a3b8',
-            500: '#64748b',
-            600: '#475569',
-            700: '#262E3D',
-            800: '#1F2633',
-            900: '#161B26',
-            950: '#0B0F19',
-          },
-          accent: {
-            DEFAULT: '#0284C7', /* Sky Blue */
-            hover: '#0369A1',
-            light: '#E0F2FE',
-          }
-        },
-        fontFamily: {
-          sans: ['Inter', 'sans-serif'],
-          display: ['Plus Jakarta Sans', 'sans-serif'],
-        }
-      }
-    }
-  }
-</script>
-
 <style>
   /* Base refinements for custom premium feel */
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-  
-  /* Segmented control chip styling */
+  /* Segmented control chip styling - pills */
+  .filter-chips { gap: 0.5rem; }
   .chip {
     cursor: pointer;
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    border-radius: 0.375rem;
-    color: #64748B; /* Slate 500 */
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
     user-select: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid transparent;
   }
-  
-  .dark .chip {
-    color: #94A3B8; /* Slate 400 */
+  .chip:hover { color: var(--text); background: var(--bg-2); border-color: var(--border); }
+  .chip.active { background: var(--primary); color: var(--white); box-shadow: var(--shadow-primary); }
+  .dark .chip { color: #94A3B8; }
+  .dark .chip:hover { color: #F8FAFC; }
+
+  /* Primary create button */
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.6rem 1.05rem;
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    box-shadow: var(--shadow-primary);
+    transition: var(--transition);
   }
-  
-  .chip:hover {
-    color: #0F172A; /* Slate 900 */
-  }
-  
-  .dark .chip:hover {
-    color: #F8FAFC; /* Slate 50 */
-  }
-  
-  .chip.active {
-    background-color: #FFFFFF;
-    color: #0F172A;
-    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-    font-weight: 600;
-  }
-  
-  .dark .chip.active {
-    background-color: #1E293B; /* Slate 800 */
-    color: #FFFFFF;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-primary-lg); }
+
+  /* Stat icon */
+  .stat-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background: var(--bg-2); color: var(--text-secondary); margin-right: 10px; }
+  .stat-title { display:flex; align-items:center; gap:8px; }
 
   /* Micro-preview row in JSON import */
   .json-row {
@@ -125,58 +90,18 @@
 </head>
 <body class="bg-[#F8F9FA] dark:bg-brand-950 text-brand-800 dark:text-brand-100 font-sans transition-colors duration-200 min-height-screen">
 
-<!-- Navbar -->
-<nav class="bg-white/80 dark:bg-brand-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-brand-100 dark:border-brand-800/40 px-6 py-4 flex items-center justify-between">
-  <a href="topics.html" class="font-display font-bold text-lg text-brand-900 dark:text-white tracking-tight flex items-center gap-2">
-    <i class="ph-fill ph-books text-accent text-xl"></i>
-    Vocab<span class="text-accent font-semibold">Master</span>
-  </a>
-  
-  <div class="flex items-center gap-4">
-    <button class="p-2 text-brand-500 dark:text-brand-400 hover:text-brand-900 dark:hover:text-white transition-colors" id="darkToggle" title="Giao diện tối">
-      <i class="ph ph-moon text-lg"></i>
-    </button>
-    <!-- Notification button -->
-    <div class="relative">
-      <button id="notifBtn" class="relative p-2 text-brand-500 dark:text-brand-400 hover:text-brand-900 dark:hover:text-white transition-colors w-9 h-9 rounded-md border border-brand-100 dark:border-brand-800 flex items-center justify-center bg-white dark:bg-transparent" title="Thông báo tiến độ">
-        <i class="ph ph-bell text-lg"></i>
-        <span id="notifBadge" class="absolute -top-1 -right-1 text-[11px] font-bold bg-rose-500 text-white rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
-      </button>
-      <div id="notifDropdown" class="absolute right-0 mt-2 w-80 bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800 rounded-lg shadow-xl py-2 hidden z-50">
-        <div class="px-4 py-2 border-b border-brand-100 dark:border-brand-800/40 text-sm font-semibold">Thông báo tiến độ</div>
-        <div id="notifList" class="max-h-64 overflow-y-auto"></div>
-        <div class="px-3 py-2 border-t border-brand-100 dark:border-brand-800/40 text-center text-xs text-brand-500">
-          <a href="topics.html" class="text-accent font-semibold">Xem tất cả chủ đề</a>
-        </div>
-      </div>
-    </div>
-    <div class="relative">
-      <button class="w-8 h-8 rounded-full border border-brand-200 dark:border-brand-800 flex items-center justify-center text-brand-600 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-800 transition-colors" id="avatarBtn">
-        <i class="ph ph-user text-sm"></i>
-      </button>
-      <div class="absolute right-0 mt-2.5 w-48 bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800 rounded-lg shadow-xl py-1 hidden z-50" id="userDropdown">
-        <a href="profile.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-800/50 transition-colors">
-          <i class="ph ph-user-circle text-base"></i> Hồ sơ của tôi
-        </a>
-        <hr class="border-brand-100 dark:border-brand-800/50 my-1">
-        <a href="#" onclick="logout()" class="flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50/50 dark:hover:bg-red-950/20 transition-colors">
-          <i class="ph ph-sign-out text-base"></i> Đăng xuất
-        </a>
-      </div>
-    </div>
-  </div>
-</nav>
+<!-- Shared header -->
+<div data-include="header"></div>
 
-<main class="max-w-6xl mx-auto px-6 py-12 space-y-12">
+<main class="max-w-6xl mx-auto px-6 py-8 space-y-6" style="padding-top: calc(var(--nav-h) + 16px);">
   <!-- Page Header -->
-  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-brand-100 dark:border-brand-800/30">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-4">
     <div>
       <h1 class="font-display font-semibold text-3xl text-brand-900 dark:text-white tracking-tight flex items-center gap-3">
         <i class="ph ph-folders text-brand-400 dark:text-brand-500"></i> Thư viện chủ đề
       </h1>
-      <p class="text-sm text-brand-500 dark:text-brand-400 mt-1.5">Quản lý và tổ chức các chủ đề từ vựng của bạn</p>
     </div>
-    <button class="bg-brand-900 dark:bg-white text-white dark:text-brand-900 hover:bg-brand-800 dark:hover:bg-brand-100 transition-all duration-200 px-5 py-2.5 rounded-lg text-sm font-medium tracking-tight flex items-center gap-2 border border-transparent active:scale-[0.98] shadow-sm" onclick="openCreateTopicModal()">
+    <button class="btn-primary" onclick="openCreateTopicModal()">
       <i class="ph ph-plus text-xs"></i> Tạo chủ đề mới
     </button>
   </div>
@@ -187,7 +112,7 @@
       <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-400 dark:text-brand-500"></i>
       <input type="text" id="searchInput" placeholder="Tìm kiếm chủ đề..." oninput="filterTopics()" class="w-full bg-brand-50 dark:bg-brand-950 border border-brand-100 dark:border-brand-800/80 rounded-lg pl-10 pr-4 py-2.5 text-sm outline-none focus:border-brand-300 dark:focus:border-brand-700 transition-colors placeholder-brand-400 dark:placeholder-brand-600">
     </div>
-    <div class="filter-chips flex flex-wrap gap-1 bg-brand-50 dark:bg-brand-950 p-1 rounded-lg border border-brand-100 dark:border-brand-800/40">
+    <div class="filter-chips flex flex-wrap gap-2">
       <span class="chip active" onclick="setFilter('all',this)"><i class="ph ph-squares-four"></i> Tất cả</span>
       <span class="chip" onclick="setFilter('Beginner',this)"><i class="ph ph-leaf"></i> Cơ bản</span>
       <span class="chip" onclick="setFilter('Intermediate',this)"><i class="ph ph-chart-line-up"></i> Trung bình</span>
@@ -197,30 +122,28 @@
     </div>
   </div>
 
-
-
   <!-- Stats summary -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
     <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase">Tổng chủ đề</div>
-      <div class="font-display font-semibold text-2xl text-brand-900 dark:text-white tracking-tight" id="totalTopics">0</div>
+      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-folders"></i></span> Tổng chủ đề</div>
+      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="totalTopics">0</div>
     </div>
     <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase">Tổng số từ</div>
-      <div class="font-display font-semibold text-2xl text-brand-900 dark:text-white tracking-tight" id="totalWords">0</div>
+      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-cards"></i></span> Tổng số từ</div>
+      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="totalWords">0</div>
     </div>
     <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase">Đang học</div>
-      <div class="font-display font-semibold text-2xl text-brand-900 dark:text-white tracking-tight" id="learningTopics">0</div>
+      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-hourglass-high"></i></span> Đang học</div>
+      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="learningTopics">0</div>
     </div>
     <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase">Đã hoàn thành</div>
-      <div class="font-display font-semibold text-2xl text-brand-900 dark:text-white tracking-tight" id="completedTopics">0</div>
+      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-check-circle"></i></span> Đã hoàn thành</div>
+      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="completedTopics">0</div>
     </div>
   </div>
 
   <!-- Topics Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="topicsGrid"></div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="topicsGrid"></div>
 </main>
 
 <!-- Create/Edit Topic Modal -->
@@ -389,8 +312,9 @@
 
 <div class="fixed bottom-6 right-6 z-[2000] flex flex-col gap-3" id="toastContainer"></div>
 
+<div data-include="footer"></div>
 
-
+<script src="js/include-layout.js"></script>
 <script src="js/api.js"></script>
 <script>
   let activeFilter = 'all';
@@ -481,57 +405,60 @@
       let lvlClass='bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400', lvlIcon='ph-leaf';
       if(t.level==='Intermediate') { lvlClass='bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400'; lvlIcon='ph-chart-line-up'; }
       if(t.level==='Advanced') { lvlClass='bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400'; lvlIcon='ph-trophy'; }
-      
+
       const iconClass = (t.icon && t.icon.startsWith('ph')) ? t.icon : 'ph-books';
-      
+
       let statusIcon = 'ph-circle', statusText = 'Chưa học', statusColor = 'text-brand-400 dark:text-brand-500';
       if (completed >= 5) { statusIcon = 'ph-check-circle'; statusText = 'Hoàn thành'; statusColor = 'text-emerald-600 dark:text-emerald-400'; }
       else if (completed > 0) { statusIcon = 'ph-hourglass-high'; statusText = `Đã học ${completed}/5 lần`; statusColor = 'text-indigo-600 dark:text-indigo-400'; }
-      
-      grid.innerHTML+=`
-        <div class="bg-white dark:bg-brand-900 rounded-xl border border-brand-100 dark:border-brand-800/40 hover:border-brand-200/80 dark:hover:border-brand-700 hover:shadow-xl hover:shadow-brand-900/5 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col group" onclick="window.location.href='topic-detail.html?id=${t.id}'">
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-brand-50 dark:bg-brand-950 border-b border-brand-100/50 dark:border-brand-800/30 flex items-center justify-center">
-            ${t.image ? `<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${t.image}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : ''}
-            <div class="w-full h-full flex items-center justify-center text-4xl text-brand-400 dark:text-brand-500 transition-transform duration-500 group-hover:scale-105" style="display:${t.image ? 'none' : 'flex'}">
-              <i class="ph ${iconClass}"></i>
-            </div>
+
+      const card = document.createElement('div');
+      card.className = 'bg-white dark:bg-brand-900 rounded-xl border border-brand-100 dark:border-brand-800/40 hover:border-brand-200/80 dark:hover:border-brand-700 hover:shadow-xl hover:shadow-brand-900/5 transition-all duration-300 overflow-hidden flex flex-col group';
+      card.innerHTML = `
+        <div class="relative w-full aspect-[16/8] overflow-hidden bg-brand-50 dark:bg-brand-950 border-b border-brand-100/50 dark:border-brand-800/30 flex items-center justify-center cursor-pointer" onclick="window.location.href='topic-detail.html?id=${t.id}'">
+          ${t.image ? `<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${t.image}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : ''}
+          <div class="w-full h-full flex items-center justify-center text-4xl text-brand-300 dark:text-brand-700 transition-transform duration-500 group-hover:scale-110" style="display:${t.image ? 'none' : 'flex'}">
+            <i class="ph ${iconClass}"></i>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-start justify-between gap-4">
-                <div class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight leading-snug group-hover:text-accent dark:group-hover:text-accent transition-colors duration-200">${t.name}</div>
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded ${lvlClass}">
-                  <i class="ph ${lvlIcon}"></i> ${t.level}
-                </span>
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 cursor-pointer" onclick="window.location.href='topic-detail.html?id=${t.id}'">
+                <h3 class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight leading-snug hover:text-accent transition-colors">${t.name}</h3>
               </div>
-              <div class="text-xs text-brand-500 dark:text-brand-400 line-clamp-2 leading-relaxed h-8">${desc}</div>
-            </div>
-            
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-xs text-brand-400 dark:text-brand-500 font-medium">
-                <span class="flex items-center gap-1.5"><i class="ph ph-cards"></i> ${t.words||0} từ</span>
-                <span class="font-bold text-brand-700 dark:text-brand-300">${completed}/5 lần (${pct}%)</span>
-              </div>
-              <div class="w-full h-1 bg-brand-100 dark:bg-brand-800/80 rounded-full overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-500 ${completed>=5?'bg-emerald-500':'bg-accent'}" style="width:${pct}%"></div>
-              </div>
-            </div>
- 
-            <div class="flex items-center justify-between pt-4 border-t border-brand-100/50 dark:border-brand-800/20">
-              <span class="flex items-center gap-1.5 text-xs font-medium ${statusColor}">
-                <i class="ph ${statusIcon}"></i> ${statusText}
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded whitespace-nowrap ${lvlClass}">
+                <i class="ph ${lvlIcon}"></i> ${t.level}
               </span>
-              <div class="flex items-center gap-2">
-                <button class="p-2 border border-brand-200 dark:border-brand-800 text-brand-500 hover:text-brand-950 dark:text-brand-400 dark:hover:text-white rounded-lg transition-colors active:scale-95 flex items-center justify-center" title="Xem chi tiết tiến độ" onclick="event.stopPropagation(); showTopicProgressModal(${t.id}, '${t.name.replace(/'/g, "\\'")}')">
-                  <i class="ph ph-chart-bar text-sm"></i>
-                </button>
-                <button class="px-4 py-2 bg-brand-900 hover:bg-brand-800 dark:bg-brand-800 dark:hover:bg-brand-700 text-white rounded-lg text-xs font-semibold tracking-tight transition-colors flex items-center gap-1 active:scale-95" onclick="event.stopPropagation(); window.location.href='study.html?topicId=${t.id}'">
-                  <i class="ph-fill ph-play"></i> Học ngay
-                </button>
-              </div>
+            </div>
+            ${desc ? `<p class="text-xs text-brand-500 dark:text-brand-400 line-clamp-2 leading-relaxed" title="${desc}">${desc}</p>` : ''}
+          </div>
+
+            <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between text-xs text-brand-500 dark:text-brand-400 font-medium">
+              <span class="flex items-center gap-1.5"><i class="ph ph-cards"></i> ${t.words||0} từ</span>
+              <span class="font-bold text-brand-700 dark:text-brand-300">${completed}/5 (${pct}%)</span>
+            </div>
+            <div class="w-full h-1 bg-brand-100 dark:bg-brand-800/80 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${completed>=5?'bg-emerald-500':'bg-accent'}" style="width:${pct}%"></div>
             </div>
           </div>
-        </div>`;
+
+          <div class="flex items-center justify-between pt-4 border-t border-brand-100/50 dark:border-brand-800/20">
+            <span class="flex items-center gap-1.5 text-xs font-medium ${statusColor}">
+              <i class="ph ${statusIcon}"></i> <span>${statusText}</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 mt-4">
+            <button class="flex-1 px-4 py-2.5 bg-accent hover:bg-accent/90 dark:bg-accent dark:hover:bg-accent/80 text-white rounded-lg text-xs font-semibold tracking-tight transition-all active:scale-95 flex items-center justify-center gap-2" onclick="event.stopPropagation(); window.location.href='study.html?topicId=${t.id}'" title="Bắt đầu học chủ đề này">
+              <i class="ph-fill ph-play-circle"></i> Học ngay
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
     });
   }
 
@@ -546,9 +473,15 @@
     localStorage.setItem('vm_dark', isDark ? '1' : '0'); 
   });
   
-  document.getElementById('avatarBtn').addEventListener('click',()=>document.getElementById('userDropdown').classList.toggle('hidden'));
+  // Toggle user dropdown using the CSS 'open' class (matches .dropdown.open in CSS)
+  document.getElementById('avatarBtn').addEventListener('click',()=>{
+    const d = document.getElementById('userDropdown');
+    if(d) d.classList.toggle('open');
+  });
   document.addEventListener('click',e=>{ 
-    if(!e.target.closest('#avatarBtn')&&!e.target.closest('#userDropdown')) document.getElementById('userDropdown').classList.add('hidden'); 
+    if(!e.target.closest('#avatarBtn') && !e.target.closest('#userDropdown')){
+      const d = document.getElementById('userDropdown'); if(d) d.classList.remove('open');
+    }
   });
 
   // Notification dropdown handling
@@ -599,12 +532,12 @@
   if(notifBtn){
     notifBtn.addEventListener('click', (e)=>{
       e.stopPropagation();
-      document.getElementById('notifDropdown').classList.toggle('hidden');
+      const d = document.getElementById('notifDropdown'); if(d) d.classList.toggle('open');
     });
   }
   document.addEventListener('click', e=>{
     if(!e.target.closest('#notifBtn') && !e.target.closest('#notifDropdown')){
-      const d = document.getElementById('notifDropdown'); if(d) d.classList.add('hidden');
+      const d = document.getElementById('notifDropdown'); if(d) d.classList.remove('open');
     }
   });
 

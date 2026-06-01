@@ -89,17 +89,7 @@ input[type="file"] { display: none; }
 </style>
 </head>
 <body>
-<nav class="navbar">
-  <a href="topics.html" class="navbar-brand">
-    <i class="ph-fill ph-books" style="color: var(--primary); font-size: 1.8rem;"></i>
-    Vocab<span>Master</span>
-  </a>
-  
-  <div class="navbar-actions">
-    <button class="btn-icon" id="darkToggle" title="Giao diện tối"><i class="ph ph-moon"></i></button>
-    <button class="btn-icon" onclick="window.location.href='topics.html'" title="Trang chủ"><i class="ph ph-house"></i></button>
-  </div>
-</nav>
+<div data-include="header"></div>
 
 <main style="margin-top:var(--nav-h)">
 <div class="profile-wrap">
@@ -197,7 +187,9 @@ input[type="file"] { display: none; }
 </div>
 </main>
 
+<div data-include="footer"></div>
 <div class="toast-container" id="toastContainer"></div>
+<script src="js/include-layout.js"></script>
 <script src="js/api.js"></script>
 <script>
 (async () => {

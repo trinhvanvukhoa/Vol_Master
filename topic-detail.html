@@ -7,91 +7,409 @@
 <link rel="stylesheet" href="css/main.css">
 <!-- Professional Icons (Phosphor Icons) -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital@0;1&display=swap">
 <style>
-  /* ===== DETAIL HEADER — Hero section with glassmorphism ===== */
-  .detail-header {
-    position: relative; height: 260px;
-    border-radius: var(--radius-lg); overflow: hidden;
-    margin-bottom: 28px;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border);
-  }
-  .detail-header img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-  .detail-header:hover img { transform: scale(1.03); }
-  .detail-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.55) 50%, rgba(10,10,15,0.15) 100%);
-    display: flex; align-items: flex-end; padding: 28px 36px;
-  }
-  .detail-info { color: white; width: 100%; }
-  .detail-title {
-    font-size: 1.9rem; font-weight: 800; margin-bottom: 8px;
-    display: flex; align-items: center; gap: 14px;
-    letter-spacing: -0.6px; font-family: 'Outfit', sans-serif;
-  }
-  .detail-icon {
-    font-size: 1.6rem; width: 48px; height: 48px;
-    background: var(--primary-glow);
-    padding: 0; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15);
-    flex-shrink: 0;
-  }
-  .detail-desc {
-    font-size: 0.9rem; color: rgba(255,255,255,0.7);
-    margin-bottom: 16px; max-width: 700px; line-height: 1.7;
+  /* ===== TOPIC DETAIL — Frosted glass (giống ảnh tham chiếu) ===== */
+  :root {
+    --td-glass: rgba(255, 255, 255, 0.22);
+    --td-glass-soft: rgba(255, 255, 255, 0.16);
+    --td-glass-strong: rgba(255, 255, 255, 0.3);
+    --td-glass-border: rgba(255, 255, 255, 0.55);
+    --td-glass-border-light: rgba(255, 255, 255, 0.65);
+    --td-glass-blur: blur(18px);
+    --td-glass-bevel:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 1px 0 1px rgba(255, 255, 255, 0.35);
+    --td-glass-shadow:
+      0 10px 36px rgba(0, 0, 0, 0.1),
+      0 4px 12px rgba(0, 0, 0, 0.06);
+    --td-glass-radius: 22px;
+    --td-glass-shine: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.12) 38%,
+      rgba(255, 255, 255, 0) 58%
+    );
   }
 
-  .stats-row {
-    display: inline-flex; gap: 0; align-items: stretch;
-    background: rgba(255,255,255,0.08); border-radius: 14px;
-    backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1);
+  .td-glass,
+  .glass-surface {
+    position: relative;
+    isolation: isolate;
+    background: var(--td-glass);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    border: 1px solid var(--td-glass-border);
+    border-radius: var(--td-glass-radius);
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel);
+  }
+  .td-glass::before,
+  .glass-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--td-glass-shine);
+    z-index: 0;
+  }
+  .td-glass > *,
+  .glass-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== DETAIL HEADER — Bìa chủ đề ===== */
+  .detail-header {
+    position: relative;
+    border-radius: 26px;
+    overflow: visible;
+    margin-bottom: 28px;
+    padding: 0;
+    background: var(--td-glass-strong);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    border: 1px solid var(--td-glass-border);
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+    isolation: isolate;
+  }
+  .detail-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--td-glass-shine);
+    z-index: 0;
+  }
+  .detail-header > * {
+    position: relative;
+    z-index: 1;
+  }
+  .dark .detail-header {
+    background: rgba(40, 40, 40, 0.45);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), var(--td-glass-bevel);
+  }
+
+  .detail-header-bg,
+  .detail-header-tint {
+    display: none;
+  }
+
+  .detail-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    padding: 24px 28px 28px;
+    box-sizing: border-box;
+  }
+
+  /* ── Ảnh bìa (khung glass nhỏ) ── */
+  .detail-cover-wrap {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 18px;
     overflow: hidden;
+    position: relative;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.1),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease;
+  }
+  .dark .detail-cover-wrap {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .detail-header:hover .detail-cover-wrap {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  }
+  .detail-cover-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+  /* Fallback icon when no image */
+  .detail-cover-fallback {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.04);
+    font-size: 3rem; color: var(--text-muted);
+  }
+  .dark .detail-cover-fallback {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .detail-cover-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--td-glass-shine);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ── Nội dung bìa (phải) ── */
+  .detail-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text);
+  }
+  .dark .detail-info {
+    color: #f5f5f5;
+  }
+
+  .detail-info-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .detail-info-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .detail-info-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 50;
+  }
+  .detail-header .actions-dropdown {
+    position: relative;
+    z-index: 60;
+  }
+  .detail-header .actions-dropdown .dropdown {
+    z-index: 200;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+  }
+  .dark .detail-header .actions-dropdown .dropdown {
+    background: #2c2c2c;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .detail-meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Optional: "ALBUM / TOPIC" type label */
+  .detail-type-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-muted);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .dark .detail-type-label {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .detail-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dark .detail-title {
+    color: #ffffff;
+  }
+  .detail-icon {
+    font-size: 1.3rem;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .dark .detail-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .detail-desc {
+    font-size: 0.92rem; color: var(--text-secondary);
+    line-height: 1.6; max-width: 600px;
+    /* clamp to 2 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .dark .detail-desc {
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── Stats row (glass chip) ── */
+  .stats-row {
+    display: inline-flex;
+    gap: 0;
+    align-items: stretch;
+    background: var(--td-glass-soft);
+    border-radius: 16px;
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    border: 1px solid var(--td-glass-border);
+    overflow: hidden;
+    width: fit-content;
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel);
+  }
+  .dark .stats-row {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), var(--td-glass-bevel);
   }
   .stat-item {
     display: flex; flex-direction: column; gap: 2px;
-    padding: 10px 20px;
-    border-right: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 24px;
+    border-right: 1px solid rgba(0,0,0,0.05);
+  }
+  .dark .stat-item {
+    border-right-color: rgba(255,255,255,0.06);
   }
   .stat-item:last-child { border-right: none; }
   .stat-item .val {
-    font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 7px;
+    font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
     font-family: 'Outfit', sans-serif;
+    color: var(--text);
   }
+  .dark .stat-item .val {
+    color: #fff;
+  }
+  #statLearned { color: var(--text); }
+  .dark #statLearned { color: #e5e5e5; }
+  #statProgress { color: var(--text-secondary); }
+  .dark #statProgress { color: #d4d4d4; }
   .stat-item .lbl {
-    font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.45);
-    text-transform: uppercase; letter-spacing: 0.8px;
+    font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.9px;
+  }
+  .dark .stat-item .lbl {
+    color: rgba(255,255,255,0.45);
   }
 
-  /* ===== ACTIONS BAR ===== */
-  .actions-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
-    background: var(--card); padding: 14px 20px;
-    border-radius: var(--radius); border: 1px solid var(--border);
+  /* ===== LEARN BUTTON ===== */
+  .btn-learn {
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 11px 22px;
+    border-radius: 12px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    letter-spacing: -0.1px;
+  }
+  .btn-learn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .learn-progress { position: absolute; left: 10px; right: 10px; bottom: -8px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 6px; overflow: hidden; }
+  .learn-progress-fill { height:100%; width:0%; background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.12)); transition: width .45s ease; }
+
+  /* ===== ACTIONS DROPDOWN ===== */
+  .actions-dropdown { position: relative; display: inline-block; }
+  /* Wider, polished dropdown panel */
+  .actions-dropdown .dropdown {
+    right: 0; left: auto; width: 240px; padding: 8px;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .actions-dropdown .dropdown a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; color: var(--text);
+    border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+  }
+  .actions-dropdown .dropdown a i { font-size: 1.1rem; flex-shrink: 0; }
+  /* Dropdown section label */
+  .dd-section-label {
+    font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--text-muted);
+    padding: 6px 14px 3px; display: block;
+  }
+  /* "Khác" toggle button */
+  .btn-khac {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 16px; font-size: 0.88rem; font-weight: 700;
+    border-radius: 12px; border: 1px solid var(--border-strong);
+    background: var(--card); color: var(--text-secondary);
+    cursor: pointer; transition: var(--transition);
     box-shadow: var(--shadow-xs);
-    position: sticky; top: 84px; z-index: 900;
   }
-  .actions-left { display: flex; gap: 10px; flex-wrap: wrap; }
-  .actions-right { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-khac:hover {
+    background: var(--primary-light); color: var(--primary);
+    border-color: rgba(14,165,233,0.3); transform: translateY(-1px);
+  }
+  .btn-khac i.chevron {
+    font-size: 0.85rem; transition: transform 0.22s ease;
+  }
+  .btn-khac[aria-expanded='true'] i.chevron { transform: rotate(180deg); }
+  .btn-khac[aria-expanded='true'] {
+    background: var(--primary-light); color: var(--primary);
+    border-color: rgba(14,165,233,0.25);
+  }
 
-  /* ===== WORD CARD ===== */
+  /* ===== WORD CARD (base; grid overrides below) ===== */
   .word-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px 20px;
+    background: var(--td-glass);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    border: 1px solid var(--td-glass-border-light);
+    border-radius: var(--radius);
+    padding: 16px 20px;
     display: flex; gap: 16px; align-items: center;
     transition: var(--transition);
     position: relative; overflow: hidden;
+    box-shadow: var(--td-glass-shadow);
   }
   .word-card::before {
     content: '';
     position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--gradient);
+    background: rgba(0, 0, 0, 0.12);
     opacity: 0; transition: opacity 0.3s ease;
   }
   .word-card:hover {
-    box-shadow: var(--shadow-card-hover);
-    border-color: rgba(14, 165, 233, 0.2);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
   }
   .word-card:hover::before { opacity: 1; }
@@ -100,7 +418,7 @@
     object-fit: cover; background: var(--gradient-soft);
     display: flex; align-items: center; justify-content: center;
     color: var(--primary); font-size: 1.6rem;
-    border: 1px solid rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.06);
     flex-shrink: 0;
   }
   .wc-content { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -118,10 +436,51 @@
     font-size: 0.7rem; color: var(--primary); font-weight: 700;
     background: var(--primary-light); padding: 2px 8px;
     border-radius: 6px; text-transform: lowercase;
-    border: 1px solid rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     display: inline-flex; align-items: center; white-space: nowrap;
   }
   .wc-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+  /* Example sentence inside word card */
+  .wc-example {
+    font-size: 0.82rem; color: var(--text-muted);
+    font-style: italic; line-height: 1.55;
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-left: 2px solid rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    margin-top: 56px;
+    border-top: 1px solid var(--border);
+    padding: 32px 0 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .footer-nav {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .footer-nav a {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+    padding: 5px 12px; border-radius: 8px;
+    transition: var(--transition);
+  }
+  .footer-nav a:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .footer-copy {
+    font-size: 0.78rem; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-copy .brand-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gradient);
+    display: inline-block;
+  }
 
   /* ===== ICON BUTTONS (card actions) ===== */
   .btn-icon-sm {
@@ -156,16 +515,43 @@
 
   /* ===== MOBILE ===== */
   @media(max-width:768px){
-    .detail-header { height: auto; min-height: 200px; border-radius: var(--radius); }
-    .detail-overlay { padding: 20px; }
-    .detail-title { font-size: 1.5rem; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .detail-icon { width: 40px; height: 40px; font-size: 1.3rem; }
+    .detail-header { border-radius: var(--radius); }
+    .detail-overlay { padding: 18px 16px 20px; gap: 16px; flex-wrap: wrap; }
+    .detail-cover-wrap { width: 96px; height: 96px; border-radius: 12px; border-width: 2px; }
+    .detail-info-top { flex-direction: column; align-items: stretch; }
+    .detail-info-actions { width: 100%; justify-content: stretch; flex-wrap: wrap; }
+    .detail-info-actions .btn-learn { flex: 1; justify-content: center; min-width: 140px; }
+    .detail-info-actions .actions-dropdown { flex: 1; min-width: 100px; }
+    .detail-info-actions .btn-khac { width: 100%; justify-content: center; }
+    .detail-title { font-size: 1.35rem; gap: 8px; }
+    .detail-icon { width: 32px; height: 32px; font-size: 1rem; }
+    .detail-desc { font-size: 0.85rem; -webkit-line-clamp: 3; }
     .stats-row { width: 100%; flex-wrap: wrap; }
-    .stat-item { padding: 8px 14px; }
-    .actions-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
-    .actions-left, .actions-right { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .word-card { flex-direction: column; text-align: center; align-items: center; padding: 16px; gap: 12px; }
-    .word-card::before { display: none; }
+    .stat-item { padding: 8px 12px; flex: 1; min-width: 80px; align-items: center; text-align: center; }
+    .stat-item .val { justify-content: center; }
+    #wordList .word-card {
+      grid-template-columns: 1fr !important;
+      justify-items: center;
+      text-align: center;
+      padding: 14px !important;
+    }
+    #wordList .wc-media,
+    #wordList .wc-body {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+      width: 100%;
+    }
+    #wordList .wc-body { align-items: center; text-align: center; }
+    #wordList .wc-example-box { text-align: center !important; }
+    #wordList .wc-audio-row { justify-content: center; }
+    #wordList .word-card.selectable {
+      grid-template-columns: auto 1fr !important;
+      justify-items: start;
+      text-align: left;
+    }
+    #wordList .word-card.selectable .wc-check { grid-column: 1; grid-row: 1; }
+    #wordList .word-card.selectable .wc-media { grid-column: 1; grid-row: 2; justify-self: center; }
+    #wordList .word-card.selectable .wc-body { grid-column: 1; grid-row: 3; }
     .wc-img { width: 56px; height: 56px; font-size: 1.5rem; }
     .wc-actions { margin-top: 6px; }
     .wc-en { justify-content: center; }
@@ -173,16 +559,18 @@
 
   /* ===== LARGE SCREEN (1440px+) ===== */
   @media (min-width: 1440px) {
-    .detail-header { height: 300px; }
-    .detail-overlay { padding: 36px 44px; }
-    .detail-title { font-size: 2.2rem; gap: 16px; }
-    .detail-icon { width: 54px; height: 54px; font-size: 1.8rem; border-radius: 16px; }
-    .detail-desc { font-size: 1rem; max-width: 800px; }
-    .stats-row { border-radius: 16px; }
-    .stat-item { padding: 12px 24px; }
+    .detail-header { padding: 40px; }
+    .detail-overlay { padding: 0; gap: 40px; max-width: 1100px; }
+    .detail-cover-wrap { width: 180px; height: 180px; border-radius: 20px; }
+    .detail-title { font-size: 2.2rem; gap: 14px; }
+    .detail-icon { width: 46px; height: 46px; font-size: 1.5rem; border-radius: 13px; }
+    .detail-desc { font-size: 1rem; max-width: 750px; }
+    .stat-item { padding: 12px 28px; }
     .stat-item .val { font-size: 1.3rem; }
-    .actions-bar { padding: 18px 24px; }
     .word-card { padding: 18px 22px; gap: 18px; }
+    #wordList .wc-en-word { font-size: 1.9rem; }
+    #wordList .wc-vi-word { font-size: 1.45rem; }
+    #wordList .wc-ipa { font-size: 1rem; }
     .wc-img { width: 72px; height: 72px; font-size: 1.8rem; }
     .wc-en { font-size: 1.2rem; }
     .wc-ipa { font-size: 0.88rem; }
@@ -192,16 +580,19 @@
 
   /* ===== EXTRA LARGE (1920px+) ===== */
   @media (min-width: 1920px) {
-    .detail-header { height: 340px; border-radius: 28px; }
-    .detail-overlay { padding: 44px 56px; }
-    .detail-title { font-size: 2.6rem; gap: 20px; }
-    .detail-icon { width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; }
-    .detail-desc { font-size: 1.1rem; max-width: 900px; margin-bottom: 20px; }
-    .stat-item { padding: 14px 28px; }
-    .stat-item .val { font-size: 1.5rem; }
-    .stat-item .lbl { font-size: 0.78rem; }
-    .actions-bar { padding: 22px 28px; border-radius: 22px; }
+    .detail-header { border-radius: 28px; padding: 48px; }
+    .detail-overlay { padding: 0; gap: 48px; max-width: 1200px; }
+    .detail-cover-wrap { width: 220px; height: 220px; border-radius: 24px; }
+    .detail-title { font-size: 2.6rem; gap: 16px; }
+    .detail-icon { width: 54px; height: 54px; font-size: 1.8rem; border-radius: 15px; }
+    .detail-desc { font-size: 1.1rem; max-width: 850px; }
+    .stat-item { padding: 14px 32px; }
+    .stat-item .val { font-size: 1.55rem; }
+    .stat-item .lbl { font-size: 0.76rem; }
     .word-card { padding: 22px 26px; gap: 22px; border-radius: 22px; }
+    #wordList .wc-en-word { font-size: 2rem; }
+    #wordList .wc-vi-word { font-size: 1.5rem; }
+    #wordList .wc-ipa { font-size: 1.05rem; }
     .wc-img { width: 84px; height: 84px; font-size: 2.2rem; border-radius: 16px; }
     .wc-content { gap: 5px; }
     .wc-en { font-size: 1.3rem; gap: 10px; }
@@ -275,13 +666,13 @@
   /* ===== WORD GROUPING ===== */
   .word-card.selectable { cursor: pointer; user-select: none; }
   .word-card.selectable:hover {
-    border-color: var(--primary);
-    background: rgba(14,165,233,0.03);
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.65);
   }
   .word-card.selected {
-    border-color: var(--primary) !important;
-    background: rgba(14,165,233,0.06) !important;
-    box-shadow: 0 0 0 3px rgba(14,165,233,0.12) !important;
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    background: rgba(255, 255, 255, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06) !important;
   }
   .word-card.selected::before { opacity: 1; }
   .wc-check {
@@ -300,12 +691,18 @@
 
   /* Selection bar */
   .selection-bar {
-    display: none; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 16px; padding: 14px 20px;
-    border-radius: var(--radius);
-    background: var(--gradient-soft);
-    border: 1.5px solid rgba(14,165,233,0.2);
-    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px 20px;
+    border-radius: var(--td-glass-radius);
+    background: var(--td-glass);
+    border: 1px solid var(--td-glass-border);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel);
     animation: slideUp 0.3s ease;
   }
   .selection-bar.active { display: flex; }
@@ -323,15 +720,20 @@
 
   /* Word groups */
   .word-group-container {
-    border: 2px dashed rgba(14,165,233,0.25);
-    border-radius: var(--radius); padding: 16px;
-    background: rgba(14,165,233,0.02);
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: var(--td-glass-soft);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
     display: flex; flex-direction: column; gap: 12px;
-    transition: var(--transition); position: relative;
+    transition: var(--transition);
+    position: relative;
+    box-shadow: var(--td-glass-shadow);
   }
   .dark .word-group-container {
-    background: rgba(14,165,233,0.05);
-    border-color: rgba(14,165,233,0.15);
+    background: rgba(38, 38, 38, 0.4);
+    border-color: rgba(255, 255, 255, 0.12);
   }
   .word-group-header {
     display: flex; align-items: center; justify-content: space-between;
@@ -387,22 +789,27 @@
     .word-group-title { font-size: 0.86rem; }
   }
 
-  /* ===== PROGRESS CARD — Glassmorphism with gradient border ===== */
+  /* ===== PROGRESS CARD — Neutral glass ===== */
   .progress-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--td-glass);
+    backdrop-filter: var(--td-glass-blur);
+    -webkit-backdrop-filter: var(--td-glass-blur);
+    border: 1px solid var(--td-glass-border-light);
     border-radius: var(--radius);
     padding: 24px 30px;
     margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--td-glass-shadow);
     position: relative;
     overflow: hidden;
   }
   .progress-card::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: var(--gradient);
+    top: 0; left: 0; right: 0; height: 2px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+  .dark .progress-card::before {
+    background: rgba(255, 255, 255, 0.12);
   }
   .progress-card-title {
     font-size: 1.15rem; font-weight: 800; color: var(--text);
@@ -653,11 +1060,587 @@
     .pm-step-action { width: 100%; }
     .pm-btn-complete, .pm-btn-undo { width: 100%; justify-content: center; }
   }
+
+  /* ===== PAGE — nền trung tính để glass hiện rõ ===== */
+  body.topic-detail-page {
+    background: #d8d8d8 !important;
+    position: relative;
+    min-height: 100vh;
+  }
+  body.topic-detail-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -30;
+    background:
+      radial-gradient(ellipse 80% 55% at 20% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 85% 80%, rgba(255, 255, 255, 0.5) 0%, transparent 50%),
+      linear-gradient(160deg, #e4e4e4 0%, #d0d0d0 45%, #c8c8c8 100%);
+  }
+  body.topic-detail-page.dark {
+    background: #1a1a1a !important;
+    --td-glass: rgba(255, 255, 255, 0.08);
+    --td-glass-soft: rgba(255, 255, 255, 0.05);
+    --td-glass-strong: rgba(255, 255, 255, 0.12);
+    --td-glass-border: rgba(255, 255, 255, 0.22);
+    --td-glass-border-light: rgba(255, 255, 255, 0.28);
+    --td-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    --td-glass-bevel:
+      inset 0 1px 1px rgba(255, 255, 255, 0.15),
+      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    --td-glass-shine: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.04) 40%,
+      transparent 58%
+    );
+  }
+  body.topic-detail-page.dark::before {
+    background:
+      radial-gradient(ellipse 75% 50% at 25% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+      linear-gradient(160deg, #222 0%, #1a1a1a 50%, #141414 100%);
+  }
+
+  /* ===== 2-COLUMN VOCABULARY GRID (reference layout) ===== */
+  #wordList {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px !important;
+  }
+  @media(max-width:992px) {
+    #wordList {
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+  }
+  .word-group-container {
+    grid-column: span 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+    border: 1px solid var(--td-glass-border) !important;
+    background: var(--td-glass-soft) !important;
+    backdrop-filter: var(--td-glass-blur) !important;
+    -webkit-backdrop-filter: var(--td-glass-blur) !important;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel) !important;
+    position: relative;
+    isolation: isolate;
+  }
+  .word-group-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--td-glass-shine);
+    z-index: 0;
+  }
+  .word-group-container > * {
+    position: relative;
+    z-index: 1;
+  }
+  .dark .word-group-container {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  @media(max-width:992px) {
+    .word-group-container {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  .word-group-header {
+    grid-column: span 2 !important;
+    margin-bottom: 0px !important;
+  }
+  .free-words-label {
+    grid-column: span 2 !important;
+    font-weight: 800 !important;
+    color: var(--text-muted) !important;
+    border-top: 1px dashed var(--border);
+    padding-top: 24px !important;
+    margin-top: 8px !important;
+  }
+
+  /* ===== VOCABULARY CARDS — glass frosted ===== */
+  #wordList .word-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    align-items: stretch !important;
+    text-align: left !important;
+    padding: 16px 18px !important;
+    border-radius: 20px !important;
+    background: var(--td-glass) !important;
+    backdrop-filter: var(--td-glass-blur) !important;
+    -webkit-backdrop-filter: var(--td-glass-blur) !important;
+    border: 1px solid var(--td-glass-border) !important;
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    min-height: 88px;
+  }
+  #wordList .word-card::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--td-glass-shine);
+    z-index: 0;
+  }
+  .dark #wordList .word-card {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), var(--td-glass-bevel) !important;
+  }
+  #wordList .word-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.12),
+      0 6px 16px rgba(0, 0, 0, 0.08),
+      var(--td-glass-bevel) !important;
+  }
+  #wordList .word-card::after {
+    display: none !important;
+  }
+  #wordList .wc-media,
+  #wordList .wc-body,
+  #wordList .wc-menu {
+    z-index: 2;
+  }
+
+  #wordList .wc-media {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  #wordList .word-card .wc-img {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 14px !important;
+    margin: 0 !important;
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.35) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  #wordList .word-card img.wc-img {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #wordList .wc-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 2px 36px 2px 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  #wordList .word-card.selectable .wc-body {
+    padding-right: 0;
+  }
+
+  /* Từ tiếng Anh — trên cùng, nổi bật nhất */
+  #wordList .wc-en-word {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 4px;
+  }
+
+  /* Nghĩa tiếng Việt — dưới tiếng Anh */
+  #wordList .wc-vi-word {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0 0 3px;
+  }
+
+  /* Loại từ */
+  #wordList .wc-type {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    display: block;
+    width: auto;
+    line-height: 1.2;
+    margin-top: 1px;
+  }
+
+  /* Phiên âm IPA */
+  #wordList .wc-ipa {
+    font-family: 'Charis SIL', 'Lucida Sans Unicode', 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    margin-top: 1px;
+  }
+
+  /* Ví dụ */
+  #wordList .wc-example-box {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 4px 0 0;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    text-align: left !important;
+    width: 100%;
+    letter-spacing: -0.01em;
+  }
+
+  #wordList .wc-audio-row {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  #wordList .wc-audio-row .btn-icon-sm {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Menu ba chấm — sửa từ trên thẻ */
+  #wordList .wc-menu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+  }
+  #wordList .wc-menu-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.15rem;
+    padding: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: var(--transition-fast);
+  }
+  #wordList .wc-menu-btn:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.5);
+  }
+  #wordList .wc-card-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 220px;
+    z-index: 25;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+  }
+  .dark #wordList .wc-card-panel {
+    background: #2c2c2c;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+  #wordList .wc-card-panel.open {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+  #wordList .wc-card-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  #wordList .wc-card-panel-close {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    transition: var(--transition-fast);
+  }
+  #wordList .wc-card-panel-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text);
+  }
+  #wordList .wc-card-panel-body {
+    padding: 6px;
+    background: #ffffff;
+  }
+  .dark #wordList .wc-card-panel-head,
+  .dark #wordList .wc-card-panel-body {
+    background: #2c2c2c;
+  }
+  #wordList .wc-card-panel-body a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 10px;
+    transition: var(--transition-fast);
+  }
+  #wordList .wc-card-panel-body a:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  #wordList .wc-card-panel-body a i {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .dark #wordList .wc-menu-btn {
+    background: rgba(50, 50, 50, 0.85);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .dark #wordList .wc-card-panel-head {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .dark #wordList .wc-card-panel-close {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .dark #wordList .wc-card-panel-body a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Chế độ sửa: thêm hàng công cụ, vẫn trong cột chữ */
+  #wordList .wc-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .dark #wordList .wc-tools {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  #wordList .wc-en-box,
+  #wordList .wc-vi-def,
+  #wordList .wc-bookmark-btn,
+  #wordList > .word-card > .wc-actions {
+    display: none !important;
+  }
+
+  #wordList .word-card.selectable {
+    grid-template-columns: auto auto 1fr !important;
+  }
+  #wordList .word-card.selectable .wc-check {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    position: static;
+    margin: 0 !important;
+  }
+  #wordList .word-card.selectable .wc-media {
+    grid-column: 2;
+  }
+  #wordList .word-card.selectable .wc-body {
+    grid-column: 3;
+  }
+
+  .wc-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: transparent;
+    font-size: 0.85rem;
+    background: var(--bg);
+  }
+
+  /* ===== Banner progress (glass chip) ===== */
+  .banner-progress-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--td-glass-soft);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .banner-progress-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.85rem;
+    font-weight: 700 !important;
+    font-family: 'Inter', sans-serif;
+  }
+  .progress-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .pct-num {
+    color: var(--text);
+  }
+  .count-num {
+    color: var(--text-secondary);
+    font-weight: 800 !important;
+  }
+  .dark .count-num {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .banner-progress-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .dark .banner-progress-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+  .banner-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #737373 0%, #404040 100%);
+    border-radius: 99px;
+    box-shadow: none;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== HEADER & NAVBAR GLASS (topic-detail) ===== */
+  .topic-detail-page .navbar {
+    background: var(--td-glass-strong) !important;
+    backdrop-filter: var(--td-glass-blur) !important;
+    -webkit-backdrop-filter: var(--td-glass-blur) !important;
+    border-bottom: 1px solid var(--td-glass-border) !important;
+    box-shadow: var(--td-glass-shadow), var(--td-glass-bevel) !important;
+  }
+
+  .topic-detail-page .btn-khac {
+    background: rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .dark .navbar {
+    background: rgba(38, 38, 38, 0.6) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  }
+  .btn-outline {
+    background: var(--td-glass-soft) !important;
+    backdrop-filter: var(--td-glass-blur) !important;
+    -webkit-backdrop-filter: var(--td-glass-blur) !important;
+    border: 1px solid var(--td-glass-border-light) !important;
+    color: var(--text) !important;
+    font-weight: 800 !important;
+    box-shadow: var(--td-glass-shadow) !important;
+  }
+  .dark .btn-outline {
+    background: rgba(38, 38, 38, 0.45) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .btn-learn, .btn-khac {
+    font-weight: 850 !important;
+    letter-spacing: 0.2px;
+  }
+  
+  .site-footer {
+    background: var(--td-glass) !important;
+    backdrop-filter: var(--td-glass-blur) !important;
+    -webkit-backdrop-filter: var(--td-glass-blur) !important;
+    border-top: 1px solid var(--td-glass-border-light) !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 32px 16px 28px !important;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.04) !important;
+    margin-top: 60px !important;
+  }
+  .dark .site-footer {
+    background: rgba(38, 38, 38, 0.5) !important;
+    border-top-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.15) !important;
+  }
 </style>
 </head>
-<body>
+<body class="topic-detail-page">
 
-<nav class="navbar">
+<nav class="navbar glass-surface">
   <a href="topics.html" class="navbar-brand">
     <div class="brand-icon"><i class="ph-fill ph-books"></i></div>
     Vocab<span>Master</span>
@@ -686,47 +1669,107 @@
     </a>
   </div>
 
-  <div class="detail-header">
-    <div id="topicImageFallback" style="position:absolute; inset:0; background:var(--gradient-hero); display:none;"></div>
-    <img id="topicImage" src="" alt="Topic Background" onerror="this.style.display='none'; document.getElementById('topicImageFallback').style.display='block';">
+  <div class="detail-header" id="detailHeader">
+    <!-- Blurred background image layer -->
+    <div class="detail-header-bg" id="detailHeaderBg"></div>
+    <!-- Dark tint overlay -->
+    <div class="detail-header-tint"></div>
+
     <div class="detail-overlay">
-      <div class="detail-info">
-        <div class="detail-title">
-          <div class="detail-icon"><i id="topicIcon" class="ph ph-books"></i></div>
-          <span id="topicName">Đang tải...</span>
-          <span class="badge badge-advanced" id="topicLevel" style="font-size: 0.95rem; padding: 6px 16px; margin-left: auto; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);">Advanced</span>
+      <!-- ── Cover art (left) ── -->
+      <div class="detail-cover-wrap" id="detailCoverWrap">
+        <img id="topicImage" src="" alt="Topic cover" style="display:none;">
+        <div class="detail-cover-fallback" id="topicImageFallback">
+          <i id="topicIconFallback" class="ph ph-books"></i>
         </div>
-        <div class="detail-desc" id="topicDesc">Đang tải mô tả chủ đề...</div>
-        <div class="stats-row">
-          <div class="stat-item">
-            <span class="val" id="statTotal"><i class="ph ph-cards" style="font-size:1.2rem; opacity:0.8;"></i> 0</span>
-            <span class="lbl">Tổng số từ</span>
+      </div>
+
+      <!-- ── Nội dung bìa ── -->
+      <div class="detail-info">
+        <div class="detail-info-top">
+          <div class="detail-info-main">
+            <div class="detail-type-label">
+              <i class="ph ph-stack"></i>
+              <span>Chủ đề học tập</span>
+              <span id="topicLevel" style="opacity:0.7;"></span>
+            </div>
+            <div class="detail-title">
+              <div class="detail-icon"><i id="topicIcon" class="ph ph-books"></i></div>
+              <span id="topicName">Đang tải...</span>
+            </div>
+            <div class="detail-desc" id="topicDesc">Đang tải mô tả chủ đề...</div>
           </div>
-          <div class="stat-item">
-            <span class="val" id="statLearned" style="color: #4ADE80;"><i class="ph ph-check-circle" style="font-size:1.2rem; opacity:0.8;"></i> 0</span>
-            <span class="lbl">Đã học</span>
+          <div class="detail-info-actions">
+            <button class="btn-learn" id="btnLearn" onclick="startStudy()">
+              <i class="ph-fill ph-play-circle"></i>
+              <span>Bắt đầu học</span>
+              <div class="learn-progress" aria-hidden="true"><div id="learnProgressFill" class="learn-progress-fill"></div></div>
+            </button>
+            <div class="actions-dropdown">
+              <button class="btn-khac" id="actionsToggle" aria-expanded="false" title="Tùy chọn khác">
+                <i class="ph ph-dots-three-vertical"></i>
+                Khác
+                <i class="ph ph-caret-down chevron"></i>
+              </button>
+              <div class="dropdown" id="actionsMenu">
+                <span class="dd-section-label">Học tập</span>
+                <a href="javascript:void(0)" onclick="startStudy(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph-fill ph-play-circle" style="color:var(--red);"></i> Bắt đầu học
+                </a>
+                <a href="javascript:void(0)" onclick="startQuiz(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-pencil-simple" style="color:var(--primary);"></i> Kiểm tra
+                </a>
+                <a href="javascript:void(0)" onclick="openProgressModal(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-chart-donut" style="color:var(--green);"></i> Cập nhật tiến độ
+                </a>
+                <div class="dropdown-divider"></div>
+                <span class="dd-section-label">Quản lý</span>
+                <a href="javascript:void(0)" onclick="openWordForm(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-plus-circle" style="color:var(--green);"></i> Thêm từ mới
+                </a>
+                <a href="javascript:void(0)" onclick="toggleSelectionMode(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-stack" style="color:var(--purple);"></i> Tạo nhóm từ
+                </a>
+                <a href="javascript:void(0)" onclick="openEditTopic(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-gear-six" style="color:var(--text-muted);"></i> Sửa chủ đề
+                </a>
+                <div class="dropdown-divider"></div>
+                <span class="dd-section-label">Dữ liệu</span>
+                <a href="javascript:void(0)" onclick="openJsonModal(); document.getElementById('actionsMenu').classList.remove('open');">
+                  <i class="ph ph-download-simple" style="color:var(--yellow);"></i> Xuất / Nhập JSON
+                </a>
+              </div>
+            </div>
           </div>
-          <div class="stat-item">
-            <span class="val" id="statProgress" style="color: #60A5FA;"><i class="ph ph-chart-donut" style="font-size:1.2rem; opacity:0.8;"></i> 0%</span>
-            <span class="lbl">Tiến độ</span>
+        </div>
+
+        <div class="detail-meta-block">
+          <div class="banner-progress-container">
+            <div class="banner-progress-text">
+              <span class="progress-label">Tiến độ</span>
+              <span class="pct-num" id="bannerProgressPct">0%</span>
+            </div>
+            <div class="count-num" id="bannerProgressCount" style="font-size:0.8rem;color:var(--text-muted);">Đang tải tiến trình...</div>
+            <div class="banner-progress-track">
+              <div class="banner-progress-fill" id="bannerProgressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="val" id="statTotal"><i class="ph ph-cardholder" style="font-size:1.15rem; opacity:0.8;"></i> 0</span>
+              <span class="lbl">Tổng số từ</span>
+            </div>
+            <div class="stat-item">
+              <span class="val" id="statLearned"><i class="ph ph-check-circle" style="font-size:1.15rem; opacity:0.85;"></i> 0</span>
+              <span class="lbl">Đã học</span>
+            </div>
+            <div class="stat-item">
+              <span class="val" id="statProgress"><i class="ph ph-sprout" style="font-size:1.15rem; opacity:0.85;"></i> 0%</span>
+              <span class="lbl">Tiến độ</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="actions-bar">
-    <div class="actions-left">
-      <button class="btn btn-cta" onclick="startStudy()"><i class="ph-fill ph-play-circle"></i> Bắt đầu học</button>
-      <button class="btn btn-outline" onclick="startQuiz()"><i class="ph ph-pencil-simple"></i> Kiểm tra</button>
-    </div>
-    <div class="actions-right">
-      <button class="btn btn-sm btn-ghost" onclick="openEditTopic()"><i class="ph ph-gear-six"></i> Sửa</button>
-      <button class="btn btn-sm btn-outline" onclick="openJsonModal()" style="color:var(--primary); border-color:rgba(14,165,233,0.25);"><i class="ph ph-download-simple"></i> JSON</button>
-      <button class="btn btn-sm btn-outline" id="btnGroupMode" onclick="toggleSelectionMode()" style="color:var(--green); border-color:rgba(16,185,129,0.25);"><i class="ph ph-stack"></i> Nhóm</button>
-      <button class="btn btn-sm btn-outline" id="btnEditMode" onclick="toggleEditMode()" style="color:var(--red); border-color:rgba(244,63,94,0.25);"><i class="ph ph-pencil-simple-line"></i> Sửa từ</button>
-      <button class="btn btn-sm btn-outline" id="btnToggleProgress" onclick="openProgressModal()" style="color: var(--primary); border-color:rgba(14,165,233,0.25);"><i class="ph ph-chart-donut"></i> Tiến độ</button>
-      <button class="btn btn-sm btn-green" onclick="openWordForm()"><i class="ph ph-plus-circle"></i> Thêm từ</button>
     </div>
   </div>
 
@@ -801,6 +1844,22 @@
   <div id="wordList" style="display:flex; flex-direction:column; gap:16px;">
     <!-- Words will be injected here -->
   </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="topics.html"><i class="ph ph-books"></i> Thư viện</a>
+      <a href="index.html"><i class="ph ph-house"></i> Trang chủ</a>
+      <a href="profile.html"><i class="ph ph-user-circle"></i> Hồ sơ</a>
+      <a href="study.html"><i class="ph ph-graduation-cap"></i> Học</a>
+      <a href="quiz.html"><i class="ph ph-pencil-simple"></i> Kiểm tra</a>
+    </nav>
+    <div class="footer-copy">
+      <span class="brand-dot"></span>
+      <span>© 2026 <strong>VocabMaster</strong> &mdash; Học từ vựng thông minh</span>
+      <span class="brand-dot"></span>
+    </div>
+  </footer>
 </main>
 
 <!-- (Floating topic tools removed) -->
@@ -940,19 +1999,25 @@
 
 <div class="toast-container" id="toastContainer"></div>
 
+<div data-include="footer"></div>
 
 
 
+<script src="js/include-layout.js"></script>
 <script src="js/api.js"></script>
 <script src="js/speak.js"></script>
 <script>
   const urlParams = new URLSearchParams(window.location.search);
   const topicId = parseInt(urlParams.get('id'));
-  
+
   let currentTopic = null;
   let topicWords = [];
   let editingWordId = null;
   let topicProgressRecords = [];
+  let isSelectionMode = false;
+  let selectedWordIds = new Set();
+  let isEditMode = false;
+  let wordGroups = [];
 
   const STEP_LABELS = {
     1: 'Lần 1 (Lần đầu)',
@@ -960,13 +2025,7 @@
     3: 'Lần 3',
     4: '1 Tuần',
     5: '1 Tháng'
-  };
-
-  // ==== Word Groups state ====
-  let wordGroups = []; // [{ id, wordIds: [] }, ...]
-  let isSelectionMode = false;
-  let isEditMode = false;
-  let selectedWordIds = new Set();
+  }
 
   function _loadGroups() {
     try {
@@ -1016,27 +2075,92 @@
   }
 
   function renderTopicInfo() {
-    document.getElementById('topicImage').src = currentTopic.image || '';
-    if (!currentTopic.image) {
-      document.getElementById('topicImage').style.display = 'none';
-      document.getElementById('topicImageFallback').style.display = 'block';
-    }
-    
+    const imgEl        = document.getElementById('topicImage');
+    const fallbackEl   = document.getElementById('topicImageFallback');
+    const bgEl         = document.getElementById('detailHeaderBg');
+    const iconFallback = document.getElementById('topicIconFallback');
+
     const iconClass = (currentTopic.icon && currentTopic.icon.startsWith('ph')) ? currentTopic.icon : 'ph-books';
-    document.getElementById('topicIcon').className = `ph ${iconClass}`;
-    
+    document.getElementById('topicIcon').className      = `ph ${iconClass}`;
+    if (iconFallback) iconFallback.className            = `ph ${iconClass}`;
+
+    if (currentTopic.image) {
+      imgEl.src            = currentTopic.image;
+      imgEl.style.display  = 'block';
+      fallbackEl.style.display = 'none';
+    } else {
+      imgEl.style.display      = 'none';
+      fallbackEl.style.display = 'flex';
+    }
+
     document.getElementById('topicName').textContent = currentTopic.name;
     document.getElementById('topicDesc').textContent = currentTopic.description || currentTopic.desc || 'Chưa có mô tả.';
-    document.getElementById('topicLevel').innerHTML = `<i class="ph ph-medal" style="margin-right:6px;"></i>${currentTopic.level}`;
-    
-    const tp = VM.progress.topic_progress || {};
-    const pct = tp[topicId] || 0;
+    const lvl = currentTopic.level || '';
+    document.getElementById('topicLevel').innerHTML = lvl
+      ? `&nbsp;·&nbsp;<i class="ph ph-medal" style="vertical-align:-2px;"></i> ${lvl}`
+      : '';
+
+    const tp        = VM.progress.topic_progress || {};
+    const pct       = tp[topicId] || 0;
     const totalWords = topicWords.length;
-    const learned = Math.round(totalWords * pct / 100);
-    
-    document.getElementById('statTotal').innerHTML = `<i class="ph ph-cards" style="font-size:1.2rem; opacity:0.8;"></i> ${totalWords}`;
-    document.getElementById('statLearned').innerHTML = `<i class="ph ph-check-circle" style="font-size:1.2rem; opacity:0.8;"></i> ${learned}`;
-    document.getElementById('statProgress').innerHTML = `<i class="ph ph-chart-donut" style="font-size:1.2rem; opacity:0.8;"></i> ${pct}%`;
+    const learned   = Math.round(totalWords * pct / 100);
+
+    document.getElementById('statTotal').innerHTML    = `<i class="ph ph-cardholder" style="font-size:1.15rem;opacity:0.8;margin-right:4px;vertical-align:-2px;"></i> ${totalWords}`;
+    document.getElementById('statLearned').innerHTML  = `<i class="ph ph-check-circle" style="font-size:1.15rem;opacity:0.85;margin-right:4px;vertical-align:-2px;"></i> ${learned}`;
+    document.getElementById('statProgress').innerHTML = `<i class="ph ph-sprout" style="font-size:1.15rem;opacity:0.85;margin-right:4px;vertical-align:-2px;"></i> ${pct}%`;
+
+    // Update banner glowing progress bar
+    try {
+      const bpf = document.getElementById('bannerProgressFill');
+      if (bpf) bpf.style.width = `${pct}%`;
+      const bpp = document.getElementById('bannerProgressPct');
+      if (bpp) bpp.textContent = `${pct}%`;
+      const bpc = document.getElementById('bannerProgressCount');
+      if (bpc) bpc.textContent = `${learned} / ${totalWords} từ đã học`;
+    } catch(e) {}
+
+    try {
+      const lf = document.getElementById('learnProgressFill');
+      if (lf) lf.style.width = `${pct}%`;
+    } catch(e) {}
+  }
+
+  /**
+   * Samples the dominant colour from the cover image and applies a
+   * matching tint to the banner background.
+   */
+  function applyBannerTint(imgEl) {
+    try {
+      const canvas = document.createElement('canvas');
+      const SIZE   = 64;
+      canvas.width = canvas.height = SIZE;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0, SIZE, SIZE);
+      const data = ctx.getImageData(0, 0, SIZE, SIZE).data;
+
+      let r = 0, g = 0, b = 0, count = 0;
+      for (let i = 0; i < data.length; i += 16) {
+        r += data[i]; g += data[i+1]; b += data[i+2]; count++;
+      }
+      r = Math.round(r / count);
+      g = Math.round(g / count);
+      b = Math.round(b / count);
+
+      // Sample colors: light and bright in light mode, dark and rich in dark mode
+      const isDark = document.body.classList.contains('dark');
+      const factor = isDark ? 0.35 : 0.9;
+      const dr = Math.round(r * factor);
+      const dg = Math.round(g * factor);
+      const db = Math.round(b * factor);
+
+      const headerEl = document.getElementById('detailHeader');
+      if (headerEl) {
+        headerEl.style.background =
+          `linear-gradient(135deg, rgb(${dr},${dg},${db}) 0%, rgb(${Math.round(dr*0.8)},${Math.round(dg*0.8)},${Math.round(db*0.8)}) 100%)`;
+      }
+    } catch(e) {
+      // Cross-origin canvas taint – silently ignore; blurred bg still shows
+    }
   }
 
   function renderProgressCard() {
@@ -1161,41 +2285,64 @@
     const selClass = isSelectionMode ? 'selectable' + (isSelected ? ' selected' : '') : '';
     const onclickAttr = isSelectionMode ? `onclick="handleWordCardClick(${w.id}, event)"` : '';
 
-    let actionsHtml = '';
-    if (isSelectionMode) {
-      // Chế độ chọn từ: không hiển thị nút hành động
-    } else if (isEditMode) {
-      // Chế độ chỉnh sửa nhanh: có phát âm, tìm ảnh gg, dán link ảnh nhanh, sửa chi tiết
-      actionsHtml = `
-        <div class="wc-actions">
-          ${audioBtn}
-          <button class="btn-icon-sm btn-google" onclick="quickSearchGoogleImage('${cleanEn}')" title="Tìm ảnh Google nhanh"><i class="ph ph-google-logo"></i></button>
-          <button class="btn-icon-sm btn-edit" onclick="quickPasteImageLink(${w.id}, '${cleanEn}')" title="Dán link ảnh nhanh"><i class="ph ph-link-simple"></i></button>
-          <button class="btn-icon-sm" onclick="openWordForm(${w.id})" title="Chỉnh sửa chi tiết"><i class="ph ph-pencil-simple"></i></button>
+    const displayIpa = w.ipa
+      ? (w.ipa.startsWith('/') ? w.ipa : `/${w.ipa}/`)
+      : '';
+
+    const ipaHtml = displayIpa
+      ? `<div class="wc-ipa">${displayIpa}</div>`
+      : '';
+
+    const exampleHtml = w.example
+      ? `<div class="wc-example-box">${w.example}</div>`
+      : '';
+
+    const audioRow = isSelectionMode
+      ? ''
+      : `<div class="wc-audio-row">${audioBtn}</div>`;
+
+    const cardMenu = isSelectionMode
+      ? ''
+      : `
+        <div class="wc-menu">
+          <button type="button" class="wc-menu-btn" onclick="openWordCardMenu(event, ${w.id})" aria-label="Tùy chọn từ" title="Sửa từ">
+            <i class="ph ph-dots-three-vertical"></i>
+          </button>
+          <div class="wc-card-panel" id="wcMenu-${w.id}">
+            <div class="wc-card-panel-head">
+              <span>Tùy chọn</span>
+              <button type="button" class="wc-card-panel-close" onclick="closeWordCardMenu(event, ${w.id})" aria-label="Đóng">
+                <i class="ph ph-x"></i>
+              </button>
+            </div>
+            <div class="wc-card-panel-body">
+              <a href="javascript:void(0)" onclick="wcMenuEdit(${w.id})">
+                <i class="ph ph-pencil-simple"></i> Sửa từ vựng
+              </a>
+              <a href="javascript:void(0)" onclick="wcMenuGoogle(event, '${cleanEn}')">
+                <i class="ph ph-google-logo"></i> Tìm ảnh Google
+              </a>
+              <a href="javascript:void(0)" onclick="wcMenuPasteImage(event, ${w.id}, '${cleanEn}')">
+                <i class="ph ph-link-simple"></i> Dán link ảnh
+              </a>
+            </div>
+          </div>
         </div>
       `;
-    } else {
-      // Chế độ bình thường: chỉ có nút phát âm, không hiển thị các nút chỉnh sửa từ trên thẻ
-      actionsHtml = `
-        <div class="wc-actions">
-          ${audioBtn}
-        </div>
-      `;
-    }
 
     return `
       <div class="word-card ${selClass}" data-word-id="${w.id}" ${onclickAttr}>
         ${isSelectionMode ? checkHtml : ''}
-        ${imgHtml}
-        <div class="wc-content">
-          <div class="wc-en">
-            ${w.en} ${typeHtml}
-          </div>
-          <div class="wc-ipa">${w.ipa || 'Chưa có phiên âm'}</div>
-          <div class="wc-vi">${w.vi}</div>
-          ${w.example ? `<div style="font-size:0.85rem; color:var(--text-muted); margin-top:5px; font-style:italic; border-left:2px solid rgba(14,165,233,0.3); padding-left:10px; line-height:1.5;">"${w.example}"</div>` : ''}
+        ${cardMenu}
+        <div class="wc-media">${imgHtml}</div>
+        <div class="wc-body">
+          <div class="wc-en-word">${w.en}</div>
+          <div class="wc-vi-word">${w.vi}</div>
+          ${typeHtml}
+          ${ipaHtml}
+          ${exampleHtml}
+          ${audioRow}
         </div>
-        ${actionsHtml}
       </div>
     `;
   }
@@ -1271,12 +2418,6 @@
     // Tắt chế độ sửa từ nếu đang bật
     if (isSelectionMode && isEditMode) {
       isEditMode = false;
-      const editBtn = document.getElementById('btnEditMode');
-      if (editBtn) {
-        editBtn.innerHTML = '<i class="ph ph-pencil-simple-line"></i> Sửa từ';
-        editBtn.style.color = 'var(--red)';
-        editBtn.style.borderColor = 'rgba(244,63,94,0.25)';
-      }
     }
 
     const bar = document.getElementById('selectionBar');
@@ -1301,26 +2442,45 @@
     document.getElementById('selCount').textContent = selectedWordIds.size;
   }
 
-  // ==== Word Quick Edit Mode ====
-  function toggleEditMode() {
-    isEditMode = !isEditMode;
+  // ==== Menu ba chấm trên thẻ từ (chỉ đóng bằng nút X) ====
+  function closeAllWordCardMenus() {
+    document.querySelectorAll('.wc-card-panel.open').forEach(el => el.classList.remove('open'));
+  }
 
-    // Tắt chế độ chọn từ nếu đang bật
-    if (isEditMode && isSelectionMode) {
-      toggleSelectionMode();
-    }
+  function openWordCardMenu(e, wordId) {
+    e.preventDefault();
+    e.stopPropagation();
+    const menu = document.getElementById(`wcMenu-${wordId}`);
+    if (!menu || menu.classList.contains('open')) return;
+    menu.classList.add('open');
+  }
 
-    const btn = document.getElementById('btnEditMode');
-    if (isEditMode) {
-      btn.innerHTML = '<i class="ph ph-check"></i> Xong';
-      btn.style.color = 'var(--green)';
-      btn.style.borderColor = 'rgba(16,185,129,0.25)';
-    } else {
-      btn.innerHTML = '<i class="ph ph-pencil-simple-line"></i> Sửa từ';
-      btn.style.color = 'var(--red)';
-      btn.style.borderColor = 'rgba(244,63,94,0.25)';
+  function closeWordCardMenu(e, wordId) {
+    e.preventDefault();
+    e.stopPropagation();
+    const menu = document.getElementById(`wcMenu-${wordId}`);
+    if (menu) menu.classList.remove('open');
+  }
+
+  function wcMenuEdit(wordId) {
+    closeAllWordCardMenus();
+    openWordForm(wordId);
+  }
+
+  function wcMenuGoogle(e, en) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
     }
-    renderWords();
+    quickSearchGoogleImage(en);
+  }
+
+  function wcMenuPasteImage(e, wordId, en) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    quickPasteImageLink(wordId, en);
   }
 
   function quickSearchGoogleImage(en) {
@@ -1681,6 +2841,26 @@ Danh sách từ vựng của tôi:
   
   document.getElementById('avatarBtn').addEventListener('click', () => document.getElementById('userDropdown').classList.toggle('open'));
   document.addEventListener('click', e => { if(!e.target.closest('.avatar-btn') && !e.target.closest('#userDropdown')) document.getElementById('userDropdown').classList.remove('open'); });
+  // Actions dropdown toggle (updates aria-expanded)
+  const actionsToggle = document.getElementById('actionsToggle');
+  if (actionsToggle) {
+    actionsToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const m = document.getElementById('actionsMenu');
+      if (!m) return;
+      const isOpen = m.classList.toggle('open');
+      actionsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', e => {
+    if(!e.target.closest('#actionsToggle') && !e.target.closest('#actionsMenu')) {
+      const m = document.getElementById('actionsMenu');
+      if(m) {
+        m.classList.remove('open');
+        if (actionsToggle) actionsToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
   function logout() { localStorage.removeItem('vm_token'); localStorage.removeItem('vm_user'); window.location.href='index.html'; }
 
   // ===== PROGRESS UPDATE MODAL =====

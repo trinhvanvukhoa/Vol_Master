@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Thêm từ vựng - VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<!-- Professional Icons (Phosphor Icons) -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+.add-wrap{max-width:720px;margin:0 auto;padding:32px 20px}
+.form-card{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid var(--border);margin-bottom:24px;box-shadow:var(--shadow-sm)}
+.section-title{font-weight:700;font-size:1.1rem;margin-bottom:24px;display:flex;align-items:center;gap:10px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:12px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.auto-badge{background:var(--primary-light);color:var(--primary);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:12px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(37,99,235,0.2);}
+.topic-chips{display:flex;flex-wrap:wrap;gap:12px}
+.topic-chip{padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;color:var(--text-secondary);}
+.topic-chip:hover{border-color:var(--primary-light);background:var(--bg);}
+.topic-chip.sel{border-color:var(--primary);background:var(--primary);color:white;}
+.img-preview{width:100%;height:180px;border-radius:var(--radius-sm);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:3rem;cursor:pointer;transition:all .2s;overflow:hidden;position:relative;background:var(--bg);color:var(--text-secondary);}
+.img-preview:hover{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.img-preview img{width:100%;height:100%;object-fit:cover;}
+.lookup-status{font-size:.85rem;margin-top:8px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.lookup-status.loading{color:var(--primary);}
+.lookup-status.loading i{animation:spin 1s linear infinite;}
+.lookup-status.done{color:var(--green);}
+.lookup-status.err{color:var(--orange);}
+.csv-area{border:2px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);}
+.csv-area:hover{border-color:var(--primary);background:var(--primary-light);}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Fix chips for add mode */
+.mode-tabs { display:flex;gap:12px;margin-bottom:32px;border-bottom:1px solid var(--border);padding-bottom:16px; }
+.mode-tab { background:none;border:none;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:var(--text-secondary);cursor:pointer;padding:8px 16px;border-radius:var(--radius-sm);transition:var(--transition);display:flex;align-items:center;gap:8px; }
+.mode-tab:hover { background:var(--bg);color:var(--text); }
+.mode-tab.active { background:var(--primary-light);color:var(--primary); }
+
+/* Large screen (1440px+) */
+@media (min-width: 1440px) {
+  .add-wrap { max-width: 900px; padding: 48px 32px; }
+  .form-card { padding: 40px; }
+  .section-title { font-size: 1.2rem; margin-bottom: 28px; }
+  .img-preview { height: 220px; font-size: 3.5rem; }
+  .topic-chip { padding: 12px 20px; font-size: 0.95rem; }
+}
+
+/* Extra large screen (1920px+ / 24-inch) */
+@media (min-width: 1920px) {
+  .add-wrap { max-width: 1160px; padding: 64px 48px; }
+  .form-card { padding: 52px; border-radius: 28px; margin-bottom: 32px; }
+  .section-title { font-size: 1.35rem; margin-bottom: 36px; padding-bottom: 16px; }
+  .field-row { gap: 28px; }
+  .img-preview { height: 260px; font-size: 4rem; border-radius: 20px; }
+  .topic-chips { gap: 16px; }
+  .topic-chip { padding: 14px 24px; font-size: 1rem; border-radius: 16px; }
+  .auto-badge { font-size: 0.8rem; padding: 5px 12px; }
+  .mode-tabs { gap: 16px; margin-bottom: 40px; padding-bottom: 20px; }
+  .mode-tab { font-size: 1.05rem; padding: 10px 20px; }
+  .csv-area { padding: 56px 32px; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="topics.html" class="navbar-brand">
+    <i class="ph-fill ph-books" style="color: var(--primary); font-size: 1.8rem;"></i>
+    Vocab<span>Master</span>
+  </a>
+  
+  <div class="navbar-actions">
+    <button class="btn-icon" id="darkToggle" title="Giao diện tối"><i class="ph ph-moon"></i></button>
+    <a href="topics.html" class="btn btn-outline btn-sm"><i class="ph ph-arrow-left"></i> Quay lại</a>
+  </div>
+</nav>
+
+<main style="margin-top:var(--nav-h)">
+<div class="add-wrap">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title"><i class="ph-fill ph-plus-circle"></i> Thêm từ vựng mới</h1>
+      <p class="page-subtitle">Nhập từ vựng mới để mở rộng vốn từ của bạn</p>
+    </div>
+  </div>
+
+  <!-- Mode tabs -->
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="setAddMode('single',this)"><i class="ph ph-pencil-simple"></i> Thêm một từ</button>
+    <button class="mode-tab" onclick="setAddMode('bulk',this)"><i class="ph ph-list-dashes"></i> Thêm nhiều từ</button>
+    <button class="mode-tab" onclick="setAddMode('csv',this)"><i class="ph ph-file-csv"></i> Nhập từ CSV</button>
+  </div>
+
+  <!-- Single word form -->
+  <div id="singleMode">
+    <div class="form-card">
+      <div class="section-title"><i class="ph-fill ph-text-t"></i> Thông tin từ vựng</div>
+      <div class="form-group">
+        <label class="form-label">Từ tiếng Anh <span style="color:var(--red)">*</span><span class="auto-badge"><i class="ph ph-lightning"></i> Tra cứu tự động</span></label>
+        <input class="form-control" id="wordEn" placeholder="VD: beautiful, accomplish..." oninput="autoLookup(this.value)">
+        <div class="lookup-status" id="lookupStatus"></div>
+      </div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="form-label">Phiên âm IPA</label>
+          <input class="form-control" id="wordIpa" placeholder="VD: /ˈbjuːtɪfl/">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Từ loại</label>
+          <select class="form-control" id="wordType">
+            <option value="n.">n. (Danh từ)</option>
+            <option value="v.">v. (Động từ)</option>
+            <option value="adj.">adj. (Tính từ)</option>
+            <option value="adv.">adv. (Trạng từ)</option>
+            <option value="prep.">prep. (Giới từ)</option>
+            <option value="conj.">conj. (Liên từ)</option>
+            <option value="phr.">phr. (Cụm từ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nghĩa tiếng Việt <span style="color:var(--red)">*</span></label>
+        <input class="form-control" id="wordVi" placeholder="Nhập nghĩa tiếng Việt...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Câu ví dụ <span class="auto-badge"><i class="ph ph-lightning"></i> Gợi ý tự động</span></label>
+        <textarea class="form-control" id="wordExample" rows="2" placeholder="Nhập một câu ví dụ chứa từ vựng này..."></textarea>
+      </div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="form-label">Từ đồng nghĩa</label>
+          <input class="form-control" id="wordSyn" placeholder="Cách nhau bằng dấu phẩy...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Từ trái nghĩa</label>
+          <input class="form-control" id="wordAnt" placeholder="Cách nhau bằng dấu phẩy...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ghi chú cá nhân</label>
+        <textarea class="form-control" id="wordNote" rows="2" placeholder="Mẹo ghi nhớ, ngữ cảnh sử dụng..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL Audio (.mp3) <span class="auto-badge"><i class="ph ph-lightning"></i> Tự động tạo phát âm</span></label>
+        <input type="text" class="form-control" id="wordAudio" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="section-title"><i class="ph-fill ph-image"></i> Hình ảnh minh họa</div>
+      <div class="img-preview" id="imgPreview" onclick="document.getElementById('imgFile').click()">
+        <div id="imgPlaceholder" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <i class="ph ph-camera" style="font-size:2.5rem;"></i>
+          <span style="font-size:0.95rem;font-weight:600;">Nhấn để chọn ảnh từ thiết bị</span>
+        </div>
+        <img id="imgPreviewEl" src="" alt="" style="display:none">
+      </div>
+      <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="previewImg(this)">
+      <div class="form-group" style="margin-top:16px;">
+        <label class="form-label">Hoặc nhập URL hình ảnh</label>
+        <input type="text" class="form-control" id="imgUrl" placeholder="https://..." oninput="document.getElementById('imgPreviewEl').src=this.value; document.getElementById('imgPreviewEl').style.display='block'; document.getElementById('imgPlaceholder').style.display='none';">
+      </div>
+      <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('imgFile').click()"><i class="ph ph-upload-simple"></i> Tải lên</button>
+        <button class="btn btn-sm" style="background:var(--primary-light);color:var(--primary)" onclick="findAutoImage()"><i class="ph ph-magic-wand"></i> Ảnh tự động</button>
+        <button class="btn btn-sm btn-outline" style="border-color:#E2E8F0;color:#64748B;" onclick="searchGoogleImages()"><i class="ph ph-google-logo"></i> Google Ảnh</button>
+        <button class="btn btn-sm" style="background:#FFF1F2;color:var(--red);border:1px solid #FECDD3;" onclick="clearImg()"><i class="ph ph-trash"></i> Xóa ảnh</button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="section-title"><i class="ph-fill ph-folders"></i> Thêm vào chủ đề</div>
+      <div class="topic-chips" id="topicChips">
+        <!-- Will be populated dynamically -->
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="saveWord()"><i class="ph ph-floppy-disk"></i> Lưu từ vựng</button>
+      <button class="btn btn-green" onclick="saveAndNext()"><i class="ph ph-plus"></i> Lưu & thêm tiếp</button>
+      <button class="btn btn-outline" onclick="resetForm()"><i class="ph ph-arrows-clockwise"></i> Nhập lại</button>
+    </div>
+  </div>
+
+  <!-- Bulk mode -->
+  <div id="bulkMode" style="display:none">
+    <div class="form-card">
+      <div class="section-title"><i class="ph-fill ph-list-dashes"></i> Nhập danh sách từ</div>
+      <div style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;line-height:1.5;">Nhập mỗi từ một dòng theo định dạng: <code style="background:var(--bg);padding:4px 8px;border-radius:4px;color:var(--text);font-family:monospace;">tiếng Anh | tiếng Việt</code></div>
+      <textarea class="form-control" id="bulkInput" rows="12" placeholder="apple | quả táo&#10;beautiful | đẹp, xinh đẹp&#10;run | chạy&#10;..."></textarea>
+      
+      <div class="form-group" style="margin-top:20px;">
+        <label class="form-label">Thêm vào chủ đề</label>
+        <select class="form-control" id="bulkTopicSelect">
+          <!-- Will be populated dynamically -->
+        </select>
+      </div>
+      
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <button class="btn btn-primary" onclick="saveBulk()"><i class="ph ph-floppy-disk"></i> Lưu danh sách</button>
+        <button class="btn btn-outline" style="color:var(--red);border-color:var(--red);" onclick="document.getElementById('bulkInput').value=''"><i class="ph ph-trash"></i> Xóa hết</button>
+      </div>
+      <div id="bulkResult" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <!-- CSV mode -->
+  <div id="csvMode" style="display:none">
+    <div class="form-card">
+      <div class="section-title"><i class="ph-fill ph-file-csv"></i> Nhập từ file CSV</div>
+      <div class="csv-area" onclick="document.getElementById('csvFile').click()" id="csvDrop">
+        <i class="ph ph-upload-simple" style="font-size:3rem;color:var(--primary);margin-bottom:16px;display:block;"></i>
+        <div style="font-weight:700;font-size:1.1rem;color:var(--text);">Nhấn để chọn file hoặc kéo thả vào đây</div>
+        <div style="font-size:0.9rem;color:var(--text-secondary);margin-top:8px">Hỗ trợ định dạng .csv - Tối đa 500 từ</div>
+      </div>
+      <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="handleCsv(this)">
+      
+      <div class="form-group" style="margin-top:24px;">
+        <label class="form-label">Thêm vào chủ đề (nếu file không chỉ định)</label>
+        <select class="form-control" id="csvTopicSelect">
+          <!-- Will be populated dynamically -->
+        </select>
+      </div>
+      
+      <div style="margin-top:24px;background:var(--bg);border-radius:var(--radius-sm);padding:20px;border:1px solid var(--border);">
+        <div style="font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><i class="ph ph-info"></i> Hướng dẫn định dạng CSV:</div>
+        <div style="overflow-x:auto;">
+          <code style="font-size:0.9rem;color:var(--text-secondary);white-space:pre;display:block;line-height:1.6;">en,vi,ipa,type,example
+apple,quả táo,/ˈæpl/,n.,I eat an apple every day.
+run,chạy,/rʌn/,v.,She runs fast.
+beautiful,xinh đẹp,/ˈbjuːtɪfl/,adj.,</code>
+        </div>
+        <button class="btn btn-sm btn-outline" style="margin-top:16px" onclick="downloadTemplate()"><i class="ph ph-download-simple"></i> Tải file mẫu CSV</button>
+      </div>
+      <div id="csvResult" style="margin-top:16px"></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/api.js"></script>
+<script>
+let currentTopics = [];
+
+(async () => {
+  const ok = await VM.init();
+  if (!ok) { window.location.href = 'index.html'; return; }
+  
+  if(localStorage.getItem('vm_dark')==='1'){ 
+    document.body.classList.add('dark'); 
+    document.getElementById('darkToggle').innerHTML='<i class="ph ph-sun"></i>'; 
+  }
+  
+  await loadTopics();
+})();
+
+async function loadTopics() {
+  try {
+    currentTopics = await Api.topics.getAll();
+    renderTopics();
+  } catch(e) {
+    showToast('Lỗi tải danh sách chủ đề: ' + e.message, 'error');
+  }
+}
+
+function renderTopics() {
+  // Render chips for single add
+  const tc = document.getElementById('topicChips');
+  tc.innerHTML = '';
+  currentTopics.forEach((t, index) => { 
+    const iconHtml = t.icon ? `<i class="ph ${t.icon}"></i>` : `<i class="ph ph-books"></i>`;
+    const selClass = index === 0 ? 'sel' : '';
+    tc.innerHTML += `<span class="topic-chip ${selClass}" onclick="document.querySelectorAll('.topic-chip').forEach(c=>c.classList.remove('sel')); this.classList.add('sel')" data-id="${t.id}">${iconHtml} ${t.name}</span>`; 
+  });
+  
+  // Render options for bulk/csv
+  let optionsHtml = '';
+  currentTopics.forEach(t => {
+    optionsHtml += `<option value="${t.id}">${t.name}</option>`;
+  });
+  document.getElementById('bulkTopicSelect').innerHTML = optionsHtml;
+  document.getElementById('csvTopicSelect').innerHTML = optionsHtml;
+  
+  // Try to select topic from URL if present
+  const params = new URLSearchParams(window.location.search);
+  const topicId = params.get('topicId');
+  if (topicId) {
+    const chip = document.querySelector(`.topic-chip[data-id="${topicId}"]`);
+    if (chip) {
+      document.querySelectorAll('.topic-chip').forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+    }
+    
+    document.getElementById('bulkTopicSelect').value = topicId;
+    document.getElementById('csvTopicSelect').value = topicId;
+  }
+}
+
+function setAddMode(mode, btn){
+  ['singleMode','bulkMode','csvMode'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById(mode+'Mode').style.display='block';
+  document.querySelectorAll('.mode-tab').forEach(c=>c.classList.remove('active')); 
+  btn.classList.add('active');
+}
+
+let lookupTimer=null;
+function autoLookup(val){
+  clearTimeout(lookupTimer);
+  if(!val.trim()){ document.getElementById('lookupStatus').innerHTML=''; return; }
+  
+  lookupTimer=setTimeout(async()=>{
+    const st=document.getElementById('lookupStatus');
+    st.className='lookup-status loading'; 
+    st.innerHTML='<i class="ph ph-spinner-gap"></i> Đang tra cứu từ điển...';
+    
+    try {
+      const r=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(val.trim())}`);
+      if(!r.ok) throw new Error();
+      const data=await r.json();
+      const entry=data[0];
+      
+      const phonetic=entry.phonetics?.find(p=>p.text)?.text||'';
+      const meaning=entry.meanings?.[0];
+      const def=meaning?.definitions?.[0];
+      
+      if(phonetic) document.getElementById('wordIpa').value=phonetic;
+      
+      const audioUrl = entry.phonetics?.find(p=>p.audio && p.audio.trim() !== '')?.audio || '';
+      if(audioUrl) {
+        document.getElementById('wordAudio').value = audioUrl;
+      } else {
+        document.getElementById('wordAudio').value = `https://dict.youdao.com/dictvoice?type=2&audio=${encodeURIComponent(val.trim())}`;
+      }
+      
+      if(meaning?.partOfSpeech){
+        const map={noun:'n.',verb:'v.',adjective:'adj.',adverb:'adv.',preposition:'prep.',conjunction:'conj.'};
+        const sel=document.getElementById('wordType');
+        const v=map[meaning.partOfSpeech]||'n.';
+        for(let o of sel.options){ if(o.value===v){o.selected=true;break;} }
+      }
+      
+      if(def?.example) document.getElementById('wordExample').value=def.example;
+      if(def?.synonyms?.length) document.getElementById('wordSyn').value=def.synonyms.slice(0,3).join(', ');
+      if(def?.antonyms?.length) document.getElementById('wordAnt').value=def.antonyms.slice(0,3).join(', ');
+      
+      st.className='lookup-status done'; 
+      st.innerHTML='<i class="ph-fill ph-check-circle"></i> Đã tìm thấy! Vui lòng nhập nghĩa tiếng Việt.';
+    } catch {
+      st.className='lookup-status err'; 
+      st.innerHTML='<i class="ph-fill ph-warning-circle"></i> Không tìm thấy tự động. Vui lòng nhập thủ công.';
+      document.getElementById('wordAudio').value = `https://dict.youdao.com/dictvoice?type=2&audio=${encodeURIComponent(val.trim())}`;
+    }
+  }, 800);
+}
+
+function previewImg(input){
+  const f=input.files[0]; if(!f) return;
+  
+  if (!f.type.startsWith('image/')) {
+    showToast('Vui lòng chọn file hình ảnh', 'error');
+    return;
+  }
+  
+  const reader=new FileReader();
+  reader.onload=e=>{ 
+    document.getElementById('imgPreviewEl').src=e.target.result; 
+    document.getElementById('imgPreviewEl').style.display='block'; 
+    document.getElementById('imgPlaceholder').style.display='none'; 
+    document.getElementById('imgUrl').value = '';
+  };
+  reader.readAsDataURL(f);
+}
+
+function clearImg(){
+  document.getElementById('imgPreviewEl').src=''; 
+  document.getElementById('imgPreviewEl').style.display='none';
+  document.getElementById('imgPlaceholder').style.display='flex'; 
+  document.getElementById('imgFile').value='';
+  document.getElementById('imgUrl').value='';
+}
+
+function findAutoImage(){
+  const word=document.getElementById('wordEn').value.trim();
+  if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước khi tìm ảnh','error'); return; }
+  
+  // Use a real photo placeholder service based on keyword
+  const url=`https://loremflickr.com/400/400/${encodeURIComponent(word)}`;
+  document.getElementById('imgPreviewEl').src=url; 
+  document.getElementById('imgPreviewEl').style.display='block';
+  document.getElementById('imgPlaceholder').style.display='none';
+  document.getElementById('imgUrl').value = url;
+  showToast('Đã lấy ảnh ngẫu nhiên từ kho ảnh!');
+}
+
+function searchGoogleImages(){
+  const word=document.getElementById('wordEn').value.trim();
+  if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước để tìm kiếm','error'); return; }
+  window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(word + ' clipart OR illustration')}`, 'google_img_search');
+}
+
+function getSelectedTopicId(){ 
+  const sel = document.querySelector('.topic-chip.sel');
+  return sel ? parseInt(sel.dataset.id) : null; 
+}
+
+async function saveWord(){
+  const en=document.getElementById('wordEn').value.trim();
+  const vi=document.getElementById('wordVi').value.trim();
+  const topicId = getSelectedTopicId();
+  
+  if(!en){ showToast('Vui lòng nhập từ tiếng Anh','error'); return; }
+  if(!vi){ showToast('Vui lòng nhập nghĩa tiếng Việt','error'); return; }
+  if(!topicId){ showToast('Vui lòng chọn chủ đề','error'); return; }
+  
+  const payload = {
+    topic_id: topicId,
+    en: en,
+    vi: vi,
+    ipa: document.getElementById('wordIpa').value.trim(),
+    type: document.getElementById('wordType').value,
+    example: document.getElementById('wordExample').value.trim(),
+    image: document.getElementById('imgPreviewEl').src === window.location.href ? '' : document.getElementById('imgPreviewEl').src,
+    audio: document.getElementById('wordAudio').value.trim()
+  };
+  
+  try {
+    const submitBtn = document.querySelector('button[onclick="saveWord()"]');
+    const oldHtml = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="ph ph-spinner-gap ph-spin"></i> Đang lưu...';
+    submitBtn.disabled = true;
+    
+    await Api.words.create(payload);
+    
+    showToast(`Đã thêm từ "${en}" thành công!`);
+    resetForm();
+    
+    submitBtn.innerHTML = oldHtml;
+    submitBtn.disabled = false;
+  } catch(e) {
+    showToast(e.message, 'error');
+    document.querySelector('button[onclick="saveWord()"]').innerHTML = '<i class="ph ph-floppy-disk"></i> Lưu từ vựng';
+    document.querySelector('button[onclick="saveWord()"]').disabled = false;
+  }
+}
+
+function saveAndNext(){ 
+  saveWord(); 
+  setTimeout(() => document.getElementById('wordEn').focus(), 500); 
+}
+
+function resetForm(){
+  ['wordEn','wordIpa','wordVi','wordExample','wordSyn','wordAnt','wordNote','imgUrl','wordAudio'].forEach(id=> {
+    const el = document.getElementById(id);
+    if(el) el.value='';
+  });
+  document.getElementById('lookupStatus').innerHTML='';
+  clearImg();
+}
+
+async function saveBulk(){
+  const lines=document.getElementById('bulkInput').value.split('\n').filter(l=>l.trim());
+  const topicId = parseInt(document.getElementById('bulkTopicSelect').value);
+  
+  if(lines.length === 0) { showToast('Vui lòng nhập danh sách từ', 'error'); return; }
+  if(!topicId) { showToast('Vui lòng chọn chủ đề', 'error'); return; }
+  
+  const wordsToImport = [];
+  let errors = 0;
+  
+  lines.forEach(line=>{
+    const parts=line.split('|').map(s=>s.trim());
+    if(parts.length>=2 && parts[0] && parts[1]){ 
+      wordsToImport.push({
+        en: parts[0],
+        vi: parts[1],
+        type: 'n.' // default
+      });
+    } else {
+      errors++;
+    }
+  });
+  
+  if (wordsToImport.length === 0) {
+    showToast('Không có từ vựng nào hợp lệ. Vui lòng kiểm tra lại định dạng', 'error');
+    return;
+  }
+  
+  try {
+    const submitBtn = document.querySelector('button[onclick="saveBulk()"]');
+    submitBtn.innerHTML = '<i class="ph ph-spinner-gap ph-spin"></i> Đang lưu...';
+    submitBtn.disabled = true;
+    
+    const result = await Api.words.bulkImport(topicId, wordsToImport);
+    
+    document.getElementById('bulkResult').innerHTML=`
+      <div style="padding:16px;border-radius:var(--radius-sm);background:var(--green-bg);border:1px solid var(--green);color:var(--green);">
+        <div style="font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <i class="ph-fill ph-check-circle"></i> Đã thêm ${result.added} từ thành công!
+        </div>
+        ${errors ? `<div style="font-size:0.9rem;opacity:0.8;">Bỏ qua ${errors} dòng không đúng định dạng.</div>` : ''}
+      </div>`;
+      
+    document.getElementById('bulkInput').value = '';
+    showToast(`Đã thêm ${result.added} từ vựng`);
+    
+    submitBtn.innerHTML = '<i class="ph ph-floppy-disk"></i> Lưu danh sách';
+    submitBtn.disabled = false;
+  } catch(e) {
+    showToast(e.message, 'error');
+    document.querySelector('button[onclick="saveBulk()"]').innerHTML = '<i class="ph ph-floppy-disk"></i> Lưu danh sách';
+    document.querySelector('button[onclick="saveBulk()"]').disabled = false;
+  }
+}
+
+function downloadTemplate(){
+  const csv='en,vi,ipa,type,example\napple,quả táo,/ˈæpl/,n.,I eat an apple every day.\nbeautiful,đẹp,/ˈbjuːtɪfl/,adj.,She is beautiful.\nrun,chạy,/rʌn/,v.,I run every morning.';
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a'); 
+  a.href=URL.createObjectURL(blob); 
+  a.download='vocabmaster_template.csv'; 
+  a.click();
+}
+
+function handleCsv(input){
+  const f=input.files[0]; if(!f) return;
+  const topicId = parseInt(document.getElementById('csvTopicSelect').value);
+  
+  if(!topicId) { showToast('Vui lòng chọn chủ đề trước', 'error'); return; }
+  
+  const reader=new FileReader();
+  reader.onload=async (e)=>{
+    const text = e.target.result;
+    const lines = text.split('\n').filter(l => l.trim() !== '');
+    
+    if (lines.length <= 1) {
+      showToast('File CSV trống hoặc chỉ có header', 'error');
+      return;
+    }
+    
+    // Parse header to map columns
+    const header = lines[0].toLowerCase().split(',').map(s => s.trim());
+    const enIdx = header.indexOf('en');
+    const viIdx = header.indexOf('vi');
+    
+    if (enIdx === -1 || viIdx === -1) {
+      showToast('File CSV phải có cột "en" và "vi"', 'error');
+      return;
+    }
+    
+    const ipaIdx = header.indexOf('ipa');
+    const typeIdx = header.indexOf('type');
+    const exampleIdx = header.indexOf('example');
+    
+    const wordsToImport = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+      // Basic CSV parsing (doesn't handle quotes well, but okay for simple use case)
+      const values = lines[i].split(',').map(s => s.trim());
+      
+      const en = values[enIdx];
+      const vi = values[viIdx];
+      
+      if (en && vi) {
+        wordsToImport.push({
+          en: en,
+          vi: vi,
+          ipa: ipaIdx !== -1 ? values[ipaIdx] : '',
+          type: typeIdx !== -1 ? values[typeIdx] : 'n.',
+          example: exampleIdx !== -1 ? values[exampleIdx] : ''
+        });
+      }
+    }
+    
+    try {
+      document.getElementById('csvResult').innerHTML='<div style="padding:16px;border-radius:var(--radius-sm);background:var(--primary-light);color:var(--primary);"><i class="ph ph-spinner-gap ph-spin"></i> Đang xử lý file CSV...</div>';
+      
+      const result = await Api.words.bulkImport(topicId, wordsToImport);
+      
+      document.getElementById('csvResult').innerHTML=`
+        <div style="padding:16px;border-radius:var(--radius-sm);background:var(--green-bg);border:1px solid var(--green);color:var(--green);">
+          <div style="font-weight:700;display:flex;align-items:center;gap:8px;">
+            <i class="ph-fill ph-check-circle"></i> Đã import thành công ${result.added} từ vựng!
+          </div>
+        </div>`;
+      showToast(`Đã nhập ${result.added} từ!`);
+    } catch(err) {
+      document.getElementById('csvResult').innerHTML=`<div style="padding:16px;border-radius:var(--radius-sm);background:#FFF1F2;border:1px solid #FECDD3;color:var(--red);"><i class="ph-fill ph-warning-circle"></i> Lỗi: ${err.message}</div>`;
+    }
+    
+    input.value = ''; // Reset file input
+  };
+  reader.readAsText(f);
+}
+
+function showToast(msg,type='success'){
+  const t=document.createElement('div'); 
+  t.className=`toast ${type}`; 
+  const icon = type === 'error' ? 'ph-x-circle' : 'ph-check-circle';
+  t.innerHTML=`<i class="ph-fill ${icon}"></i> ${msg}`;
+  document.getElementById('toastContainer').appendChild(t); 
+  setTimeout(()=>t.remove(),3500);
+}
+
+document.getElementById('darkToggle').addEventListener('click',()=>{ 
+  document.body.classList.toggle('dark'); 
+  const d = document.body.classList.contains('dark');
+  document.getElementById('darkToggle').innerHTML=d?'<i class="ph ph-sun"></i>':'<i class="ph ph-moon"></i>'; 
+  localStorage.setItem('vm_dark',d?'1':'0'); 
+});
+</script>
+</body>
+</html>

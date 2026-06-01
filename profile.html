@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hồ sơ - VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<!-- Professional Icons (Phosphor Icons) -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+.profile-wrap{max-width:900px;margin:0 auto;padding:32px 20px}
+.profile-hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary));border-radius:var(--radius);padding:40px;margin-bottom:32px;position:relative;overflow:hidden;color:white;box-shadow:var(--shadow-lg);}
+.profile-hero::before{content:'';position:absolute;top:-80px;right:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent);pointer-events:none;}
+.profile-avatar{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:900;border:4px solid rgba(255,255,255,.3);margin-bottom:20px;position:relative;cursor:pointer;backdrop-filter:blur(8px);transition:var(--transition);overflow:hidden;}
+.profile-avatar:hover{transform:scale(1.05);border-color:rgba(255,255,255,0.5);}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;}
+.avatar-edit{position:absolute;bottom:0;right:0;width:32px;height:32px;border-radius:50%;background:white;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:var(--shadow);}
+.profile-name{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px;}
+.profile-email{opacity:.8;font-size:1rem;margin-bottom:24px;display:flex;align-items:center;gap:6px;}
+.profile-badges{display:flex;gap:12px;flex-wrap:wrap}
+.pb{padding:8px 16px;border-radius:99px;background:rgba(0,0,0,.2);font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.1);}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.profile-card{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.pc-title{font-weight:800;font-size:1.2rem;margin-bottom:24px;display:flex;align-items:center;gap:12px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:16px;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-size:.95rem}
+.info-row:last-child{border:none}
+.info-label{color:var(--text-secondary);font-weight:600}
+.info-val{font-weight:700;color:var(--text);}
+.edit-btn{background:var(--primary-light);border:none;color:var(--primary);font-weight:600;font-size:.85rem;cursor:pointer;padding:6px 12px;border-radius:99px;transition:all .2s;display:flex;align-items:center;gap:6px;margin-left:auto;}
+.edit-btn:hover{background:var(--primary);color:white;}
+
+.notif-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)}
+.notif-row:last-child{border:none}
+.notif-label{font-weight:600;font-size:1rem;color:var(--text);margin-bottom:4px;}
+.notif-sub{font-size:.85rem;color:var(--text-secondary)}
+
+.toggle{width:50px;height:28px;border-radius:99px;background:var(--border);position:relative;cursor:pointer;transition:all .3s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle::after{content:'';width:22px;height:22px;border-radius:50%;background:white;position:absolute;top:3px;left:3px;transition:all .3s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.toggle.on::after{left:25px}
+
+.danger-zone{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid #FECDD3;margin-top:32px;box-shadow:0 4px 20px rgba(225,29,72,0.05);}
+.dz-title{font-weight:800;color:var(--red);margin-bottom:16px;font-size:1.2rem;display:flex;align-items:center;gap:8px;}
+
+/* Custom file upload for avatar */
+input[type="file"] { display: none; }
+
+@media(max-width:768px){
+  .profile-grid{grid-template-columns:1fr}
+}
+
+/* Large screen (1440px+) */
+@media (min-width: 1440px) {
+  .profile-wrap { max-width: 1100px; padding: 48px 32px; }
+  .profile-hero { padding: 52px; }
+  .profile-avatar { width: 120px; height: 120px; font-size: 3.2rem; }
+  .profile-name { font-size: 2.4rem; }
+  .profile-email { font-size: 1.1rem; }
+  .profile-grid { gap: 32px; }
+  .profile-card { padding: 40px; }
+  .pc-title { font-size: 1.35rem; margin-bottom: 28px; }
+  .info-row { padding: 16px 0; font-size: 1rem; }
+  .danger-zone { padding: 40px; }
+}
+
+/* Extra large screen (1920px+ / 24-inch) */
+@media (min-width: 1920px) {
+  .profile-wrap { max-width: 1400px; padding: 64px 60px; }
+  .profile-hero { padding: 72px; border-radius: 28px; }
+  .profile-hero::before { width: 420px; height: 420px; }
+  .profile-avatar { width: 140px; height: 140px; font-size: 3.8rem; }
+  .avatar-edit { width: 40px; height: 40px; font-size: 1.2rem; }
+  .profile-name { font-size: 2.8rem; }
+  .profile-email { font-size: 1.2rem; margin-bottom: 32px; }
+  .pb { padding: 10px 20px; font-size: 0.95rem; }
+  .profile-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .profile-card { padding: 48px; border-radius: 28px; }
+  .pc-title { font-size: 1.5rem; margin-bottom: 32px; padding-bottom: 20px; }
+  .info-row { padding: 20px 0; font-size: 1.05rem; }
+  .info-label { font-size: 1rem; }
+  .notif-label { font-size: 1.1rem; }
+  .notif-sub { font-size: 0.95rem; }
+  .toggle { width: 60px; height: 34px; }
+  .toggle::after { width: 28px; height: 28px; top: 3px; left: 3px; }
+  .toggle.on::after { left: 29px; }
+  .danger-zone { padding: 52px; margin-top: 40px; }
+  .dz-title { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="topics.html" class="navbar-brand">
+    <i class="ph-fill ph-books" style="color: var(--primary); font-size: 1.8rem;"></i>
+    Vocab<span>Master</span>
+  </a>
+  
+  <div class="navbar-actions">
+    <button class="btn-icon" id="darkToggle" title="Giao diện tối"><i class="ph ph-moon"></i></button>
+    <button class="btn-icon" onclick="window.location.href='topics.html'" title="Trang chủ"><i class="ph ph-house"></i></button>
+  </div>
+</nav>
+
+<main style="margin-top:var(--nav-h)">
+<div class="profile-wrap">
+  <!-- Hero -->
+  <div class="profile-hero">
+    <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarUpload').click()">
+      <span id="avatarText"><i class="ph ph-user"></i></span>
+      <div class="avatar-edit"><i class="ph ph-camera"></i></div>
+    </div>
+    <input type="file" id="avatarUpload" accept="image/*" onchange="uploadAvatar(event)">
+    <div class="profile-name" id="profileName">Đang tải...</div>
+    <div class="profile-email" id="profileEmail"><i class="ph ph-envelope"></i> loading@example.com</div>
+    <div class="profile-badges">
+      <div class="pb"><i class="ph-fill ph-books" style="color:#60A5FA;"></i> <span id="heroWords">0</span> từ đã học</div>
+      <div class="pb"><i class="ph-fill ph-student" style="color:#34D399;"></i> <span id="heroLevel">Beginner</span></div>
+      <div class="pb"><i class="ph-fill ph-calendar-blank" style="color:#A78BFA;"></i> Tham gia <span id="heroJoin">--/--</span></div>
+    </div>
+  </div>
+
+  <!-- Edit form (hidden by default) -->
+  <div id="editForm" style="display:none" class="profile-card" style="margin-bottom:24px">
+    <div class="pc-title"><i class="ph ph-pencil-simple"></i> Cập nhật thông tin</div>
+    <div class="form-group">
+      <label class="form-label">Tên hiển thị</label>
+      <input class="form-control" id="editName">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-control" id="editEmail" disabled style="background:var(--bg);cursor:not-allowed;opacity:0.7;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Trình độ</label>
+      <select class="form-control" id="editLevel">
+        <option value="Beginner">Beginner (Cơ bản)</option>
+        <option value="Intermediate">Intermediate (Trung bình)</option>
+        <option value="Advanced">Advanced (Nâng cao)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mục tiêu học từ/ngày</label>
+      <select class="form-control" id="editGoal">
+        <option value="5">5 từ</option>
+        <option value="10">10 từ</option>
+        <option value="15">15 từ</option>
+        <option value="20">20 từ</option>
+        <option value="30">30 từ</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <button class="btn btn-primary" onclick="saveProfile()"><i class="ph ph-floppy-disk"></i> Lưu thay đổi</button>
+      <button class="btn btn-outline" onclick="document.getElementById('editForm').style.display='none'">Huỷ</button>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Info card -->
+    <div class="profile-card">
+      <div class="pc-title"><i class="ph ph-user-circle"></i> Thông tin cá nhân <button class="edit-btn" onclick="openEdit()"><i class="ph ph-pencil"></i> Chỉnh sửa</button></div>
+      <div class="info-row"><span class="info-label">Họ và tên</span><span class="info-val" id="infoName">—</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val" id="infoEmail">—</span></div>
+      <div class="info-row"><span class="info-label">Mật khẩu</span><span class="info-val" id="infoPasswordRow">•••••••• <button class="edit-btn" style="padding:4px 10px;font-size:.8rem;" id="passwordToggleBtn" onclick="togglePasswordVisibility()">Hiện</button></span></div>
+      <div class="info-row"><span class="info-label">Trình độ</span><span class="info-val" id="infoLevel">—</span></div>
+      <div class="info-row"><span class="info-label">Ngày tham gia</span><span class="info-val" id="infoJoin">—</span></div>
+      <div class="info-row"><span class="info-label">Mục tiêu hằng ngày</span><span class="info-val" id="infoGoal">10 từ</span></div>
+    </div>
+
+    <!-- Settings -->
+    <div class="profile-card">
+      <div class="pc-title"><i class="ph ph-gear"></i> Tùy chỉnh ứng dụng</div>
+      <div class="notif-row">
+        <div><div class="notif-label">Giao diện tối (Dark mode)</div><div class="notif-sub">Dịu mắt khi sử dụng ban đêm</div></div>
+        <div class="toggle" id="darkToggleProfile" onclick="toggleDarkProfile(this)"></div>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Tự động phát âm</div><div class="notif-sub">Đọc từ vựng khi lật thẻ</div></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="form-group" style="margin-top:20px;margin-bottom:0">
+        <label class="form-label"><i class="ph ph-translate"></i> Ngôn ngữ giao diện</label>
+        <select class="form-control"><option>Tiếng Việt</option><option>English</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danger zone -->
+  <div class="danger-zone">
+    <div class="dz-title"><i class="ph ph-warning-circle"></i> Vùng nguy hiểm</div>
+    <p style="color:var(--text-secondary);margin-bottom:20px;font-size:0.95rem;">Các hành động này có thể xóa bỏ hoàn toàn dữ liệu của bạn và không thể khôi phục lại được.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-outline" style="border-color:#FCA5A5;color:var(--red);" onclick="resetProgress()"><i class="ph ph-arrows-clockwise"></i> Đặt lại tiến trình</button>
+      <button class="btn btn-outline" style="border-color:var(--border);" onclick="exportData()"><i class="ph ph-download-simple"></i> Sao lưu dữ liệu</button>
+      <button class="btn btn-danger" onclick="deleteAccount()"><i class="ph ph-trash"></i> Xóa tài khoản</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/api.js"></script>
+<script>
+(async () => {
+  const ok = await VM.init();
+  if (!ok) { window.location.href = 'index.html'; return; }
+  
+  if(localStorage.getItem('vm_dark')==='1'){ 
+    document.body.classList.add('dark'); 
+    document.getElementById('darkToggle').innerHTML = '<i class="ph ph-sun"></i>'; 
+    document.getElementById('darkToggleProfile').classList.add('on'); 
+  }
+  
+  loadProfileData();
+})();
+
+function loadProfileData() {
+  const u = VM.user;
+  const p = VM.progress;
+  
+  if(u.avatar && (u.avatar.startsWith('data:') || u.avatar.startsWith('http') || u.avatar.length > 10)) {
+    document.getElementById('avatarText').innerHTML = `<img src="${u.avatar}" alt="Avatar">`;
+  } else {
+    document.getElementById('avatarText').innerHTML = u.avatar || u.name.charAt(0).toUpperCase();
+  }
+  
+  document.getElementById('profileName').textContent=u.name;
+  document.getElementById('profileEmail').innerHTML=`<i class="ph ph-envelope"></i> ${u.email}`;
+  
+  const savedPass = sessionStorage.getItem('vm_pass');
+  const passwordRow = document.getElementById('infoPasswordRow');
+  if (savedPass) {
+    passwordRow.innerHTML = `•••••••• <button class="edit-btn" style="padding:4px 10px;font-size:.8rem;" id="passwordToggleBtn" onclick="togglePasswordVisibility()">Hiện</button>`;
+    passwordRow.dataset.password = savedPass;
+    passwordRow.dataset.visible = 'false';
+  } else {
+    passwordRow.textContent = 'Không lưu';
+  }
+  
+  // Calculate total words learned properly if needed
+  let totalWords = p.totalWordsLearned || 0;
+  document.getElementById('heroWords').textContent=totalWords;
+  document.getElementById('heroLevel').textContent=u.level||'Beginner';
+  document.getElementById('heroJoin').textContent=new Date(u.joinDate||Date.now()).toLocaleDateString('vi-VN',{month:'numeric',year:'numeric'});
+  
+  document.getElementById('infoName').textContent=u.name;
+  document.getElementById('infoEmail').textContent=u.email;
+  document.getElementById('infoLevel').textContent=u.level||'Beginner';
+  document.getElementById('infoJoin').textContent=new Date(u.joinDate||Date.now()).toLocaleDateString('vi-VN');
+  document.getElementById('infoGoal').textContent=(p.dailyGoal||10)+' từ';
+}
+
+function togglePasswordVisibility() {
+  const passwordRow = document.getElementById('infoPasswordRow');
+  const btn = document.getElementById('passwordToggleBtn');
+  const savedPass = passwordRow.dataset.password;
+  if (!savedPass) return;
+
+  const visible = passwordRow.dataset.visible === 'true';
+  if (visible) {
+    passwordRow.innerHTML = `•••••••• <button class="edit-btn" style="padding:4px 10px;font-size:.8rem;" id="passwordToggleBtn" onclick="togglePasswordVisibility()">Hiện</button>`;
+    passwordRow.dataset.visible = 'false';
+  } else {
+    passwordRow.innerHTML = `${savedPass} <button class="edit-btn" style="padding:4px 10px;font-size:.8rem;" id="passwordToggleBtn" onclick="togglePasswordVisibility()">Ẩn</button>`;
+    passwordRow.dataset.visible = 'true';
+  }
+}
+
+function openEdit(){
+  document.getElementById('editForm').style.display='block';
+  document.getElementById('editName').value=VM.user.name;
+  document.getElementById('editEmail').value=VM.user.email;
+  document.getElementById('editLevel').value=VM.user.level || 'Beginner';
+  document.getElementById('editGoal').value=VM.progress.dailyGoal || 10;
+  
+  window.scrollTo({ top: document.getElementById('editForm').offsetTop - 100, behavior: 'smooth' });
+}
+
+async function saveProfile(){
+  const name=document.getElementById('editName').value.trim();
+  if(!name){ showToast('Tên không được để trống','error'); return; }
+  
+  const level=document.getElementById('editLevel').value;
+  
+  try {
+    const updated = await Api.users.updateProfile({ name, level });
+    
+    // Also update local progress preference if we had an API for it
+    VM.progress.dailyGoal=parseInt(document.getElementById('editGoal').value)||10;
+    // Mock save progress
+    localStorage.setItem('vm_progress', JSON.stringify(VM.progress));
+    
+    document.getElementById('editForm').style.display='none';
+    showToast('Cập nhật thông tin thành công!');
+    loadProfileData();
+  } catch(e) {
+    showToast(e.message, 'error');
+  }
+}
+
+async function uploadAvatar(e) {
+  const file = e.target.files[0];
+  if (!file) {
+    e.target.value = '';
+    return;
+  }
+  
+  if (!file.type.startsWith('image/')) {
+    showToast('Vui lòng chọn file hình ảnh', 'error');
+    e.target.value = '';
+    return;
+  }
+  
+  // Compress the image before uploading so the base64 payload stays within server limits
+  try {
+    const dataUrl = await compressAvatarFile(file);
+    await Api.users.updateProfile({ avatar: dataUrl });
+    showToast('Đã cập nhật ảnh đại diện');
+    loadProfileData();
+  } catch (err) {
+    showToast(err.message || 'Lỗi khi tải ảnh đại diện', 'error');
+  } finally {
+    e.target.value = '';
+  }
+}
+
+async function compressAvatarFile(file, maxWidth = 800, maxHeight = 800) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+        const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let quality = 0.92;
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const maxBytes = 10 * 1024 * 1024;
+        while (dataUrl.length > maxBytes && quality > 0.65) {
+          quality -= 0.07;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+
+        if (dataUrl.length > maxBytes) {
+          reject(new Error('Ảnh quá lớn, vui lòng chọn ảnh nhỏ hơn 10MB'));
+          return;
+        }
+
+        resolve(dataUrl);
+      };
+      img.onerror = () => reject(new Error('Không thể đọc file ảnh'));
+      img.src = event.target.result;
+    };
+    reader.onerror = () => reject(new Error('Không thể đọc file ảnh'));
+    reader.readAsDataURL(file);
+  });
+}
+
+
+
+function toggleDarkProfile(el){
+  el.classList.toggle('on');
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  document.getElementById('darkToggle').innerHTML = d ? '<i class="ph ph-sun"></i>' : '<i class="ph ph-moon"></i>';
+  localStorage.setItem('vm_dark', d ? '1' : '0');
+}
+
+function exportData(){
+  const data={user:VM.user, progress:VM.progress};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); 
+  a.href=URL.createObjectURL(blob); 
+  a.download='vocabmaster_backup.json'; 
+  a.click();
+  showToast('Đã xuất dữ liệu sao lưu!');
+}
+
+function resetProgress(){
+  if(confirm('Bạn có chắc muốn đặt lại toàn bộ tiến trình học tập? Dữ liệu thống kê sẽ bị xoá nhưng từ vựng vẫn được giữ nguyên.')){ 
+    // This is mock, in a real app this would call an API
+    VM.progress.total_words_learned=0; 
+    VM.progress.topic_progress = {};
+    localStorage.setItem('vm_progress', JSON.stringify(VM.progress));
+    
+    showToast('Đã đặt lại tiến trình học tập','warning'); 
+    setTimeout(()=>location.reload(),1500); 
+  }
+}
+
+function deleteAccount(){
+  if(confirm('CẢNH BÁO: Bạn có chắc chắn muốn XOÁ hoàn toàn tài khoản? Mọi dữ liệu sẽ bị xóa vĩnh viễn!')){ 
+    localStorage.clear(); 
+    window.location.href='index.html'; 
+  }
+}
+
+function showToast(msg,type='success'){
+  const t=document.createElement('div'); 
+  t.className=`toast ${type}`; 
+  const icon = type === 'error' ? 'ph-x-circle' : (type === 'warning' ? 'ph-warning' : 'ph-check-circle');
+  t.innerHTML=`<i class="ph-fill ${icon}"></i> ${msg}`;
+  document.getElementById('toastContainer').appendChild(t); 
+  setTimeout(()=>t.remove(),3500);
+}
+
+document.getElementById('darkToggle').addEventListener('click',()=>{ 
+  document.body.classList.toggle('dark'); 
+  const d=document.body.classList.contains('dark'); 
+  document.getElementById('darkToggle').innerHTML=d?'<i class="ph ph-sun"></i>':'<i class="ph ph-moon"></i>'; 
+  document.getElementById('darkToggleProfile').classList.toggle('on',d); 
+  localStorage.setItem('vm_dark',d?'1':'0'); 
+});
+
+document.addEventListener('click',e=>{ 
+  if(!e.target.closest('.avatar-btn') && !e.target.closest('#userDropdown')) {
+    document.getElementById('userDropdown').classList.remove('open');
+  }
+});
+
+function logout() { 
+  localStorage.removeItem('vm_token'); 
+  localStorage.removeItem('vm_user'); 
+  sessionStorage.removeItem('vm_pass');
+  window.location.href='index.html'; 
+}
+</script>
+</body>
+</html>

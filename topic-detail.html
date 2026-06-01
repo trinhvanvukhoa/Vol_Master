@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi tiết Chủ đề - VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<!-- Professional Icons (Phosphor Icons) -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  /* ===== DETAIL HEADER — Hero section with glassmorphism ===== */
+  .detail-header {
+    position: relative; height: 260px;
+    border-radius: var(--radius-lg); overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+  .detail-header img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .detail-header:hover img { transform: scale(1.03); }
+  .detail-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.55) 50%, rgba(10,10,15,0.15) 100%);
+    display: flex; align-items: flex-end; padding: 28px 36px;
+  }
+  .detail-info { color: white; width: 100%; }
+  .detail-title {
+    font-size: 1.9rem; font-weight: 800; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 14px;
+    letter-spacing: -0.6px; font-family: 'Outfit', sans-serif;
+  }
+  .detail-icon {
+    font-size: 1.6rem; width: 48px; height: 48px;
+    background: var(--primary-glow);
+    padding: 0; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+  .detail-desc {
+    font-size: 0.9rem; color: rgba(255,255,255,0.7);
+    margin-bottom: 16px; max-width: 700px; line-height: 1.7;
+  }
+
+  .stats-row {
+    display: inline-flex; gap: 0; align-items: stretch;
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+  }
+  .stat-item {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px 20px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item .val {
+    font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 7px;
+    font-family: 'Outfit', sans-serif;
+  }
+  .stat-item .lbl {
+    font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.45);
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+
+  /* ===== ACTIONS BAR ===== */
+  .actions-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    background: var(--card); padding: 14px 20px;
+    border-radius: var(--radius); border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    position: sticky; top: 84px; z-index: 900;
+  }
+  .actions-left { display: flex; gap: 10px; flex-wrap: wrap; }
+  .actions-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ===== WORD CARD ===== */
+  .word-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px;
+    display: flex; gap: 16px; align-items: center;
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .word-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--gradient);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .word-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(14, 165, 233, 0.2);
+    transform: translateY(-2px);
+  }
+  .word-card:hover::before { opacity: 1; }
+  .wc-img {
+    width: 64px; height: 64px; border-radius: var(--radius-sm);
+    object-fit: cover; background: var(--gradient-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); font-size: 1.6rem;
+    border: 1px solid rgba(14, 165, 233, 0.12);
+    flex-shrink: 0;
+  }
+  .wc-content { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .wc-en {
+    font-size: 1.1rem; font-weight: 700; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Outfit', sans-serif; letter-spacing: -0.2px;
+  }
+  .wc-ipa {
+    font-size: 0.82rem; color: var(--text-muted);
+    font-family: 'SF Mono', 'Fira Code', monospace; letter-spacing: 0.3px;
+  }
+  .wc-vi { font-size: 0.92rem; color: var(--text-secondary); font-weight: 500; }
+  .wc-type {
+    font-size: 0.7rem; color: var(--primary); font-weight: 700;
+    background: var(--primary-light); padding: 2px 8px;
+    border-radius: 6px; text-transform: lowercase;
+    border: 1px solid rgba(14, 165, 233, 0.15);
+    display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  .wc-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+  /* ===== ICON BUTTONS (card actions) ===== */
+  .btn-icon-sm {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    color: var(--text-muted); font-size: 1.05rem;
+    box-shadow: var(--shadow-xs);
+  }
+  .btn-icon-sm:active { transform: scale(0.92); }
+  .btn-icon-sm.btn-audio:hover {
+    background: rgba(14, 165, 233, 0.1); color: var(--primary);
+    border-color: rgba(14, 165, 233, 0.3); transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+  }
+  .btn-icon-sm.btn-google:hover {
+    background: rgba(234, 67, 53, 0.08); color: #EA4335;
+    border-color: rgba(234, 67, 53, 0.25); transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.12);
+  }
+  .btn-icon-sm.btn-edit:hover {
+    background: rgba(16, 185, 129, 0.08); color: #10B981;
+    border-color: rgba(16, 185, 129, 0.25); transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+  }
+  .btn-icon-sm.btn-pencil:hover {
+    background: rgba(245, 158, 11, 0.08); color: #F59E0B;
+    border-color: rgba(245, 158, 11, 0.25); transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+  }
+
+  /* ===== MOBILE ===== */
+  @media(max-width:768px){
+    .detail-header { height: auto; min-height: 200px; border-radius: var(--radius); }
+    .detail-overlay { padding: 20px; }
+    .detail-title { font-size: 1.5rem; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .detail-icon { width: 40px; height: 40px; font-size: 1.3rem; }
+    .stats-row { width: 100%; flex-wrap: wrap; }
+    .stat-item { padding: 8px 14px; }
+    .actions-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+    .actions-left, .actions-right { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .word-card { flex-direction: column; text-align: center; align-items: center; padding: 16px; gap: 12px; }
+    .word-card::before { display: none; }
+    .wc-img { width: 56px; height: 56px; font-size: 1.5rem; }
+    .wc-actions { margin-top: 6px; }
+    .wc-en { justify-content: center; }
+  }
+
+  /* ===== LARGE SCREEN (1440px+) ===== */
+  @media (min-width: 1440px) {
+    .detail-header { height: 300px; }
+    .detail-overlay { padding: 36px 44px; }
+    .detail-title { font-size: 2.2rem; gap: 16px; }
+    .detail-icon { width: 54px; height: 54px; font-size: 1.8rem; border-radius: 16px; }
+    .detail-desc { font-size: 1rem; max-width: 800px; }
+    .stats-row { border-radius: 16px; }
+    .stat-item { padding: 12px 24px; }
+    .stat-item .val { font-size: 1.3rem; }
+    .actions-bar { padding: 18px 24px; }
+    .word-card { padding: 18px 22px; gap: 18px; }
+    .wc-img { width: 72px; height: 72px; font-size: 1.8rem; }
+    .wc-en { font-size: 1.2rem; }
+    .wc-ipa { font-size: 0.88rem; }
+    .wc-vi { font-size: 1rem; }
+    .btn-icon-sm { width: 38px; height: 38px; font-size: 1.1rem; }
+  }
+
+  /* ===== EXTRA LARGE (1920px+) ===== */
+  @media (min-width: 1920px) {
+    .detail-header { height: 340px; border-radius: 28px; }
+    .detail-overlay { padding: 44px 56px; }
+    .detail-title { font-size: 2.6rem; gap: 20px; }
+    .detail-icon { width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; }
+    .detail-desc { font-size: 1.1rem; max-width: 900px; margin-bottom: 20px; }
+    .stat-item { padding: 14px 28px; }
+    .stat-item .val { font-size: 1.5rem; }
+    .stat-item .lbl { font-size: 0.78rem; }
+    .actions-bar { padding: 22px 28px; border-radius: 22px; }
+    .word-card { padding: 22px 26px; gap: 22px; border-radius: 22px; }
+    .wc-img { width: 84px; height: 84px; font-size: 2.2rem; border-radius: 16px; }
+    .wc-content { gap: 5px; }
+    .wc-en { font-size: 1.3rem; gap: 10px; }
+    .wc-ipa { font-size: 0.92rem; }
+    .wc-vi { font-size: 1.1rem; }
+    .wc-type { font-size: 0.75rem; padding: 3px 10px; }
+    .btn-icon-sm { width: 42px; height: 42px; font-size: 1.2rem; border-radius: 12px; }
+    .wc-actions { gap: 8px; }
+  }
+
+  /* ===== AI WORD MODAL ===== */
+  .ai-modal { max-width: 900px; width: 100%; }
+  .ai-step { display: none; }
+  .ai-step.active { display: block; }
+  .ai-word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; max-height: 55vh; overflow-y: auto; padding-right: 4px; }
+  .ai-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ai-card.loaded { border-color: rgba(14,165,233,0.25); }
+  .ai-card.error-card { border-color: rgba(244,63,94,0.3); }
+  .ai-card-body { display: flex; flex-direction: column; gap: 6px; }
+  .ai-card-en { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .ai-card-ipa { font-size: 0.8rem; color: var(--text-secondary); font-family: monospace; }
+  .ai-card-vi input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 0.85rem; color: var(--text); background: var(--card);
+    outline: none; font-family: inherit; transition: var(--transition-fast);
+  }
+  .ai-card-vi input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+  .ai-card-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+    background: var(--primary-light); color: var(--primary); border-radius: 99px;
+  }
+  .ai-card-status {
+    position: absolute; top: 8px; right: 8px;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .ai-card-status.loading { background: rgba(255,255,255,0.9); color: var(--primary); animation: spin 1s linear infinite; }
+  .ai-card-status.ok { background: var(--green); color: white; }
+  .ai-card-status.err { background: var(--red); color: white; }
+  .ai-progress-bar {
+    height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 12px 0;
+  }
+  .ai-progress-fill {
+    height: 100%; background: var(--gradient); border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .ai-words-input {
+    width: 100%; min-height: 100px; padding: 14px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--card); color: var(--text);
+    font-size: 1rem; font-family: inherit; outline: none; resize: vertical;
+    line-height: 1.6; transition: var(--transition-fast);
+  }
+  .ai-words-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+  .ai-stat-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+  .ai-stat { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+  .ai-stat .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ===== WORD GROUPING ===== */
+  .word-card.selectable { cursor: pointer; user-select: none; }
+  .word-card.selectable:hover {
+    border-color: var(--primary);
+    background: rgba(14,165,233,0.03);
+  }
+  .word-card.selected {
+    border-color: var(--primary) !important;
+    background: rgba(14,165,233,0.06) !important;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.12) !important;
+  }
+  .word-card.selected::before { opacity: 1; }
+  .wc-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s ease;
+    color: transparent; font-size: 0.85rem;
+    background: var(--bg);
+  }
+  .word-card.selected .wc-check {
+    background: var(--gradient);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  /* Selection bar */
+  .selection-bar {
+    display: none; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; padding: 14px 20px;
+    border-radius: var(--radius);
+    background: var(--gradient-soft);
+    border: 1.5px solid rgba(14,165,233,0.2);
+    backdrop-filter: blur(8px);
+    animation: slideUp 0.3s ease;
+  }
+  .selection-bar.active { display: flex; }
+  .selection-bar-info {
+    font-size: 0.92rem; font-weight: 700; color: var(--primary);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .selection-bar-info .sel-count {
+    background: var(--gradient); color: white;
+    border-radius: 99px; padding: 2px 10px;
+    font-size: 0.82rem; min-width: 28px; text-align: center;
+    transition: all 0.2s ease;
+  }
+  .selection-bar-actions { display: flex; gap: 8px; }
+
+  /* Word groups */
+  .word-group-container {
+    border: 2px dashed rgba(14,165,233,0.25);
+    border-radius: var(--radius); padding: 16px;
+    background: rgba(14,165,233,0.02);
+    display: flex; flex-direction: column; gap: 12px;
+    transition: var(--transition); position: relative;
+  }
+  .dark .word-group-container {
+    background: rgba(14,165,233,0.05);
+    border-color: rgba(14,165,233,0.15);
+  }
+  .word-group-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .word-group-title {
+    font-size: 0.78rem; font-weight: 800; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .word-group-title i { font-size: 0.95rem; }
+  .word-group-count {
+    background: var(--primary-light); color: var(--primary);
+    border-radius: 6px; padding: 2px 8px;
+    font-size: 0.72rem; font-weight: 700;
+    border: 1px solid rgba(14,165,233,0.15);
+  }
+  .btn-dissolve {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.76rem; font-weight: 600;
+    color: var(--text-muted); background: var(--card);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 12px; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-dissolve:hover {
+    color: var(--red); border-color: rgba(244,63,94,0.3);
+    background: rgba(244,63,94,0.05);
+  }
+
+  .free-words-label {
+    font-size: 0.76rem; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;
+    padding: 4px 0 8px 4px;
+    display: flex; align-items: center; gap: 6px;
+    border-top: 1px dashed var(--border);
+    margin-top: 4px; padding-top: 16px;
+  }
+
+  @media(max-width:768px){
+    .selection-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+    .selection-bar-actions { justify-content: stretch; }
+    .selection-bar-actions .btn { flex: 1; justify-content: center; }
+    .word-group-container { padding: 12px; }
+  }
+  @media(min-width:1440px){
+    .word-group-container { padding: 20px; gap: 14px; }
+    .word-group-title { font-size: 0.82rem; }
+    .selection-bar { padding: 16px 24px; }
+  }
+  @media(min-width:1920px){
+    .word-group-container { padding: 24px; gap: 16px; border-radius: 22px; }
+    .word-group-title { font-size: 0.86rem; }
+  }
+
+  /* ===== PROGRESS CARD — Glassmorphism with gradient border ===== */
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient);
+  }
+  .progress-card-title {
+    font-size: 1.15rem; font-weight: 800; color: var(--text);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+    font-family: 'Outfit', sans-serif;
+  }
+  .progress-card-subtitle {
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .progress-steps {
+    display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;
+  }
+  .progress-step-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+  .dark .progress-step-item {
+    background: rgba(0,0,0,0.15);
+  }
+  .progress-step-item.active-step {
+    border-color: rgba(14, 165, 233, 0.4);
+    background: rgba(14, 165, 233, 0.03);
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.05);
+  }
+  .progress-step-left {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .progress-step-icon {
+    font-size: 1.35rem; display: flex; align-items: center; justify-content: center;
+  }
+  .progress-step-icon .completed { color: #10B981; }
+  
+  .progress-step-label {
+    font-size: 0.95rem; font-weight: 700; color: var(--text);
+    font-family: 'Outfit', sans-serif;
+  }
+  .progress-step-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .progress-step-date {
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+  .btn-progress-action {
+    padding: 8px 16px; font-size: 0.82rem; font-weight: 700;
+    border-radius: 8px; border: none; cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Outfit', sans-serif;
+  }
+  .btn-progress-complete {
+    background: var(--gradient); color: white;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+  }
+  .btn-progress-complete:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(14, 165, 233, 0.3);
+  }
+  .btn-progress-undo {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-progress-undo:hover {
+    color: var(--red); border-color: rgba(244,63,94,0.3);
+    background: rgba(244,63,94,0.03);
+  }
+
+  .progress-bar-container {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 16px; border-top: 1px dashed var(--border);
+  }
+  .progress-bar-track {
+    flex: 1; height: 10px; background: var(--border);
+    border-radius: 99px; overflow: hidden; position: relative;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--gradient);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 99px;
+  }
+  .progress-percent {
+    font-size: 0.92rem; font-weight: 800; color: var(--primary);
+    min-width: 80px; text-align: right; font-family: 'Outfit', sans-serif;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Clickable progress bar hint */
+  .progress-bar-clickable {
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease;
+  }
+  .progress-bar-clickable:hover .progress-bar-track {
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+  }
+  .progress-bar-clickable:hover .progress-bar-fill {
+    filter: brightness(1.1);
+  }
+  .progress-bar-hint {
+    font-size: 0.72rem; color: var(--primary); opacity: 0.7;
+    font-weight: 600; white-space: nowrap;
+    display: flex; align-items: center; gap: 3px;
+  }
+
+  /* Progress Update Modal */
+  .progress-modal-overlay {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(0,0,0,0.30);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .progress-modal-overlay.open {
+    opacity: 1; pointer-events: all;
+  }
+  .progress-modal {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 32px 28px;
+    width: 100%; max-width: 540px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    opacity: 0;
+    max-height: 90vh; overflow-y: auto;
+    color: #111827;
+  }
+  .progress-modal-overlay.open .progress-modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .progress-modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .progress-modal-title {
+    font-size: 1.25rem; font-weight: 800; color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .progress-modal-title i { color: var(--primary); font-size: 1.4rem; }
+  .progress-modal-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 1.4rem;
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .progress-modal-close:hover { background: var(--border); color: var(--text); }
+
+  .pm-step-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all 0.2s ease;
+    position: relative; overflow: hidden;
+  }
+  .pm-step-card.pm-done {
+    border-color: rgba(16,185,129,0.3);
+    background: rgba(16,185,129,0.05);
+  }
+  .pm-step-card.pm-active {
+    border-color: rgba(14,165,233,0.4);
+    background: rgba(14,165,233,0.05);
+    box-shadow: 0 4px 16px rgba(14,165,233,0.1);
+  }
+  .pm-step-card.pm-locked {
+    opacity: 0.5;
+  }
+  .pm-step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 800; flex-shrink: 0;
+    font-family: 'Outfit', sans-serif;
+  }
+  .pm-step-num.done { background: rgba(16,185,129,0.15); color: #10B981; }
+  .pm-step-num.active { background: var(--gradient); color: white; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .pm-step-num.locked { background: var(--border); color: var(--text-muted); }
+  .pm-step-info { flex: 1; }
+  .pm-step-name {
+    font-weight: 700; font-size: 0.97rem; color: var(--text);
+    font-family: 'Outfit', sans-serif;
+  }
+  .pm-step-desc {
+    font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;
+  }
+  .pm-step-action { flex-shrink: 0; }
+  .pm-btn-complete {
+    padding: 8px 16px; border-radius: 10px; border: none;
+    background: var(--gradient); color: white;
+    font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s; font-family: 'Outfit', sans-serif;
+    box-shadow: 0 4px 10px rgba(14,165,233,0.2);
+  }
+  .pm-btn-complete:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(14,165,233,0.3); }
+  .pm-btn-undo {
+    padding: 8px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: transparent; color: var(--text-muted);
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  }
+  .pm-btn-undo:hover { color: var(--red); border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.04); }
+  .pm-overall {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px dashed var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .pm-overall-bar-track {
+    flex: 1; height: 8px; background: var(--border);
+    border-radius: 99px; overflow: hidden;
+  }
+  .pm-overall-bar-fill {
+    height: 100%; background: var(--gradient);
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .pm-overall-pct {
+    font-size: 0.9rem; font-weight: 800; color: var(--primary);
+    font-family: 'Outfit', sans-serif; min-width: 64px; text-align: right;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform: translateY(10px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  @media(max-width:768px){
+    .progress-card { padding: 18px 20px; }
+    .progress-step-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 14px; }
+    .progress-step-right { width: 100%; justify-content: flex-end; }
+    .btn-progress-action { width: 100%; justify-content: center; }
+    .progress-modal { margin: 12px; border-radius: 20px; padding: 24px 18px; }
+    .pm-step-card { flex-wrap: wrap; }
+    .pm-step-action { width: 100%; }
+    .pm-btn-complete, .pm-btn-undo { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="topics.html" class="navbar-brand">
+    <div class="brand-icon"><i class="ph-fill ph-books"></i></div>
+    Vocab<span>Master</span>
+  </a>
+  
+  <div class="navbar-actions">
+    <button class="btn-icon" id="darkToggle" title="Giao diện tối"><i class="ph ph-moon"></i></button>
+    
+    <!-- (Topic tools removed) -->
+
+    <div style="position:relative; margin-left:12px;">
+      <button class="avatar-btn" id="avatarBtn"><i class="ph ph-user"></i></button>
+      <div class="dropdown" id="userDropdown">
+        <a href="profile.html"><i class="ph ph-user-circle"></i> Hồ sơ của tôi</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" onclick="logout()" style="color: var(--red);"><i class="ph ph-sign-out"></i> Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="main">
+  <div style="margin-bottom: 24px;">
+    <a href="topics.html" class="btn btn-outline btn-sm" style="border-radius: 10px; gap: 6px;">
+      <i class="ph ph-arrow-left"></i> Quay lại Thư viện
+    </a>
+  </div>
+
+  <div class="detail-header">
+    <div id="topicImageFallback" style="position:absolute; inset:0; background:var(--gradient-hero); display:none;"></div>
+    <img id="topicImage" src="" alt="Topic Background" onerror="this.style.display='none'; document.getElementById('topicImageFallback').style.display='block';">
+    <div class="detail-overlay">
+      <div class="detail-info">
+        <div class="detail-title">
+          <div class="detail-icon"><i id="topicIcon" class="ph ph-books"></i></div>
+          <span id="topicName">Đang tải...</span>
+          <span class="badge badge-advanced" id="topicLevel" style="font-size: 0.95rem; padding: 6px 16px; margin-left: auto; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);">Advanced</span>
+        </div>
+        <div class="detail-desc" id="topicDesc">Đang tải mô tả chủ đề...</div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="val" id="statTotal"><i class="ph ph-cards" style="font-size:1.2rem; opacity:0.8;"></i> 0</span>
+            <span class="lbl">Tổng số từ</span>
+          </div>
+          <div class="stat-item">
+            <span class="val" id="statLearned" style="color: #4ADE80;"><i class="ph ph-check-circle" style="font-size:1.2rem; opacity:0.8;"></i> 0</span>
+            <span class="lbl">Đã học</span>
+          </div>
+          <div class="stat-item">
+            <span class="val" id="statProgress" style="color: #60A5FA;"><i class="ph ph-chart-donut" style="font-size:1.2rem; opacity:0.8;"></i> 0%</span>
+            <span class="lbl">Tiến độ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-bar">
+    <div class="actions-left">
+      <button class="btn btn-cta" onclick="startStudy()"><i class="ph-fill ph-play-circle"></i> Bắt đầu học</button>
+      <button class="btn btn-outline" onclick="startQuiz()"><i class="ph ph-pencil-simple"></i> Kiểm tra</button>
+    </div>
+    <div class="actions-right">
+      <button class="btn btn-sm btn-ghost" onclick="openEditTopic()"><i class="ph ph-gear-six"></i> Sửa</button>
+      <button class="btn btn-sm btn-outline" onclick="openJsonModal()" style="color:var(--primary); border-color:rgba(14,165,233,0.25);"><i class="ph ph-download-simple"></i> JSON</button>
+      <button class="btn btn-sm btn-outline" id="btnGroupMode" onclick="toggleSelectionMode()" style="color:var(--green); border-color:rgba(16,185,129,0.25);"><i class="ph ph-stack"></i> Nhóm</button>
+      <button class="btn btn-sm btn-outline" id="btnEditMode" onclick="toggleEditMode()" style="color:var(--red); border-color:rgba(244,63,94,0.25);"><i class="ph ph-pencil-simple-line"></i> Sửa từ</button>
+      <button class="btn btn-sm btn-outline" id="btnToggleProgress" onclick="openProgressModal()" style="color: var(--primary); border-color:rgba(14,165,233,0.25);"><i class="ph ph-chart-donut"></i> Tiến độ</button>
+      <button class="btn btn-sm btn-green" onclick="openWordForm()"><i class="ph ph-plus-circle"></i> Thêm từ</button>
+    </div>
+  </div>
+
+  <!-- Progress card hidden - accessible via modal only -->
+  <div id="progressCard" class="progress-card" style="display: none !important;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 6px;">
+      <div class="progress-card-title" style="margin-bottom:0">
+        <i class="ph-fill ph-calendar-check" style="color: var(--primary);"></i>
+        Tiến độ học chủ đề
+      </div>
+      <button id="btnCollapseProgress" onclick="collapseProgressCard()" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:1.1rem;padding:4px 8px;border-radius:8px;transition:all 0.2s;display:flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:600;" title="Thu gọn tiến độ">
+        <i class="ph ph-caret-up" id="iconCollapseProgress"></i> Thu gọn
+      </button>
+    </div>
+    <div id="progressCardBody">
+      <div class="progress-card-subtitle" id="topicCreatedDate">
+        <i class="ph ph-calendar"></i>
+        Ngày tạo: Đang tải...
+      </div>
+      <div class="progress-steps" id="progressStepsContainer">
+        <!-- Steps injected dynamically -->
+      </div>
+      <div class="progress-bar-container progress-bar-clickable" onclick="openProgressModal()" title="Bấm để cập nhật tiến độ">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-percent" id="progressPercentText">0/5 (0%)</div>
+        <span class="progress-bar-hint"><i class="ph ph-pencil-simple"></i> Cập nhật</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Update Modal -->
+  <div class="progress-modal-overlay" id="progressModalOverlay" onclick="handleProgressModalBgClick(event)">
+    <div class="progress-modal" id="progressModal">
+      <div class="progress-modal-header">
+        <div class="progress-modal-title">
+          <i class="ph-fill ph-chart-line-up"></i>
+          Cập nhật tiến độ học
+        </div>
+        <button class="progress-modal-close" onclick="closeProgressModal()" title="Đóng">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div id="pmTopicName" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px; font-weight:600; display:flex; align-items:center; gap:6px;">
+        <i class="ph ph-books"></i> <span id="pmTopicNameText"></span>
+      </div>
+      <div id="pmStepsContainer">
+        <!-- Injected dynamically -->
+      </div>
+      <div class="pm-overall">
+        <div class="pm-overall-bar-track">
+          <div class="pm-overall-bar-fill" id="pmOverallFill" style="width:0%"></div>
+        </div>
+        <div class="pm-overall-pct" id="pmOverallPct">0/5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selection Action Bar -->
+  <div class="selection-bar" id="selectionBar">
+    <div class="selection-bar-info">
+      <i class="ph ph-cursor-click"></i>
+      Đã chọn <span class="sel-count" id="selCount">0</span> từ để ghép nhóm
+    </div>
+    <div class="selection-bar-actions">
+      <button class="btn btn-sm btn-outline" onclick="toggleSelectionMode()"><i class="ph ph-x"></i> Hủy</button>
+      <button class="btn btn-sm btn-primary" id="btnConfirmGroup" onclick="createWordGroup()"><i class="ph ph-stack"></i> Xác nhận tạo nhóm</button>
+    </div>
+  </div>
+
+  <div id="wordList" style="display:flex; flex-direction:column; gap:16px;">
+    <!-- Words will be injected here -->
+  </div>
+</main>
+
+<!-- (Floating topic tools removed) -->
+
+<!-- Create/Edit Topic Modal -->
+<div class="modal-overlay" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="topicFormTitle"><i class="ph ph-pencil-simple"></i> Sửa chủ đề</div>
+      <button class="modal-close" onclick="closeTopicFormModal()"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tên chủ đề <span style="color:var(--red)">*</span></label>
+      <input type="text" class="form-control" id="editTopicName">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mô tả ngắn</label>
+      <input type="text" class="form-control" id="editTopicDesc">
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL Hình ảnh (Ảnh nền)</label>
+      <input type="text" class="form-control" id="editTopicImage" placeholder="https://...">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label class="form-label">Biểu tượng (Phosphor class)</label>
+        <input type="text" class="form-control" id="editTopicIcon" placeholder="Ví dụ: ph-books">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mức độ</label>
+        <select class="form-control" id="editTopicLevel">
+          <option value="Beginner">Beginner (Cơ bản)</option>
+          <option value="Intermediate">Intermediate (Trung bình)</option>
+          <option value="Advanced">Advanced (Nâng cao)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="saveTopic()" style="flex:1"><i class="ph ph-floppy-disk"></i> Lưu thay đổi</button>
+      <button class="btn btn-outline" style="color:var(--red); border-color:#FECDD3; background:#FFF1F2;" onclick="deleteCurrentTopic()"><i class="ph ph-trash"></i> Xóa chủ đề</button>
+      <button class="btn btn-outline" onclick="closeTopicFormModal()">Hủy bỏ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // (Removed topic-tools dropdown and floating toolbar functionality)
+</script>
+
+<!-- Edit/Add Word Modal -->
+<div class="modal-overlay" id="wordFormModal" onclick="if(event.target===this)closeWordFormModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="wordFormTitle"><i class="ph ph-plus-circle"></i> Thêm từ vựng</div>
+      <button class="modal-close" onclick="closeWordFormModal()"><i class="ph ph-x"></i></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label class="form-label">Tiếng Anh <span style="color:var(--red)">*</span></label>
+        <input type="text" class="form-control" id="editWordEn" placeholder="VD: apple">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tiếng Việt <span style="color:var(--red)">*</span></label>
+        <input type="text" class="form-control" id="editWordVi" placeholder="VD: quả táo">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label class="form-label">Phiên âm</label>
+        <input type="text" class="form-control" id="editWordIpa" placeholder="VD: /ˈæp.əl/">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Từ loại</label>
+        <input type="text" class="form-control" id="editWordType" placeholder="VD: n., v., adj.">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Câu ví dụ</label>
+      <textarea class="form-control" id="editWordExample" rows="2" placeholder="He ate an apple."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL Hình ảnh (Minh họa cho từ)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" class="form-control" id="editWordImage" placeholder="https://..." style="flex:1;">
+        <button class="btn btn-outline btn-sm" title="Tìm ngẫu nhiên (Flickr)" onclick="findTopicAutoImage()"><i class="ph ph-magic-wand"></i></button>
+        <button class="btn btn-outline btn-sm" title="Tìm Google Ảnh" onclick="searchTopicGoogleImages()"><i class="ph ph-google-logo"></i></button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL Audio (.mp3)</label>
+      <input type="text" class="form-control" id="editWordAudio" placeholder="https://...">
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <button class="btn btn-primary" onclick="saveWordForm()" style="flex:1"><i class="ph ph-floppy-disk"></i> Lưu từ vựng</button>
+      <button class="btn btn-outline" style="color:var(--red); border-color:var(--red);" id="btnDeleteWord" onclick="deleteWord()" style="display:none;"><i class="ph ph-trash"></i> Xóa</button>
+    </div>
+  </div>
+</div>
+
+<!-- JSON Import Modal -->
+<div class="modal-overlay" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
+  <div class="modal" style="max-width: 600px;">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ph ph-download-simple"></i> Nhập từ vựng bằng JSON</div>
+      <button class="modal-close" onclick="closeJsonModal()"><i class="ph ph-x"></i></button>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">
+        Sao chép prompt để AI tạo định dạng JSON chuẩn
+      </span>
+      <button class="btn btn-sm btn-primary" onclick="copyAiPrompt()" style="display: flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; background: linear-gradient(135deg,#6366f1,#a855f7); border: none; box-shadow: 0 4px 10px rgba(99,102,241,0.2); color: white;">
+        <i class="ph ph-copy"></i> Sao chép Prompt
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" style="font-weight: 600;">Dán dữ liệu JSON vào đây:</label>
+      <textarea class="form-control" id="jsonInput" style="height: 220px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; border-radius: 8px;" placeholder='[
+  {
+    "en": "Nuclear family",
+    "vi": "Gia đình hạt nhân (chỉ gồm bố mẹ và con cái)",
+    "ipa": "/ˌnjuːkliər ˈfæməli/",
+    "type": "noun",
+    "example": "My nuclear family lives in a small apartment."
+  }
+]'></textarea>
+    </div>
+    <div id="jsonResult" style="margin-top:12px"></div>
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <button class="btn btn-primary" onclick="importJson()" style="flex:1"><i class="ph ph-check"></i> Xử lý dữ liệu</button>
+      <button class="btn btn-outline" onclick="closeJsonModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+
+
+<script src="js/api.js"></script>
+<script src="js/speak.js"></script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const topicId = parseInt(urlParams.get('id'));
+  
+  let currentTopic = null;
+  let topicWords = [];
+  let editingWordId = null;
+  let topicProgressRecords = [];
+
+  const STEP_LABELS = {
+    1: 'Lần 1 (Lần đầu)',
+    2: 'Lần 2',
+    3: 'Lần 3',
+    4: '1 Tuần',
+    5: '1 Tháng'
+  };
+
+  // ==== Word Groups state ====
+  let wordGroups = []; // [{ id, wordIds: [] }, ...]
+  let isSelectionMode = false;
+  let isEditMode = false;
+  let selectedWordIds = new Set();
+
+  function _loadGroups() {
+    try {
+      const raw = localStorage.getItem(`vm_word_groups_topic_${topicId}`);
+      wordGroups = raw ? JSON.parse(raw) : [];
+    } catch(e) { wordGroups = []; }
+  }
+
+  function _saveGroups() {
+    localStorage.setItem(`vm_word_groups_topic_${topicId}`, JSON.stringify(wordGroups));
+  }
+
+  (async () => {
+    if(!topicId) { window.location.href = 'topics.html'; return; }
+    const ok = await VM.init();
+    if(!ok){ window.location.href='index.html'; return; }
+    
+    const user = VM.user;
+    if(user.avatar) {
+      if(user.avatar.startsWith('data:') || user.avatar.startsWith('http') || user.avatar.length > 10) {
+        document.getElementById('avatarBtn').innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;border-radius:12px;object-fit:cover;">`;
+      } else {
+        document.getElementById('avatarBtn').textContent = user.avatar;
+      }
+    }
+
+    if(localStorage.getItem('vm_dark')==='1'){ 
+      document.body.classList.add('dark'); 
+      document.getElementById('darkToggle').innerHTML = '<i class="ph ph-sun"></i>';
+    }
+    
+    await loadTopicData();
+  })();
+
+  async function loadTopicData() {
+    try {
+      currentTopic = await Api.topics.getOne(topicId);
+      topicWords = await Api.words.getByTopic(topicId);
+      topicProgressRecords = await Api.reminders.getByTopic(topicId);
+      _loadGroups();
+      renderTopicInfo();
+      renderProgressCard();
+      renderWords();
+    } catch(e) {
+      showToast('Không thể tải dữ liệu chủ đề: ' + e.message, 'error');
+    }
+  }
+
+  function renderTopicInfo() {
+    document.getElementById('topicImage').src = currentTopic.image || '';
+    if (!currentTopic.image) {
+      document.getElementById('topicImage').style.display = 'none';
+      document.getElementById('topicImageFallback').style.display = 'block';
+    }
+    
+    const iconClass = (currentTopic.icon && currentTopic.icon.startsWith('ph')) ? currentTopic.icon : 'ph-books';
+    document.getElementById('topicIcon').className = `ph ${iconClass}`;
+    
+    document.getElementById('topicName').textContent = currentTopic.name;
+    document.getElementById('topicDesc').textContent = currentTopic.description || currentTopic.desc || 'Chưa có mô tả.';
+    document.getElementById('topicLevel').innerHTML = `<i class="ph ph-medal" style="margin-right:6px;"></i>${currentTopic.level}`;
+    
+    const tp = VM.progress.topic_progress || {};
+    const pct = tp[topicId] || 0;
+    const totalWords = topicWords.length;
+    const learned = Math.round(totalWords * pct / 100);
+    
+    document.getElementById('statTotal').innerHTML = `<i class="ph ph-cards" style="font-size:1.2rem; opacity:0.8;"></i> ${totalWords}`;
+    document.getElementById('statLearned').innerHTML = `<i class="ph ph-check-circle" style="font-size:1.2rem; opacity:0.8;"></i> ${learned}`;
+    document.getElementById('statProgress').innerHTML = `<i class="ph ph-chart-donut" style="font-size:1.2rem; opacity:0.8;"></i> ${pct}%`;
+  }
+
+  function renderProgressCard() {
+    if (!currentTopic) return;
+    
+    // Created Date
+    const createdDate = currentTopic.created_at ? new Date(currentTopic.created_at) : new Date();
+    const formattedCreated = createdDate.toLocaleDateString('vi-VN', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+    document.getElementById('topicCreatedDate').innerHTML = `<i class="ph ph-calendar"></i> Ngày tạo: <strong>${formattedCreated}</strong>`;
+
+    const container = document.getElementById('progressStepsContainer');
+    container.innerHTML = '';
+
+    // Sort by sequence to make sure they are in order
+    topicProgressRecords.sort((a, b) => a.reminder_sequence - b.reminder_sequence);
+
+    // Let's identify the next step that needs to be completed
+    let firstUncompletedFound = false;
+    let completedCount = 0;
+
+    topicProgressRecords.forEach((record) => {
+      const isCompleted = record.completed === 1 || record.completed === true;
+      if (isCompleted) completedCount++;
+
+      const seq = record.reminder_sequence;
+      const label = STEP_LABELS[seq] || `Lần ${seq}`;
+      
+      let statusIcon = '';
+      let actionBtn = '';
+      let statusClass = '';
+      let dateHtml = '';
+
+      if (isCompleted) {
+        statusIcon = '<i class="ph-fill ph-check-circle" style="color: #10B981;"></i>';
+        const compDate = record.completed_at ? new Date(record.completed_at) : new Date();
+        const formattedComp = compDate.toLocaleDateString('vi-VN', {
+          day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+        dateHtml = `<span class="progress-step-date">Đã học ngày ${formattedComp}</span>`;
+        
+        // Show Undo button for the last completed step
+        // We only allow undoing the step if all subsequent steps are uncompleted
+        const nextSteps = topicProgressRecords.filter(r => r.reminder_sequence > seq);
+        const hasCompletedNext = nextSteps.some(r => r.completed === 1 || r.completed === true);
+        
+        if (!hasCompletedNext) {
+          actionBtn = `<button class="btn-progress-action btn-progress-undo" onclick="undoStep(${record.id})"><i class="ph ph-arrow-counter-clockwise"></i> Hủy</button>`;
+        } else {
+          actionBtn = `<div style="width: 70px;"></div>`; // spacing placeholder
+        }
+      } else if (!firstUncompletedFound) {
+        // This is the active/waiting step
+        firstUncompletedFound = true;
+        statusClass = 'active-step';
+        statusIcon = '<i class="ph-fill ph-circle" style="color: var(--primary); animation: pulse 2s infinite;"></i>';
+        actionBtn = `<button class="btn-progress-action btn-progress-complete" onclick="completeStep(${record.id})"><i class="ph ph-check"></i> Xác nhận đã học</button>`;
+        dateHtml = `<span class="progress-step-date" style="color: var(--primary); font-weight: 600;">Đang chờ học</span>`;
+      } else {
+        // Future steps
+        statusIcon = '<i class="ph ph-circle" style="color: var(--text-muted); opacity: 0.5;"></i>';
+        dateHtml = `<span class="progress-step-date">Chưa đến lượt</span>`;
+        actionBtn = `<button class="btn-progress-action btn-progress-undo" style="opacity: 0.5; cursor: not-allowed;" disabled><i class="ph ph-lock"></i> Khóa</button>`;
+      }
+
+      const stepItem = document.createElement('div');
+      stepItem.className = `progress-step-item ${statusClass}`;
+      stepItem.innerHTML = `
+        <div class="progress-step-left">
+          <div class="progress-step-icon">${statusIcon}</div>
+          <div>
+            <div class="progress-step-label">${label}</div>
+            ${dateHtml}
+          </div>
+        </div>
+        <div class="progress-step-right">
+          ${actionBtn}
+        </div>
+      `;
+      container.appendChild(stepItem);
+    });
+
+    // Update Overall Progress Bar
+    const percent = Math.round((completedCount / 5) * 100);
+    document.getElementById('progressBarFill').style.width = `${percent}%`;
+    document.getElementById('progressPercentText').textContent = `${completedCount}/5 (${percent}%)`;
+  }
+
+  async function completeStep(id) {
+    try {
+      await Api.reminders.complete(id);
+      showToast('Chúc mừng bạn đã hoàn thành lần học!');
+      await loadTopicData();
+    } catch(e) {
+      showToast(e.message, 'error');
+    }
+  }
+
+  async function undoStep(id) {
+    if (!confirm('Bạn có chắc chắn muốn hủy xác nhận lần học này không?')) return;
+    try {
+      await Api.reminders.uncomplete(id);
+      showToast('Đã hoàn tác trạng thái lần học.');
+      await loadTopicData();
+    } catch(e) {
+      showToast(e.message, 'error');
+    }
+  }
+
+  // ==== Render a single word card (used in both group and free lists) ====
+  function _renderWordCard(w) {
+    const imgHtml = w.image 
+      ? `<img src="${w.image}" class="wc-img" alt="${w.en}" onerror="handleImageError(this)">` 
+      : `<div class="wc-img"><i class="ph ph-text-t"></i></div>`;
+    const typeHtml = w.type ? `<span class="wc-type">${w.type}</span>` : '';
+    const cleanEn = w.en.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    const audioBtn = `<button class="btn-icon-sm btn-audio" onclick="speak('${cleanEn}', '${w.audio || ''}')" title="Phát audio"><i class="ph-fill ph-speaker-high"></i></button>`;
+    const checkHtml = `<div class="wc-check"><i class="ph ph-check-bold"></i></div>`;
+    const isSelected = selectedWordIds.has(w.id);
+    const selClass = isSelectionMode ? 'selectable' + (isSelected ? ' selected' : '') : '';
+    const onclickAttr = isSelectionMode ? `onclick="handleWordCardClick(${w.id}, event)"` : '';
+
+    let actionsHtml = '';
+    if (isSelectionMode) {
+      // Chế độ chọn từ: không hiển thị nút hành động
+    } else if (isEditMode) {
+      // Chế độ chỉnh sửa nhanh: có phát âm, tìm ảnh gg, dán link ảnh nhanh, sửa chi tiết
+      actionsHtml = `
+        <div class="wc-actions">
+          ${audioBtn}
+          <button class="btn-icon-sm btn-google" onclick="quickSearchGoogleImage('${cleanEn}')" title="Tìm ảnh Google nhanh"><i class="ph ph-google-logo"></i></button>
+          <button class="btn-icon-sm btn-edit" onclick="quickPasteImageLink(${w.id}, '${cleanEn}')" title="Dán link ảnh nhanh"><i class="ph ph-link-simple"></i></button>
+          <button class="btn-icon-sm" onclick="openWordForm(${w.id})" title="Chỉnh sửa chi tiết"><i class="ph ph-pencil-simple"></i></button>
+        </div>
+      `;
+    } else {
+      // Chế độ bình thường: chỉ có nút phát âm, không hiển thị các nút chỉnh sửa từ trên thẻ
+      actionsHtml = `
+        <div class="wc-actions">
+          ${audioBtn}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="word-card ${selClass}" data-word-id="${w.id}" ${onclickAttr}>
+        ${isSelectionMode ? checkHtml : ''}
+        ${imgHtml}
+        <div class="wc-content">
+          <div class="wc-en">
+            ${w.en} ${typeHtml}
+          </div>
+          <div class="wc-ipa">${w.ipa || 'Chưa có phiên âm'}</div>
+          <div class="wc-vi">${w.vi}</div>
+          ${w.example ? `<div style="font-size:0.85rem; color:var(--text-muted); margin-top:5px; font-style:italic; border-left:2px solid rgba(14,165,233,0.3); padding-left:10px; line-height:1.5;">"${w.example}"</div>` : ''}
+        </div>
+        ${actionsHtml}
+      </div>
+    `;
+  }
+
+  function renderWords() {
+    const list = document.getElementById('wordList');
+    if(!topicWords.length) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="ph ph-notebook"></i></div>
+          <h3>Chưa có từ vựng nào</h3>
+          <p>Hãy thêm từ vựng mới bằng tay hoặc nhập hàng loạt từ tệp JSON.</p>
+          <button class="btn btn-primary" onclick="openWordForm()" style="margin-top: 8px;"><i class="ph ph-plus-circle"></i> Thêm từ mới</button>
+        </div>`;
+      return;
+    }
+
+    // Lọc nhóm hợp lệ (loại bỏ từ đã bị xóa)
+    const allIds = new Set(topicWords.map(w => w.id));
+    const validGroups = wordGroups.map(g => ({
+      ...g,
+      wordIds: g.wordIds.filter(id => allIds.has(id))
+    })).filter(g => g.wordIds.length >= 2);
+
+    // IDs đã nằm trong nhóm
+    const groupedIds = new Set(validGroups.flatMap(g => g.wordIds));
+
+    // Từ vựng chưa trong nhóm nào
+    const freeWords = topicWords.filter(w => !groupedIds.has(w.id));
+
+    let html = '';
+
+    // Render từng nhóm lên đầu
+    validGroups.forEach((g, idx) => {
+      const groupWords = g.wordIds.map(id => topicWords.find(w => w.id === id)).filter(Boolean);
+      html += `
+        <div class="word-group-container">
+          <div class="word-group-header">
+            <div class="word-group-title">
+              <i class="ph ph-stack"></i>
+              Nhóm từ ${idx + 1}
+              <span class="word-group-count">${groupWords.length} từ</span>
+            </div>
+            <button class="btn-dissolve" onclick="dissolveGroup('${g.id}')">
+              <i class="ph ph-x"></i> Hủy nhóm
+            </button>
+          </div>
+          ${groupWords.map(w => _renderWordCard(w)).join('')}
+        </div>
+      `;
+    });
+
+    // Phân cách nếu có cả nhóm và từ lẻ
+    if (validGroups.length > 0 && freeWords.length > 0) {
+      html += `<div class="free-words-label"><i class="ph ph-list-bullets"></i> Từ vựng chưa phân nhóm (${freeWords.length})</div>`;
+    }
+
+    // Render từ lẻ phía sau
+    freeWords.forEach(w => { html += _renderWordCard(w); });
+
+    list.innerHTML = html;
+  }
+
+  function speak(text, audioUrl) {
+    SpeakTTS.speak(text, audioUrl);
+  }
+
+  // ==== Word Grouping Logic ====
+  function toggleSelectionMode() {
+    isSelectionMode = !isSelectionMode;
+    selectedWordIds.clear();
+
+    // Tắt chế độ sửa từ nếu đang bật
+    if (isSelectionMode && isEditMode) {
+      isEditMode = false;
+      const editBtn = document.getElementById('btnEditMode');
+      if (editBtn) {
+        editBtn.innerHTML = '<i class="ph ph-pencil-simple-line"></i> Sửa từ';
+        editBtn.style.color = 'var(--red)';
+        editBtn.style.borderColor = 'rgba(244,63,94,0.25)';
+      }
+    }
+
+    const bar = document.getElementById('selectionBar');
+    const btn = document.getElementById('btnGroupMode');
+
+    if (isSelectionMode) {
+      bar.classList.add('active');
+      btn.innerHTML = '<i class="ph ph-x"></i> Thoát chọn';
+      btn.style.color = 'var(--red)';
+      btn.style.borderColor = 'rgba(244,63,94,0.25)';
+    } else {
+      bar.classList.remove('active');
+      btn.innerHTML = '<i class="ph ph-stack"></i> Nhóm';
+      btn.style.color = 'var(--green)';
+      btn.style.borderColor = 'rgba(16,185,129,0.25)';
+    }
+    _updateSelCount();
+    renderWords();
+  }
+
+  function _updateSelCount() {
+    document.getElementById('selCount').textContent = selectedWordIds.size;
+  }
+
+  // ==== Word Quick Edit Mode ====
+  function toggleEditMode() {
+    isEditMode = !isEditMode;
+
+    // Tắt chế độ chọn từ nếu đang bật
+    if (isEditMode && isSelectionMode) {
+      toggleSelectionMode();
+    }
+
+    const btn = document.getElementById('btnEditMode');
+    if (isEditMode) {
+      btn.innerHTML = '<i class="ph ph-check"></i> Xong';
+      btn.style.color = 'var(--green)';
+      btn.style.borderColor = 'rgba(16,185,129,0.25)';
+    } else {
+      btn.innerHTML = '<i class="ph ph-pencil-simple-line"></i> Sửa từ';
+      btn.style.color = 'var(--red)';
+      btn.style.borderColor = 'rgba(244,63,94,0.25)';
+    }
+    renderWords();
+  }
+
+  function quickSearchGoogleImage(en) {
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(en + ' clipart OR illustration')}`, '_blank');
+  }
+
+  async function quickPasteImageLink(wordId, wordEn) {
+    let pastedUrl = '';
+
+    // 1. Thử đọc tự động từ Clipboard
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        pastedUrl = await navigator.clipboard.readText();
+      }
+    } catch (e) {
+      console.warn("Không thể đọc tự động từ clipboard:", e);
+    }
+
+    pastedUrl = pastedUrl ? pastedUrl.trim() : '';
+
+    // Hàm nhận diện link trang kết quả tìm kiếm Google
+    const isGoogleSearchUrl = (url) => {
+      return url.includes('google.com/search') || 
+             url.includes('google.com/imgres') || 
+             url.includes('images.app.goo.gl');
+    };
+
+    // Hàm nhận diện đường dẫn ảnh hợp lệ (http, https hoặc data URI)
+    const isImageLink = (url) => {
+      return url.startsWith('http://') || 
+             url.startsWith('https://') || 
+             url.startsWith('data:image/');
+    };
+
+    if (pastedUrl && isGoogleSearchUrl(pastedUrl)) {
+      showToast('Cảnh báo: Bộ nhớ tạm chứa link trang tìm kiếm chứ không phải link ảnh!', 'warning');
+      pastedUrl = ''; // Xóa để hiện prompt yêu cầu copy đúng cách
+    }
+
+    // 2. Kiểm tra nếu clipboard có chứa link hợp lệ
+    if (pastedUrl && isImageLink(pastedUrl)) {
+      // Tự động dán luôn không cần hiển thị xác nhận
+    } else {
+      // Nếu clipboard trống hoặc không phải link, hiển thị prompt dán thủ công trực tiếp
+      const newUrl = prompt(`Dán đường dẫn ảnh trực tiếp (kết thúc bằng .jpg, .png...) cho từ "${wordEn}":`, pastedUrl);
+      if (newUrl === null) return;
+      pastedUrl = newUrl.trim();
+
+      if (isGoogleSearchUrl(pastedUrl)) {
+        showToast('Lỗi: Bạn cần click chuột phải vào ảnh và chọn "Sao chép địa chỉ hình ảnh" (Copy image address) để lấy link ảnh trực tiếp!', 'error');
+        return;
+      }
+    }
+
+    if (!pastedUrl) {
+      showToast('Đường dẫn ảnh trống!', 'warning');
+      return;
+    }
+
+    const w = topicWords.find(x => x.id === wordId);
+    if (!w) {
+      showToast('Không tìm thấy từ vựng!', 'error');
+      return;
+    }
+
+    const payload = {
+      topic_id: topicId,
+      en: w.en,
+      vi: w.vi,
+      ipa: w.ipa || '',
+      type: w.type || 'n.',
+      example: w.example || '',
+      image: pastedUrl,
+      audio: w.audio || ''
+    };
+
+    try {
+      await Api.words.update(wordId, payload);
+      showToast(`Đã dán và cập nhật ảnh cho từ "${wordEn}" thành công!`);
+      await loadTopicData();
+    } catch(e) {
+      showToast('Lỗi cập nhật ảnh: ' + e.message, 'error');
+    }
+  }
+
+  function handleWordCardClick(wordId, event) {
+    // Tránh trigger khi click vào nút bên trong thẻ
+    if (event.target.closest('.btn-icon-sm') || event.target.closest('button')) return;
+    if (!isSelectionMode) return;
+
+    if (selectedWordIds.has(wordId)) {
+      selectedWordIds.delete(wordId);
+    } else {
+      selectedWordIds.add(wordId);
+    }
+    _updateSelCount();
+
+    // Cập nhật nhanh trạng thái visual mà không render lại toàn bộ
+    const card = document.querySelector(`.word-card[data-word-id="${wordId}"]`);
+    if (card) {
+      card.classList.toggle('selected', selectedWordIds.has(wordId));
+    }
+  }
+
+  function createWordGroup() {
+    if (selectedWordIds.size < 2) {
+      showToast('Vui lòng chọn ít nhất 2 từ để tạo nhóm!', 'error');
+      return;
+    }
+
+    // Loại bỏ những từ đã nằm trong nhóm khác
+    const groupedIds = new Set(wordGroups.flatMap(g => g.wordIds));
+    const newWordIds = [...selectedWordIds].filter(id => !groupedIds.has(id));
+
+    if (newWordIds.length < 2) {
+      showToast('Các từ đã chọn đã thuộc nhóm khác. Vui lòng chọn từ chưa phân nhóm!', 'warning');
+      return;
+    }
+
+    const newGroup = {
+      id: 'grp_' + Date.now(),
+      wordIds: newWordIds
+    };
+
+    wordGroups.push(newGroup);
+    _saveGroups();
+
+    showToast(`Đã tạo Nhóm từ ${wordGroups.length} với ${newWordIds.length} từ!`);
+    toggleSelectionMode(); // tắt selection mode, tự render lại
+  }
+
+  function dissolveGroup(groupId) {
+    wordGroups = wordGroups.filter(g => g.id !== groupId);
+    _saveGroups();
+    showToast('Đã hủy nhóm từ.');
+    renderWords();
+  }
+
+  function startStudy() { window.location.href = `study.html?topicId=${topicId}`; }
+  function startQuiz() { window.location.href = `quiz.html?topicId=${topicId}`; }
+
+  // ==== Topic Edit ====
+  function openEditTopic() {
+    document.getElementById('editTopicName').value = currentTopic.name;
+    document.getElementById('editTopicDesc').value = currentTopic.description || currentTopic.desc || '';
+    document.getElementById('editTopicIcon').value = currentTopic.icon;
+    document.getElementById('editTopicImage').value = currentTopic.image || '';
+    document.getElementById('editTopicLevel').value = currentTopic.level;
+    document.getElementById('topicFormModal').style.display = 'flex';
+  }
+  function closeTopicFormModal() { document.getElementById('topicFormModal').style.display = 'none'; }
+  
+  async function saveTopic() {
+    const payload = {
+      name: document.getElementById('editTopicName').value.trim(),
+      description: document.getElementById('editTopicDesc').value.trim(),
+      icon: document.getElementById('editTopicIcon').value.trim() || 'ph-books',
+      level: document.getElementById('editTopicLevel').value,
+      image: document.getElementById('editTopicImage').value.trim(),
+      color: currentTopic.color,
+      bg: currentTopic.bg
+    };
+    if(!payload.name) { showToast('Vui lòng nhập tên chủ đề', 'error'); return; }
+    
+    try {
+      await Api.topics.update(topicId, payload);
+      showToast('Đã lưu thay đổi chủ đề!');
+      closeTopicFormModal();
+      await loadTopicData();
+    } catch(e) { showToast(e.message, 'error'); }
+  }
+
+  async function deleteCurrentTopic() {
+    if(!confirm('🚨 Bạn có chắc chắn muốn xóa vĩnh viễn chủ đề này và toàn bộ từ vựng bên trong không?\n\nHành động này KHÔNG THỂ hoàn tác!')) return;
+    try {
+      const btn = document.querySelector('button[onclick="deleteCurrentTopic()"]');
+      const oldHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="ph ph-spinner-gap ph-spin"></i> Đang xóa...';
+      btn.disabled = true;
+      
+      await Api.topics.delete(topicId);
+      showToast('Đã xóa chủ đề thành công!');
+      setTimeout(() => window.location.href = 'topics.html', 1000);
+    } catch(e) { 
+      showToast(e.message, 'error'); 
+      const btn = document.querySelector('button[onclick="deleteCurrentTopic()"]');
+      if(btn) { btn.innerHTML = '<i class="ph ph-trash"></i> Xóa chủ đề'; btn.disabled = false; }
+    }
+  }
+
+  // ==== Word Edit/Add ====
+  function openWordForm(id = null) {
+    editingWordId = id;
+    if(id) {
+      const w = topicWords.find(x => x.id == id);
+      document.getElementById('wordFormTitle').innerHTML = '<i class="ph ph-pencil-simple"></i> Cập nhật từ vựng';
+      document.getElementById('editWordEn').value = w.en;
+      document.getElementById('editWordVi').value = w.vi;
+      document.getElementById('editWordIpa').value = w.ipa || '';
+      document.getElementById('editWordType').value = w.type || '';
+      document.getElementById('editWordExample').value = w.example || '';
+      document.getElementById('editWordImage').value = w.image || '';
+      document.getElementById('editWordAudio').value = w.audio || '';
+      document.getElementById('btnDeleteWord').style.display = 'inline-flex';
+    } else {
+      document.getElementById('wordFormTitle').innerHTML = '<i class="ph ph-plus-circle"></i> Thêm từ mới';
+      ['editWordEn','editWordVi','editWordIpa','editWordType','editWordExample','editWordImage','editWordAudio'].forEach(el => document.getElementById(el).value = '');
+      document.getElementById('btnDeleteWord').style.display = 'none';
+    }
+    document.getElementById('wordFormModal').style.display = 'flex';
+  }
+  function closeWordFormModal() { document.getElementById('wordFormModal').style.display = 'none'; }
+  
+  async function saveWordForm() {
+    const payload = {
+      topic_id: topicId,
+      en: document.getElementById('editWordEn').value.trim(),
+      vi: document.getElementById('editWordVi').value.trim(),
+      ipa: document.getElementById('editWordIpa').value.trim(),
+      type: document.getElementById('editWordType').value.trim() || 'n.',
+      example: document.getElementById('editWordExample').value.trim(),
+      image: document.getElementById('editWordImage').value.trim(),
+      audio: document.getElementById('editWordAudio').value.trim()
+    };
+    if(!payload.en || !payload.vi) { showToast('Tiếng Anh và Tiếng Việt không được để trống!', 'error'); return; }
+    
+    try {
+      if(editingWordId) {
+        await Api.words.update(editingWordId, payload);
+        showToast('Đã cập nhật từ vựng thành công!');
+      } else {
+        await Api.words.create(payload);
+        showToast('Đã thêm từ vựng mới!');
+      }
+      closeWordFormModal();
+      await loadTopicData();
+    } catch(e) { showToast(e.message, 'error'); }
+  }
+
+  async function deleteWord() {
+    if(!confirm('Bạn có chắc chắn muốn xóa từ vựng này không? Hành động này không thể hoàn tác.')) return;
+    try {
+      await Api.words.delete(editingWordId);
+      showToast('Đã xóa từ vựng.');
+      closeWordFormModal();
+      await loadTopicData();
+    } catch(e) { showToast(e.message, 'error'); }
+  }
+
+  function findTopicAutoImage(){
+    const word=document.getElementById('editWordEn').value.trim();
+    if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước','error'); return; }
+    document.getElementById('editWordImage').value = `https://loremflickr.com/400/400/${encodeURIComponent(word)}`;
+    showToast('Đã lấy link ảnh tự động!');
+  }
+
+  function searchTopicGoogleImages(){
+    const word=document.getElementById('editWordEn').value.trim();
+    if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước','error'); return; }
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(word + ' clipart OR illustration')}`, '_blank');
+  }
+
+  // ==== PROMPT BUILDER ====
+  const promptTemplate = `Tôi sẽ gửi cho bạn danh sách từ vựng tiếng Anh. 
+Hãy chuyển toàn bộ thành một mảng JSON theo đúng format sau:
+
+[
+  {
+    "en": "english word",
+    "vi": "nghĩa tiếng Việt",
+    "ipa": "/phiên âm ipa/",
+    "type": "từ loại",
+    "example": "Ví dụ tiếng Anh đơn giản."
+  }
+]
+
+Yêu cầu:
+- Giữ đúng format JSON.
+- Không giải thích thêm.
+- "type" dùng các giá trị như: noun, verb, adjective, adverb,...
+- "example" phải là câu tiếng Anh ngắn, dễ hiểu.
+- Tự tạo ví dụ phù hợp với từ.
+- Nếu tôi gửi sẵn IPA hoặc từ loại thì hãy dùng lại.
+- Nếu không có thì tự bổ sung chính xác.
+- Xuất toàn bộ trong 1 khối code JSON duy nhất.
+
+Danh sách từ vựng của tôi:
+`;
+
+  async function copyAiPrompt() {
+    const fullPrompt = promptTemplate;
+    try {
+      await navigator.clipboard.writeText(fullPrompt);
+      showToast('Đã sao chép prompt vào bộ nhớ tạm!');
+    } catch (err) {
+      const el = document.createElement('textarea');
+      el.value = fullPrompt;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('Đã sao chép prompt vào bộ nhớ tạm!');
+    }
+  }
+
+  // ==== JSON Import ====
+  function openJsonModal() { document.getElementById('jsonResult').innerHTML=''; document.getElementById('jsonModal').style.display='flex'; }
+  function closeJsonModal() { document.getElementById('jsonModal').style.display='none'; }
+  
+  async function importJson() {
+    const val = document.getElementById('jsonInput').value.trim();
+    const res = document.getElementById('jsonResult');
+    if(!val) { res.innerHTML='<div style="color:var(--red);font-weight:600;"><i class="ph ph-warning"></i> Vui lòng nhập dữ liệu JSON</div>'; return; }
+    let arr;
+    try { arr = JSON.parse(val); } catch(e) { res.innerHTML='<div style="color:var(--red);font-weight:600;"><i class="ph ph-x-circle"></i> JSON không hợp lệ! Vui lòng kiểm tra lại.</div>'; return; }
+    // Nếu nhập object đơn lẻ, tự động wrap thành mảng
+    if(!Array.isArray(arr)) { 
+      if(typeof arr === 'object' && arr !== null) { 
+        arr = [arr]; 
+      } else { 
+        res.innerHTML='<div style="color:var(--red);font-weight:600;"><i class="ph ph-x-circle"></i> Dữ liệu JSON phải là một mảng [...] hoặc một object duy nhất</div>'; 
+        return; 
+      }
+    }
+    
+    res.innerHTML='<div style="color:var(--primary);font-weight:600;"><i class="ph ph-spinner-gap ph-spin"></i> Đang xử lý dữ liệu...</div>';
+    try {
+      const result = await Api.words.bulkImport(topicId, arr);
+      res.innerHTML=`<div style="padding:12px;border-radius:var(--radius-sm);background:var(--green-bg);border:1px solid var(--green);color:var(--green);font-weight:600;"><i class="ph ph-check-circle"></i> Đã xử lý thành công <strong>${result.added}</strong> từ vựng!</div>`;
+      showToast(`Đã thêm ${result.added} từ mới!`);
+      setTimeout(() => { closeJsonModal(); loadTopicData(); }, 1500);
+    } catch(e) { res.innerHTML=`<div style="color:var(--red);font-weight:600;"><i class="ph ph-x-circle"></i> Lỗi: ${e.message}</div>`; }
+  }
+
+  function handleImageError(img) {
+    const fallback = document.createElement('div');
+    fallback.className = 'wc-img';
+    fallback.innerHTML = '<i class="ph ph-image"></i>';
+    img.replaceWith(fallback);
+  }
+
+  // ==== Utilities ====
+  function showToast(msg, type='success') {
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    const icon = type === 'error' ? 'ph-x-circle' : (type === 'warning' ? 'ph-warning' : 'ph-check-circle');
+    t.innerHTML=`<i class="ph ${icon}" style="font-size:1.2rem;"></i> ${msg}`;
+    document.getElementById('toastContainer').appendChild(t); 
+    setTimeout(()=>t.remove(), 3500);
+  }
+  
+  document.getElementById('darkToggle').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    document.getElementById('darkToggle').innerHTML = isDark ? '<i class="ph ph-sun"></i>' : '<i class="ph ph-moon"></i>';
+    localStorage.setItem('vm_dark', isDark ? '1' : '0');
+  });
+  
+  document.getElementById('avatarBtn').addEventListener('click', () => document.getElementById('userDropdown').classList.toggle('open'));
+  document.addEventListener('click', e => { if(!e.target.closest('.avatar-btn') && !e.target.closest('#userDropdown')) document.getElementById('userDropdown').classList.remove('open'); });
+  function logout() { localStorage.removeItem('vm_token'); localStorage.removeItem('vm_user'); window.location.href='index.html'; }
+
+  // ===== PROGRESS UPDATE MODAL =====
+  const PM_STEP_LABELS = {
+    1: { name: 'Lần học đầu tiên', desc: 'Xem qua toàn bộ từ vựng lần đầu' },
+    2: { name: 'Ôn tập lần 1',     desc: 'Ôn lại sau 1 ngày học đầu tiên' },
+    3: { name: 'Ôn tập lần 2',     desc: 'Củng cố sau 3 ngày' },
+    4: { name: 'Ôn tập lần 3',     desc: 'Kiểm tra sau 1 tuần' },
+    5: { name: 'Hoàn thành chủ đề', desc: 'Nắm vững toàn bộ từ vựng 🎉' },
+  };
+
+  function openProgressModal() {
+    if (!currentTopic || !topicProgressRecords) return;
+    document.getElementById('pmTopicNameText').textContent = currentTopic.name || 'Chủ đề';
+    renderProgressModal();
+    document.getElementById('progressModalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProgressModal() {
+    document.getElementById('progressModalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleProgressModalBgClick(e) {
+    if (e.target === document.getElementById('progressModalOverlay')) closeProgressModal();
+  }
+
+  function renderProgressModal() {
+    const container = document.getElementById('pmStepsContainer');
+    container.innerHTML = '';
+    const records = [...topicProgressRecords].sort((a,b) => a.reminder_sequence - b.reminder_sequence);
+    let completedCount = 0;
+    let firstUncompletedFound = false;
+
+    records.forEach((rec, idx) => {
+      const isCompleted = rec.completed === 1 || rec.completed === true;
+      if (isCompleted) completedCount++;
+      const seq = rec.reminder_sequence;
+      const info = PM_STEP_LABELS[seq] || { name: `Lần ${seq}`, desc: '' };
+
+      let cardClass = 'pm-step-card';
+      let numClass = 'pm-step-num';
+      let numContent = '';
+      let descExtra = '';
+      let actionHtml = '';
+
+      if (isCompleted) {
+        cardClass += ' pm-done';
+        numClass += ' done';
+        numContent = '<i class="ph-fill ph-check" style="font-size:1.1rem"></i>';
+        const dt = rec.completed_at ? new Date(rec.completed_at).toLocaleDateString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' }) : '';
+        descExtra = `<span style="color:#10B981; font-size:0.78rem; font-weight:700;">✓ Hoàn thành${dt ? ' - ' + dt : ''}</span>`;
+        // only allow undo on last completed (no completed steps after it)
+        const hasCompletedNext = records.slice(idx+1).some(r => r.completed===1||r.completed===true);
+        if (!hasCompletedNext) {
+          actionHtml = `<button class="pm-btn-undo" onclick="pmUndoStep(${rec.id})"><i class="ph ph-arrow-counter-clockwise"></i> Hủy</button>`;
+        }
+      } else if (!firstUncompletedFound) {
+        firstUncompletedFound = true;
+        cardClass += ' pm-active';
+        numClass += ' active';
+        numContent = seq;
+        descExtra = `<span style="color:var(--primary); font-size:0.78rem; font-weight:700; animation: pulse 2s infinite;">● Đang chờ học</span>`;
+        actionHtml = `<button class="pm-btn-complete" onclick="pmCompleteStep(${rec.id})"><i class="ph ph-check"></i> Xác nhận đã học</button>`;
+      } else {
+        cardClass += ' pm-locked';
+        numClass += ' locked';
+        numContent = '<i class="ph ph-lock" style="font-size:0.9rem"></i>';
+        descExtra = `<span style="font-size:0.78rem; color:var(--text-muted);">Chưa đến lượt</span>`;
+        actionHtml = '';
+      }
+
+      const card = document.createElement('div');
+      card.className = cardClass;
+      card.style.animation = `fadeSlideUp 0.3s ease ${idx * 0.06}s both`;
+      card.innerHTML = `
+        <div class="${numClass}">${numContent}</div>
+        <div class="pm-step-info">
+          <div class="pm-step-name">${info.name}</div>
+          <div class="pm-step-desc">${info.desc}</div>
+          ${descExtra ? `<div style="margin-top:4px">${descExtra}</div>` : ''}
+        </div>
+        ${actionHtml ? `<div class="pm-step-action">${actionHtml}</div>` : ''}
+      `;
+      container.appendChild(card);
+    });
+
+    const pct = Math.round((completedCount / 5) * 100);
+    document.getElementById('pmOverallFill').style.width = `${pct}%`;
+    document.getElementById('pmOverallPct').textContent = `${completedCount}/5 (${pct}%)`;
+  }
+
+  async function pmCompleteStep(id) {
+    try {
+      await Api.reminders.complete(id);
+      showToast('🎉 Chúc mừng! Bạn đã hoàn thành lần học này!');
+      await loadTopicData();
+      renderProgressModal();    // refresh modal in-place
+    } catch(e) { showToast(e.message, 'error'); }
+  }
+
+  async function pmUndoStep(id) {
+    if (!confirm('Bạn có chắc chắn muốn hủy xác nhận lần học này không?')) return;
+    try {
+      await Api.reminders.uncomplete(id);
+      showToast('Đã hoàn tác trạng thái lần học.');
+      await loadTopicData();
+      renderProgressModal();    // refresh modal in-place
+    } catch(e) { showToast(e.message, 'error'); }
+  }
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProgressModal();
+  });
+
+  // ===== TOGGLE PROGRESS CARD =====
+
+  function _progressKey() {
+    const params = new URLSearchParams(window.location.search);
+    return 'vm_progress_open_' + (params.get('id') || 'default');
+  }
+
+  // Progress card removed from page - use openProgressModal() instead
+
+</script>
+</body>
+</html>

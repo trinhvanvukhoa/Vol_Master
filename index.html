@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VocabMaster - Học Từ Vựng Tiếng Anh</title>
+<meta name="description" content="Nền tảng học từ vựng tiếng Anh chuyên nghiệp.">
+<link rel="stylesheet" href="css/main.css">
+<!-- Professional Icons (Phosphor Icons) -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, var(--bg) 0%, var(--primary-light) 100%); overflow: hidden; }
+  
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .particle { position: absolute; border-radius: 50%; animation: float-up linear infinite; opacity: 0.4; }
+  @keyframes float-up { 0%{transform:translateY(100vh) scale(0)} 100%{transform:translateY(-100px) scale(1)} }
+
+  .login-container {
+    position: relative; z-index: 1;
+    display: flex; min-height: 100vh; width: 100%; align-items: center; justify-content: center; padding: 20px;
+  }
+  .login-card {
+    background: var(--card);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 44px;
+    width: 100%; max-width: 440px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .login-logo { text-align: center; margin-bottom: 32px; }
+  .login-logo .logo-icon { font-size: 3.5rem; display: block; margin-bottom: 12px; color: var(--primary); }
+  .login-logo h1 { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+  .login-logo h1 span { color: var(--primary); font-weight: 900; }
+  .login-logo p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 8px; font-weight: 500; }
+
+  .tab-switcher { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+  .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: var(--text-secondary); font-weight: 600; border-radius: 10px; font-family: 'Inter',sans-serif; font-size: 0.95rem; transition: var(--transition); cursor: pointer; }
+  .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-sm); font-weight: 700; border: 1px solid var(--border); }
+  .tab-btn:hover:not(.active) { color: var(--text); background: rgba(0,0,0,0.02); }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label { color: var(--text); font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; display: block; }
+  .form-input {
+    width: 100%; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: 'Inter',sans-serif; font-size: 0.95rem;
+    transition: var(--transition);
+  }
+  .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); background: var(--card); }
+  .form-input::placeholder { color: var(--text-secondary); opacity: 0.6; }
+
+  .password-strength { height: 4px; border-radius: 99px; background: var(--border); margin-top: 8px; overflow: hidden; }
+  .strength-bar { height: 100%; border-radius: 99px; width: 0; transition: width 0.3s ease, background-color 0.3s ease; }
+
+  .btn-login {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    background: var(--gradient);
+    color: white; font-size: 1.05rem; font-weight: 700; font-family: 'Inter',sans-serif;
+    cursor: pointer; transition: var(--transition); margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: var(--shadow-primary);
+  }
+  .btn-login:hover { background: var(--gradient-hover); transform: translateY(-2px); box-shadow: var(--shadow-primary-lg); }
+  .btn-login:active { transform: translateY(0) scale(0.98); }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .divider span { color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+  .oauth-btns { display: flex; gap: 12px; }
+  .btn-oauth {
+    flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-family: 'Inter',sans-serif;
+    font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 0.95rem; transition: var(--transition);
+  }
+  .btn-oauth:hover { background: var(--bg); border-color: var(--text-secondary); transform: translateY(-1px); }
+
+  .forgot-link { display: block; text-align: right; color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-top: -8px; margin-bottom: 16px; cursor: pointer; transition: var(--transition); }
+  .forgot-link:hover { color: var(--primary-dark); text-decoration: underline; }
+
+  .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .level-btn {
+    padding: 12px 8px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-secondary); font-family: 'Inter',sans-serif;
+    font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .level-btn i { font-size: 1.2rem; }
+  .level-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+  .level-btn:hover:not(.selected) { border-color: var(--text-secondary); color: var(--text); }
+
+  .goal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal-chip {
+    padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition); font-family: 'Inter',sans-serif;
+  }
+  .goal-chip.selected { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+  .goal-chip:hover:not(.selected) { background: var(--border); color: var(--text); }
+
+  .form-section { display: none; }
+  .form-section.active { display: block; animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+  .error-msg { background: #FFF1F2; border: 1px solid #FECDD3; color: var(--red); padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; display: none; align-items: center; gap: 8px; }
+  .error-msg.show { display: flex; }
+  
+  /* Dark mode specific overrides for login page to ensure visibility if user has dark mode set in system/local storage */
+  body.dark { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); }
+  body.dark .login-card { background: var(--card); border-color: var(--border); }
+</style>
+</head>
+<body>
+<!-- Particles -->
+<canvas class="particles" id="particleCanvas"></canvas>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-logo">
+      <i class="ph-fill ph-books logo-icon"></i>
+      <h1>Vocab<span>Master</span></h1>
+      <p>Nền tảng học từ vựng chuyên nghiệp</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="tab-switcher">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Đăng nhập</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Đăng ký</button>
+    </div>
+
+    <div id="errorMsg" class="error-msg"><i class="ph-fill ph-warning-circle" style="font-size:1.2rem;"></i> <span id="errorText"></span></div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-section active" id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email đăng nhập</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="Nhập email của bạn" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <a class="forgot-link" onclick="showForgot()">Quên mật khẩu?</a>
+      <button class="btn-login" onclick="handleLogin()"><i class="ph ph-sign-in"></i> Đăng nhập</button>
+      
+      <div class="divider"><span>Hoặc tiếp tục với</span></div>
+      <div class="oauth-btns">
+        <button class="btn-oauth" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </button>
+        <button class="btn-oauth" onclick="loginWithFacebook()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </button>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="form-section" id="registerForm">
+      <div class="form-group">
+        <label class="form-label">Họ và tên</label>
+        <input type="text" class="form-input" id="regName" placeholder="Ví dụ: Nguyễn Văn A">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="regEmail" placeholder="Nhập địa chỉ email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input type="password" class="form-input" id="regPassword" placeholder="Tối thiểu 8 ký tự" oninput="checkStrength(this.value)">
+        <div class="password-strength"><div class="strength-bar" id="strengthBar"></div></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Trình độ tiếng Anh hiện tại</label>
+        <div class="level-grid">
+          <button class="level-btn selected" onclick="selectLevel(this,'beginner')">
+            <i class="ph ph-leaf"></i> Cơ bản
+          </button>
+          <button class="level-btn" onclick="selectLevel(this,'intermediate')">
+            <i class="ph ph-chart-line-up"></i> Trung bình
+          </button>
+          <button class="level-btn" onclick="selectLevel(this,'advanced')">
+            <i class="ph ph-trophy"></i> Nâng cao
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mục tiêu học tập</label>
+        <div class="goal-chips">
+          <span class="goal-chip selected" onclick="toggleGoal(this)">Thi IELTS/TOEIC</span>
+          <span class="goal-chip" onclick="toggleGoal(this)">Giao tiếp</span>
+          <span class="goal-chip" onclick="toggleGoal(this)">Công việc</span>
+          <span class="goal-chip" onclick="toggleGoal(this)">Du lịch</span>
+          <span class="goal-chip" onclick="toggleGoal(this)">Học thuật</span>
+        </div>
+      </div>
+      <button class="btn-login" onclick="handleRegister()"><i class="ph ph-user-plus"></i> Tạo tài khoản</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  let selectedLevel = 'beginner';
+  let currentTab = 'login';
+
+  // Apply dark mode early if needed
+  if (localStorage.getItem('vm_dark') === '1') {
+    document.body.classList.add('dark');
+  }
+
+  // Particle background
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = [];
+  
+  // Use CSS variables for particle colors
+  const rootStyles = getComputedStyle(document.documentElement);
+  const primaryColor = rootStyles.getPropertyValue('--primary').trim() || '#2563EB';
+  const greenColor = rootStyles.getPropertyValue('--green').trim() || '#10B981';
+  
+  const colors = [primaryColor, greenColor, '#60A5FA', '#34D399'];
+  
+  for(let i=0;i<40;i++){
+    particles.push({ 
+      x: Math.random()*canvas.width, 
+      y: Math.random()*canvas.height+canvas.height, 
+      r: Math.random()*3+1, 
+      color: colors[Math.floor(Math.random()*colors.length)], 
+      speed: Math.random()*0.5+0.2, 
+      opacity: Math.random()*0.4+0.1 
+    });
+  }
+  function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.y -= p.speed;
+      if(p.y < -20) p.y = canvas.height + 20;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = p.opacity; ctx.fill(); ctx.globalAlpha = 1;
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+  window.addEventListener('resize',()=>{ canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+
+  // If already logged in -> redirect
+  (async () => {
+    if(localStorage.getItem('vm_token')){
+      try { await Api.auth.me(); window.location.href='topics.html'; } catch { localStorage.removeItem('vm_token'); }
+    }
+  })();
+
+  function switchTab(tab){
+    currentTab = tab;
+    document.getElementById('loginForm').classList.toggle('active', tab==='login');
+    document.getElementById('registerForm').classList.toggle('active', tab==='register');
+    document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+    document.getElementById('tabRegister').classList.toggle('active', tab==='register');
+    hideError();
+  }
+
+  function showError(msg){ 
+    document.getElementById('errorText').textContent = msg;
+    document.getElementById('errorMsg').classList.add('show');
+  }
+  function hideError(){ document.getElementById('errorMsg').classList.remove('show'); }
+
+  function checkStrength(val){
+    const bar = document.getElementById('strengthBar');
+    let score = 0;
+    if(val.length >= 8) score++;
+    if(/[A-Z]/.test(val)) score++;
+    if(/[0-9]/.test(val)) score++;
+    if(/[^A-Za-z0-9]/.test(val)) score++;
+    const colors = ['#EF4444','#F59E0B','#3B82F6','#10B981'];
+    bar.style.width = (score*25)+'%';
+    bar.style.background = colors[score-1] || '#EF4444';
+  }
+
+  function selectLevel(el, level){
+    document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('selected'));
+    el.classList.add('selected'); selectedLevel = level;
+  }
+
+  function toggleGoal(el){ el.classList.toggle('selected'); }
+
+  async function handleLogin(){
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    if(!email || !pass){ showError('Vui lòng điền đầy đủ thông tin'); return; }
+    
+    const btn = document.querySelector('#loginForm .btn-login');
+    const ogHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="ph ph-spinner-gap ph-spin"></i> Đang xử lý...'; 
+    btn.disabled = true;
+    
+    try {
+      const result = await Api.auth.login({ email, password: pass });
+      localStorage.setItem('vm_token', result.token);
+      localStorage.setItem('vm_user', JSON.stringify(result.user));
+      sessionStorage.setItem('vm_pass', pass);
+      window.location.href='topics.html';
+    } catch(e) {
+      showError(e.message || 'Email hoặc mật khẩu không chính xác');
+      btn.innerHTML = ogHtml; 
+      btn.disabled = false;
+    }
+  }
+
+  async function handleRegister(){
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPassword').value;
+    
+    if(!name || !email || !pass){ showError('Vui lòng điền đầy đủ thông tin'); return; }
+    if(pass.length < 6){ showError('Mật khẩu phải có ít nhất 6 ký tự'); return; }
+    
+    const btn = document.querySelector('#registerForm .btn-login');
+    const ogHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="ph ph-spinner-gap ph-spin"></i> Đang tạo...'; 
+    btn.disabled = true;
+    
+    try {
+      const result = await Api.auth.register({ name, email, password: pass, avatar: name.charAt(0).toUpperCase() });
+      localStorage.setItem('vm_token', result.token);
+      localStorage.setItem('vm_user', JSON.stringify(result.user));
+      sessionStorage.setItem('vm_pass', pass);
+      window.location.href='topics.html';
+    } catch(e) {
+      showError(e.message || 'Không thể tạo tài khoản');
+      btn.innerHTML = ogHtml; 
+      btn.disabled = false;
+    }
+  }
+
+  function loginWithGoogle(){
+    showError('Đăng nhập Google đang được bảo trì. Vui lòng dùng email/mật khẩu.');
+  }
+  function loginWithFacebook(){ loginWithGoogle(); }
+
+  function showForgot(){
+    const email = prompt('Nhập địa chỉ email của bạn để nhận liên kết đặt lại mật khẩu:');
+    if(email && email.includes('@')) {
+      alert('Đã gửi liên kết khôi phục mật khẩu đến ' + email);
+    } else if(email) {
+      alert('Email không hợp lệ!');
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => { 
+    if(e.key === 'Enter') { 
+      currentTab === 'login' ? handleLogin() : handleRegister(); 
+    } 
+  });
+</script>
+</body>
+</html>

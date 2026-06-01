@@ -1,0 +1,12 @@
+{
+  "name": "hoc-tu-vung",
+  "private": true,
+  "description": "VocabMaster — chạy lệnh từ thư mục gốc project",
+  "scripts": {
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "dev:safe": "npm --prefix server run dev:safe",
+    "check:db": "npm --prefix server run check:db",
+    "wait:db": "npm --prefix server run wait:db"
+  }
+}

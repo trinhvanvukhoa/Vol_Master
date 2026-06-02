@@ -11,24 +11,25 @@
 <style>
   /* ===== TOPIC DETAIL — Frosted glass (giống ảnh tham chiếu) ===== */
   :root {
-    --td-glass: rgba(255, 255, 255, 0.22);
-    --td-glass-soft: rgba(255, 255, 255, 0.16);
-    --td-glass-strong: rgba(255, 255, 255, 0.3);
-    --td-glass-border: rgba(255, 255, 255, 0.55);
-    --td-glass-border-light: rgba(255, 255, 255, 0.65);
-    --td-glass-blur: blur(18px);
+    --td-glass: rgba(255, 255, 255, 0.45);
+    --td-glass-soft: rgba(255, 255, 255, 0.35);
+    --td-glass-strong: rgba(255, 255, 255, 0.58);
+    --td-glass-border: rgba(255, 255, 255, 0.72);
+    --td-glass-border-light: rgba(255, 255, 255, 0.85);
+    --td-glass-blur: blur(28px) saturate(1.9);
     --td-glass-bevel:
-      inset 0 1px 1px rgba(255, 255, 255, 0.7),
-      inset 1px 0 1px rgba(255, 255, 255, 0.35);
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+      inset 1.5px 0 2px rgba(255, 255, 255, 0.4);
     --td-glass-shadow:
-      0 10px 36px rgba(0, 0, 0, 0.1),
-      0 4px 12px rgba(0, 0, 0, 0.06);
-    --td-glass-radius: 22px;
+      0 12px 32px rgba(0, 0, 0, 0.03),
+      0 4px 12px rgba(0, 0, 0, 0.02);
+    --td-glass-radius: 24px;
     --td-glass-shine: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.12) 38%,
-      rgba(255, 255, 255, 0) 58%
+      135deg,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.35) 24%,
+      rgba(255, 255, 255, 0) 56%
     );
   }
 
@@ -62,6 +63,7 @@
   /* ===== DETAIL HEADER — Bìa chủ đề ===== */
   .detail-header {
     position: relative;
+    z-index: 100;
     border-radius: 26px;
     overflow: visible;
     margin-bottom: 28px;
@@ -1063,7 +1065,7 @@
 
   /* ===== PAGE — nền trung tính để glass hiện rõ ===== */
   body.topic-detail-page {
-    background: #d8d8d8 !important;
+    background: #fdfdfd !important;
     position: relative;
     min-height: 100vh;
   }
@@ -1074,32 +1076,37 @@
     pointer-events: none;
     z-index: -30;
     background:
-      radial-gradient(ellipse 80% 55% at 20% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
-      radial-gradient(ellipse 70% 50% at 85% 80%, rgba(255, 255, 255, 0.5) 0%, transparent 50%),
-      linear-gradient(160deg, #e4e4e4 0%, #d0d0d0 45%, #c8c8c8 100%);
+      radial-gradient(circle at 10% 20%, rgba(219, 234, 254, 0.85) 0%, transparent 45%),   /* Light Blue */
+      radial-gradient(circle at 90% 10%, rgba(253, 244, 255, 0.85) 0%, transparent 50%),   /* Light Purple */
+      radial-gradient(circle at 80% 90%, rgba(240, 253, 250, 0.75) 0%, transparent 45%),   /* Light Teal */
+      radial-gradient(circle at 30% 80%, rgba(254, 243, 199, 0.65) 0%, transparent 40%),   /* Light Yellow */
+      linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   }
   body.topic-detail-page.dark {
-    background: #1a1a1a !important;
-    --td-glass: rgba(255, 255, 255, 0.08);
-    --td-glass-soft: rgba(255, 255, 255, 0.05);
-    --td-glass-strong: rgba(255, 255, 255, 0.12);
-    --td-glass-border: rgba(255, 255, 255, 0.22);
-    --td-glass-border-light: rgba(255, 255, 255, 0.28);
-    --td-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    background: #0b0f19 !important;
+    --td-glass: rgba(15, 23, 42, 0.45);
+    --td-glass-soft: rgba(15, 23, 42, 0.35);
+    --td-glass-strong: rgba(15, 23, 42, 0.6);
+    --td-glass-border: rgba(255, 255, 255, 0.16);
+    --td-glass-border-light: rgba(255, 255, 255, 0.22);
+    --td-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     --td-glass-bevel:
-      inset 0 1px 1px rgba(255, 255, 255, 0.15),
-      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.18),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+      inset 1.5px 0 1.5px rgba(255, 255, 255, 0.08);
     --td-glass-shine: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.04) 40%,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.03) 40%,
       transparent 58%
     );
   }
   body.topic-detail-page.dark::before {
     background:
-      radial-gradient(ellipse 75% 50% at 25% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
-      linear-gradient(160deg, #222 0%, #1a1a1a 50%, #141414 100%);
+      radial-gradient(circle at 20% 20%, rgba(30, 41, 59, 0.8) 0%, transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 75% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+      linear-gradient(160deg, #0f172a 0%, #0b0f19 50%, #030712 100%);
   }
 
   /* ===== 2-COLUMN VOCABULARY GRID (reference layout) ===== */

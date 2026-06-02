@@ -88,7 +88,7 @@
   }
 </style>
 </head>
-<body class="bg-[#F8F9FA] dark:bg-brand-950 text-brand-800 dark:text-brand-100 font-sans transition-colors duration-200 min-height-screen">
+<body class="bg-[#F8F9FA] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-height-screen">
 
 <!-- Shared header -->
 <div data-include="header"></div>
@@ -97,8 +97,8 @@
   <!-- Page Header -->
   <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-4">
     <div>
-      <h1 class="font-display font-semibold text-3xl text-brand-900 dark:text-white tracking-tight flex items-center gap-3">
-        <i class="ph ph-folders text-brand-400 dark:text-brand-500"></i> Thư viện chủ đề
+      <h1 class="font-display font-semibold text-3xl text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+        <i class="ph ph-folders text-slate-400 dark:text-slate-500"></i> Thư viện chủ đề
       </h1>
     </div>
     <button class="btn-primary" onclick="openCreateTopicModal()">
@@ -107,10 +107,10 @@
   </div>
 
   <!-- Search & Filter bar (Segmented control) -->
-  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 bg-white dark:bg-brand-900 p-4 rounded-xl border border-brand-100 dark:border-brand-800/40">
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800/40">
     <div class="relative flex-1 max-w-md">
-      <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-400 dark:text-brand-500"></i>
-      <input type="text" id="searchInput" placeholder="Tìm kiếm chủ đề..." oninput="filterTopics()" class="w-full bg-brand-50 dark:bg-brand-950 border border-brand-100 dark:border-brand-800/80 rounded-lg pl-10 pr-4 py-2.5 text-sm outline-none focus:border-brand-300 dark:focus:border-brand-700 transition-colors placeholder-brand-400 dark:placeholder-brand-600">
+      <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"></i>
+      <input type="text" id="searchInput" placeholder="Tìm kiếm chủ đề..." oninput="filterTopics()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800/80 rounded-lg pl-10 pr-4 py-2.5 text-sm outline-none focus:border-slate-300 dark:focus:border-slate-700 transition-colors placeholder-slate-400 dark:placeholder-slate-600">
     </div>
     <div class="filter-chips flex flex-wrap gap-2">
       <span class="chip active" onclick="setFilter('all',this)"><i class="ph ph-squares-four"></i> Tất cả</span>
@@ -124,21 +124,21 @@
 
   <!-- Stats summary -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-    <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-folders"></i></span> Tổng chủ đề</div>
-      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="totalTopics">0</div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800/40 flex flex-col justify-between space-y-2">
+      <div class="text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-folders"></i></span> Tổng chủ đề</div>
+      <div class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight" id="totalTopics">0</div>
     </div>
-    <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-cards"></i></span> Tổng số từ</div>
-      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="totalWords">0</div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800/40 flex flex-col justify-between space-y-2">
+      <div class="text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-cards"></i></span> Tổng số từ</div>
+      <div class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight" id="totalWords">0</div>
     </div>
-    <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-hourglass-high"></i></span> Đang học</div>
-      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="learningTopics">0</div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800/40 flex flex-col justify-between space-y-2">
+      <div class="text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-hourglass-high"></i></span> Đang học</div>
+      <div class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight" id="learningTopics">0</div>
     </div>
-    <div class="bg-white dark:bg-brand-900 p-6 rounded-xl border border-brand-100 dark:border-brand-800/40 flex flex-col justify-between space-y-2">
-      <div class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-check-circle"></i></span> Đã hoàn thành</div>
-      <div class="font-display font-extrabold text-3xl text-brand-900 dark:text-white tracking-tight" id="completedTopics">0</div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800/40 flex flex-col justify-between space-y-2">
+      <div class="text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase stat-title"><span class="stat-icon"><i class="ph ph-check-circle"></i></span> Đã hoàn thành</div>
+      <div class="font-display font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight" id="completedTopics">0</div>
     </div>
   </div>
 
@@ -147,38 +147,38 @@
 </main>
 
 <!-- Create/Edit Topic Modal -->
-<div class="modal-overlay fixed inset-0 bg-brand-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
-  <div class="bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800/50 rounded-xl max-w-lg w-full p-8 shadow-2xl shadow-brand-950/20">
-    <div class="flex items-center justify-between border-b border-brand-100 dark:border-brand-800/30 pb-4 mb-6">
-      <div class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight flex items-center gap-2" id="topicFormTitle">
-        <i class="ph ph-folder-plus text-brand-400"></i> Tạo chủ đề mới
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
+  <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-lg w-full p-8 shadow-2xl shadow-slate-950/20">
+    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
+      <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2" id="topicFormTitle">
+        <i class="ph ph-folder-plus text-slate-400"></i> Tạo chủ đề mới
       </div>
-      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-800 text-brand-400 dark:text-brand-500 transition-colors" onclick="closeTopicFormModal()">
+      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 transition-colors" onclick="closeTopicFormModal()">
         <i class="ph ph-x text-base"></i>
       </button>
     </div>
     
     <div class="space-y-5">
       <div>
-        <label class="block text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mb-2">Tên chủ đề <span class="text-red-500">*</span></label>
-        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors" id="newTopicName" placeholder="Ví dụ: Động vật, Công việc...">
+        <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Tên chủ đề <span class="text-red-500">*</span></label>
+        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicName" placeholder="Ví dụ: Động vật, Công việc...">
       </div>
       <div>
-        <label class="block text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mb-2">Mô tả ngắn</label>
-        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors" id="newTopicDesc" placeholder="Nhập một mô tả ngắn gọn...">
+        <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Mô tả ngắn</label>
+        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicDesc" placeholder="Nhập một mô tả ngắn gọn...">
       </div>
       <div>
-        <label class="block text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mb-2">URL Hình ảnh (Tùy chọn)</label>
-        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors" id="newTopicImage" placeholder="https://...">
+        <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">URL Hình ảnh (Tùy chọn)</label>
+        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicImage" placeholder="https://...">
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mb-2">Biểu tượng (Tùy chọn)</label>
-          <input type="text" class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors" id="newTopicIcon" placeholder="Ví dụ: ph-books">
+          <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Biểu tượng (Tùy chọn)</label>
+          <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicIcon" placeholder="Ví dụ: ph-books">
         </div>
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mb-2">Mức độ</label>
-          <select class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors cursor-pointer" id="newTopicLevel">
+          <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Mức độ</label>
+          <select class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors cursor-pointer" id="newTopicLevel">
             <option value="Beginner">Beginner (Cơ bản)</option>
             <option value="Intermediate">Intermediate (Trung bình)</option>
             <option value="Advanced">Advanced (Nâng cao)</option>
@@ -188,25 +188,26 @@
     </div>
     
     <div class="flex items-center justify-end gap-3 mt-8">
-      <button class="px-5 py-2.5 border border-brand-200 hover:bg-brand-50 dark:border-brand-800 dark:hover:bg-brand-800 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 transition-all" onclick="closeTopicFormModal()">Hủy bỏ</button>
-      <button class="px-5 py-2.5 bg-brand-900 hover:bg-brand-800 dark:bg-white dark:hover:bg-brand-100 text-white dark:text-brand-900 rounded-lg text-sm font-semibold transition-all active:scale-[0.98]" onclick="saveTopic()">Lưu chủ đề</button>
+      <button class="px-5 py-2.5 border border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 transition-all" onclick="closeTopicFormModal()">Hủy bỏ</button>
+      <button class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-lg text-sm font-semibold transition-all active:scale-[0.98]" onclick="saveTopic()">Lưu chủ đề</button>
     </div>
   </div>
+</div>
 
 <!-- Topic Progress Detail Modal -->
-<div class="modal-overlay fixed inset-0 bg-brand-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="progressDetailModal" onclick="if(event.target===this)closeProgressDetailModal()">
-  <div class="bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800/50 rounded-xl max-w-md w-full p-8 shadow-2xl shadow-brand-950/20">
-    <div class="flex items-center justify-between border-b border-brand-100 dark:border-brand-800/30 pb-4 mb-6">
-      <div class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight flex items-center gap-2">
-        <i class="ph ph-chart-bar text-brand-400"></i> Chi tiết tiến độ học
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="progressDetailModal" onclick="if(event.target===this)closeProgressDetailModal()">
+  <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-md w-full p-8 shadow-2xl shadow-slate-950/20">
+    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
+      <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <i class="ph ph-chart-bar text-slate-400"></i> Chi tiết tiến độ học
       </div>
-      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-800 text-brand-400 dark:text-brand-500 transition-colors" onclick="closeProgressDetailModal()">
+      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 transition-colors" onclick="closeProgressDetailModal()">
         <i class="ph ph-x text-base"></i>
       </button>
     </div>
     
     <div class="space-y-4">
-      <div class="text-sm font-medium text-brand-800 dark:text-brand-200">
+      <div class="text-sm font-medium text-slate-800 dark:text-slate-200">
         Chủ đề: <span id="progressModalTopicName" class="font-bold text-accent"></span>
       </div>
       
@@ -214,37 +215,37 @@
         <!-- Steps rendered dynamically -->
       </div>
       
-      <div class="pt-4 border-t border-brand-100 dark:border-brand-800/50">
-        <div class="flex items-center justify-between text-xs font-semibold text-brand-500 dark:text-brand-400 mb-2">
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800/50">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
           <span>Tiến độ tổng thể</span>
           <span id="progressModalPercentText">0/5 (0%)</span>
         </div>
-        <div class="w-full h-2.5 bg-brand-100 dark:bg-brand-800/80 rounded-full overflow-hidden">
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
           <div class="h-full rounded-full bg-accent" id="progressModalBarFill" style="width: 0%;"></div>
         </div>
       </div>
     </div>
     
     <div class="flex items-center justify-end gap-3 mt-8">
-      <button class="px-5 py-2.5 bg-brand-900 hover:bg-brand-800 dark:bg-white dark:hover:bg-brand-100 text-white dark:text-brand-900 rounded-lg text-sm font-semibold transition-all active:scale-[0.98]" onclick="closeProgressDetailModal()">Đóng</button>
+      <button class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-lg text-sm font-semibold transition-all active:scale-[0.98]" onclick="closeProgressDetailModal()">Đóng</button>
     </div>
   </div>
 </div>
 
 <!-- JSON Import Modal -->
-<div class="modal-overlay fixed inset-0 bg-brand-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
-  <div class="bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800/50 rounded-xl max-w-2xl w-full p-8 shadow-2xl shadow-brand-950/20">
-    <div class="flex items-center justify-between border-b border-brand-100 dark:border-brand-800/30 pb-4 mb-6">
-      <div class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight flex items-center gap-2">
-        <i class="ph ph-download-simple text-brand-400"></i> Nhập dữ liệu (JSON)
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
+  <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-2xl w-full p-8 shadow-2xl shadow-slate-950/20">
+    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
+      <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <i class="ph ph-download-simple text-slate-400"></i> Nhập dữ liệu (JSON)
       </div>
-      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-800 text-brand-400 dark:text-brand-500 transition-colors" onclick="closeJsonModal()">
+      <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 transition-colors" onclick="closeJsonModal()">
         <i class="ph ph-x text-base"></i>
       </button>
     </div>
 
     <!-- AI Prompt Helper -->
-    <div class="bg-brand-50 dark:bg-brand-950 border border-brand-100 dark:border-brand-800/40 rounded-xl p-4 mb-6">
+    <div class="bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800/40 rounded-xl p-4 mb-6">
       <div class="flex items-center justify-between gap-4 mb-3">
         <span class="text-xs font-bold text-accent tracking-wide flex items-center gap-1.5">
           <i class="ph ph-sparkle"></i> Trình tạo Prompt AI (ChatGPT/Gemini)
@@ -256,35 +257,35 @@
       
       <div class="space-y-3">
         <div>
-          <label class="block text-[10px] font-semibold text-brand-400 dark:text-brand-500 uppercase mb-1">1. Nhập danh sách từ vựng của bạn:</label>
-          <input type="text" id="promptWordsInput" placeholder="Ví dụ: apple, banana, orange..." oninput="updatePromptPreview()" class="w-full bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800 rounded-lg px-3 py-2 text-xs outline-none focus:border-brand-300 dark:focus:border-brand-700 transition-colors text-brand-800 dark:text-brand-200">
+          <label class="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase mb-1">1. Nhập danh sách từ vựng của bạn:</label>
+          <input type="text" id="promptWordsInput" placeholder="Ví dụ: apple, banana, orange..." oninput="updatePromptPreview()" class="w-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg px-3 py-2 text-xs outline-none focus:border-slate-300 dark:focus:border-slate-700 transition-colors text-slate-800 dark:text-slate-200">
         </div>
         <div>
-          <label class="block text-[10px] font-semibold text-brand-400 dark:text-brand-500 uppercase mb-1">2. Bản xem trước Prompt:</label>
-          <div id="promptPreviewText" class="text-[11px] text-brand-500 dark:text-brand-400 bg-white dark:bg-brand-900 border border-brand-100 dark:border-brand-800 rounded-lg p-3 max-h-28 overflow-y-auto white-space-pre-wrap font-mono leading-relaxed"></div>
+          <label class="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase mb-1">2. Bản xem trước Prompt:</label>
+          <div id="promptPreviewText" class="text-[11px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg p-3 max-h-28 overflow-y-auto white-space-pre-wrap font-mono leading-relaxed"></div>
         </div>
       </div>
     </div>
 
     <div class="space-y-4 mb-6">
-      <div class="text-xs text-brand-500 dark:text-brand-400 leading-relaxed">
+      <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
         Dán dữ liệu JSON vào ô bên dưới. Mỗi object cần chứa ít nhất: 
-        <code class="bg-brand-50 dark:bg-brand-950 border border-brand-200/50 dark:border-brand-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">en</code>, 
-        <code class="bg-brand-50 dark:bg-brand-950 border border-brand-200/50 dark:border-brand-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">vi</code>, 
-        <code class="bg-brand-50 dark:bg-brand-950 border border-brand-200/50 dark:border-brand-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">ipa</code>. 
+        <code class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">en</code>, 
+        <code class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">vi</code>, 
+        <code class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">ipa</code>. 
         Tùy chọn: 
-        <code class="bg-brand-50 dark:bg-brand-950 border border-brand-200/50 dark:border-brand-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">type</code>, 
-        <code class="bg-brand-50 dark:bg-brand-950 border border-brand-200/50 dark:border-brand-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">example</code>.
+        <code class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">type</code>, 
+        <code class="bg-slate-50 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 px-1.5 py-0.5 rounded text-accent font-semibold font-mono text-[10px]">example</code>.
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-xs font-semibold tracking-wider text-brand-400 dark:text-brand-500 uppercase mr-1">Dữ liệu mẫu:</span>
-        <button class="px-3 py-1.5 bg-brand-50 dark:bg-brand-950 hover:bg-brand-100 dark:hover:bg-brand-800 border border-brand-200/50 dark:border-brand-800 text-xs font-medium text-brand-600 dark:text-brand-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('animals')"><i class="ph ph-paw-print"></i> Động vật</button>
-        <button class="px-3 py-1.5 bg-brand-50 dark:bg-brand-950 hover:bg-brand-100 dark:hover:bg-brand-800 border border-brand-200/50 dark:border-brand-800 text-xs font-medium text-brand-600 dark:text-brand-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('food')"><i class="ph ph-pizza"></i> Ẩm thực</button>
-        <button class="px-3 py-1.5 bg-brand-50 dark:bg-brand-950 hover:bg-brand-100 dark:hover:bg-brand-800 border border-brand-200/50 dark:border-brand-800 text-xs font-medium text-brand-600 dark:text-brand-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('tech')"><i class="ph ph-laptop"></i> Công nghệ</button>
+        <span class="text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mr-1">Dữ liệu mẫu:</span>
+        <button class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('animals')"><i class="ph ph-paw-print"></i> Động vật</button>
+        <button class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('food')"><i class="ph ph-pizza"></i> Ẩm thực</button>
+        <button class="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 rounded-md transition-colors flex items-center gap-1.5" onclick="loadSample('tech')"><i class="ph ph-laptop"></i> Công nghệ</button>
       </div>
     </div>
 
-    <textarea class="w-full bg-[#F9FAFB] dark:bg-brand-950 border border-brand-200 dark:border-brand-800 rounded-xl p-4 min-h-[240px] text-xs font-mono outline-none focus:border-brand-400 dark:focus:border-brand-600 transition-colors text-brand-800 dark:text-brand-200 resize-y" id="jsonInput" placeholder='[
+    <textarea class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 min-h-[240px] text-xs font-mono outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors text-slate-800 dark:text-slate-200 resize-y" id="jsonInput" placeholder='[
   {
     "en": "beautiful",
     "vi": "đẹp, xinh đẹp",
@@ -295,16 +296,16 @@
 ]' oninput="previewJson(this.value)"></textarea>
 
     <div id="jsonPreviewWrap" class="mt-5 hidden space-y-3">
-      <div class="text-xs font-semibold text-brand-700 dark:text-brand-300 flex items-center gap-1.5" id="jsonPreviewCount"></div>
-      <div class="border border-brand-100 dark:border-brand-800 rounded-xl overflow-hidden max-h-48 overflow-y-auto bg-brand-50/50 dark:bg-brand-950/30" id="jsonPreview"></div>
+      <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5" id="jsonPreviewCount"></div>
+      <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden max-h-48 overflow-y-auto bg-slate-50/50 dark:bg-slate-950/30" id="jsonPreview"></div>
     </div>
 
     <div class="flex items-center justify-between gap-4 mt-8 flex-wrap">
       <div class="flex items-center gap-2">
-        <button class="px-4 py-2 bg-brand-900 hover:bg-brand-800 dark:bg-white dark:hover:bg-brand-100 text-white dark:text-brand-900 rounded-lg text-xs font-semibold transition-all active:scale-[0.98]" onclick="importJson()"><i class="ph ph-download-simple"></i> Nhập từ vựng</button>
-        <button class="px-4 py-2 border border-brand-200 hover:bg-brand-50 dark:border-brand-800 dark:hover:bg-brand-800 rounded-lg text-xs font-medium text-brand-600 dark:text-brand-400 transition-colors" onclick="document.getElementById('jsonInput').value='';document.getElementById('jsonPreviewWrap').style.display='none'"><i class="ph ph-trash"></i> Xóa dữ liệu</button>
+        <button class="px-4 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-lg text-xs font-semibold transition-all active:scale-[0.98]" onclick="importJson()"><i class="ph ph-download-simple"></i> Nhập từ vựng</button>
+        <button class="px-4 py-2 border border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 transition-colors" onclick="document.getElementById('jsonInput').value='';document.getElementById('jsonPreviewWrap').style.display='none'"><i class="ph ph-trash"></i> Xóa dữ liệu</button>
       </div>
-      <button class="px-4 py-2 border border-brand-200 hover:bg-brand-50 dark:border-brand-800 dark:hover:bg-brand-800 rounded-lg text-xs font-medium text-brand-600 dark:text-brand-400 transition-colors" onclick="closeJsonModal()">Đóng</button>
+      <button class="px-4 py-2 border border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 transition-colors" onclick="closeJsonModal()">Đóng</button>
     </div>
     <div id="jsonResult" class="mt-4"></div>
   </div>
@@ -388,9 +389,9 @@
     if(!filtered.length) {
       grid.innerHTML = `
         <div class="col-span-full py-16 text-center space-y-3">
-          <i class="ph ph-magnifying-glass text-5xl text-brand-300 dark:text-brand-700 block"></i>
-          <h3 class="font-display font-medium text-lg text-brand-800 dark:text-brand-200">Không tìm thấy chủ đề nào phù hợp</h3>
-          <p class="text-sm text-brand-400 dark:text-brand-500 max-w-sm mx-auto">Hãy thử từ khóa khác hoặc tạo chủ đề mới.</p>
+          <i class="ph ph-magnifying-glass text-5xl text-slate-300 dark:text-slate-700 block"></i>
+          <h3 class="font-display font-medium text-lg text-slate-800 dark:text-slate-200">Không tìm thấy chủ đề nào phù hợp</h3>
+          <p class="text-sm text-slate-400 dark:text-slate-500 max-w-sm mx-auto">Hãy thử từ khóa khác hoặc tạo chủ đề mới.</p>
         </div>`;
       return;
     }
@@ -408,16 +409,16 @@
 
       const iconClass = (t.icon && t.icon.startsWith('ph')) ? t.icon : 'ph-books';
 
-      let statusIcon = 'ph-circle', statusText = 'Chưa học', statusColor = 'text-brand-400 dark:text-brand-500';
+      let statusIcon = 'ph-circle', statusText = 'Chưa học', statusColor = 'text-slate-400 dark:text-slate-500';
       if (completed >= 5) { statusIcon = 'ph-check-circle'; statusText = 'Hoàn thành'; statusColor = 'text-emerald-600 dark:text-emerald-400'; }
       else if (completed > 0) { statusIcon = 'ph-hourglass-high'; statusText = `Đã học ${completed}/5 lần`; statusColor = 'text-indigo-600 dark:text-indigo-400'; }
 
       const card = document.createElement('div');
-      card.className = 'bg-white dark:bg-brand-900 rounded-xl border border-brand-100 dark:border-brand-800/40 hover:border-brand-200/80 dark:hover:border-brand-700 hover:shadow-xl hover:shadow-brand-900/5 transition-all duration-300 overflow-hidden flex flex-col group';
+      card.className = 'bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800/40 hover:border-slate-200/80 dark:hover:border-slate-700 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300 overflow-hidden flex flex-col group';
       card.innerHTML = `
-        <div class="relative w-full aspect-[16/8] overflow-hidden bg-brand-50 dark:bg-brand-950 border-b border-brand-100/50 dark:border-brand-800/30 flex items-center justify-center cursor-pointer" onclick="window.location.href='topic-detail.html?id=${t.id}'">
+        <div class="relative w-full aspect-[16/8] overflow-hidden bg-slate-50 dark:bg-slate-950 border-b border-slate-100/50 dark:border-slate-800/30 flex items-center justify-center cursor-pointer" onclick="window.location.href='topic-detail.html?id=${t.id}'">
           ${t.image ? `<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${t.image}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : ''}
-          <div class="w-full h-full flex items-center justify-center text-4xl text-brand-300 dark:text-brand-700 transition-transform duration-500 group-hover:scale-110" style="display:${t.image ? 'none' : 'flex'}">
+          <div class="w-full h-full flex items-center justify-center text-4xl text-slate-300 dark:text-slate-700 transition-transform duration-500 group-hover:scale-110" style="display:${t.image ? 'none' : 'flex'}">
             <i class="ph ${iconClass}"></i>
           </div>
         </div>
@@ -426,26 +427,26 @@
           <div class="space-y-2">
             <div class="flex items-start justify-between gap-3">
               <div class="flex-1 cursor-pointer" onclick="window.location.href='topic-detail.html?id=${t.id}'">
-                <h3 class="font-display font-semibold text-lg text-brand-900 dark:text-white tracking-tight leading-snug hover:text-accent transition-colors">${t.name}</h3>
+                <h3 class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight leading-snug hover:text-accent transition-colors">${t.name}</h3>
               </div>
               <span class="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded whitespace-nowrap ${lvlClass}">
                 <i class="ph ${lvlIcon}"></i> ${t.level}
               </span>
             </div>
-            ${desc ? `<p class="text-xs text-brand-500 dark:text-brand-400 line-clamp-2 leading-relaxed" title="${desc}">${desc}</p>` : ''}
+            ${desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed" title="${desc}">${desc}</p>` : ''}
           </div>
 
             <div class="space-y-2 pt-2">
-            <div class="flex items-center justify-between text-xs text-brand-500 dark:text-brand-400 font-medium">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
               <span class="flex items-center gap-1.5"><i class="ph ph-cards"></i> ${t.words||0} từ</span>
-              <span class="font-bold text-brand-700 dark:text-brand-300">${completed}/5 (${pct}%)</span>
+              <span class="font-bold text-slate-700 dark:text-slate-300">${completed}/5 (${pct}%)</span>
             </div>
-            <div class="w-full h-1 bg-brand-100 dark:bg-brand-800/80 rounded-full overflow-hidden">
+            <div class="w-full h-1 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
               <div class="h-full rounded-full transition-all duration-500 ${completed>=5?'bg-emerald-500':'bg-accent'}" style="width:${pct}%"></div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between pt-4 border-t border-brand-100/50 dark:border-brand-800/20">
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100/50 dark:border-slate-800/20">
             <span class="flex items-center gap-1.5 text-xs font-medium ${statusColor}">
               <i class="ph ${statusIcon}"></i> <span>${statusText}</span>
             </span>
@@ -503,21 +504,21 @@
     });
 
     if(!items.length){
-      listWrap.innerHTML = '<div class="px-4 py-3 text-sm text-brand-500">Không có thông báo tiến độ mới.</div>';
+      listWrap.innerHTML = '<div class="px-4 py-3 text-sm text-slate-500">Không có thông báo tiến độ mới.</div>';
       badge.classList.add('hidden');
       return;
     }
 
     // Populate list
     listWrap.innerHTML = items.map(it=>`
-      <div class="flex items-center justify-between gap-3 px-3 py-3 hover:bg-brand-50 dark:hover:bg-brand-800/40 transition-colors">
+      <div class="flex items-center justify-between gap-3 px-3 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
         <div class="flex-1">
-          <div class="text-sm font-semibold text-brand-900 dark:text-brand-100">${it.name}</div>
-          <div class="text-xs text-brand-500 dark:text-brand-400">Đã hoàn thành ${it.completed}/5 (${it.pct}%)</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">${it.name}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Đã hoàn thành ${it.completed}/5 (${it.pct}%)</div>
         </div>
         <div class="flex flex-col items-end gap-2">
           <a href="study.html?topicId=${it.id}" class="text-xs bg-accent text-white px-3 py-1 rounded-md">Học</a>
-          <a href="topic-detail.html?id=${it.id}" class="text-[11px] text-brand-500">Chi tiết</a>
+          <a href="topic-detail.html?id=${it.id}" class="text-[11px] text-slate-500">Chi tiết</a>
         </div>
       </div>
     `).join('');
@@ -544,7 +545,7 @@
   // ===== TOPIC CRUD =====
   function openCreateTopicModal(){ 
     editingTopicId=null; 
-    document.getElementById('topicFormTitle').innerHTML='<i class="ph ph-folder-plus text-brand-400"></i> Tạo chủ đề mới'; 
+    document.getElementById('topicFormTitle').innerHTML='<i class="ph ph-folder-plus text-slate-400"></i> Tạo chủ đề mới'; 
     ['newTopicName','newTopicDesc','newTopicImage'].forEach(id=>document.getElementById(id).value=''); 
     document.getElementById('newTopicIcon').value='ph-books'; 
     document.getElementById('topicFormModal').style.display='flex'; 
@@ -556,7 +557,7 @@
   async function showTopicProgressModal(topicId, topicName) {
     document.getElementById('progressModalTopicName').textContent = topicName;
     const container = document.getElementById('progressModalStepsContainer');
-    container.innerHTML = '<div class="text-center py-4 text-brand-400 dark:text-brand-500"><i class="ph ph-spinner-gap ph-spin text-xl"></i> Đang tải...</div>';
+    container.innerHTML = '<div class="text-center py-4 text-slate-400 dark:text-slate-500"><i class="ph ph-spinner-gap ph-spin text-xl"></i> Đang tải...</div>';
     document.getElementById('progressDetailModal').style.display = 'flex';
 
     try {
@@ -589,20 +590,20 @@
           statusIcon = '<i class="ph-fill ph-check-circle text-emerald-500 text-base"></i>';
           const compDate = r.completed_at ? new Date(r.completed_at) : new Date();
           const formattedComp = compDate.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-          dateHtml = `<span class="text-[11px] text-brand-400 dark:text-brand-500">Đã hoàn thành lúc ${formattedComp}</span>`;
+          dateHtml = `<span class="text-[11px] text-slate-400 dark:text-slate-500">Đã hoàn thành lúc ${formattedComp}</span>`;
           statusClass = 'opacity-80';
         } else {
-          statusIcon = '<i class="ph ph-circle text-brand-300 dark:text-brand-700 text-base"></i>';
-          dateHtml = `<span class="text-[11px] text-brand-400 dark:text-brand-500">Chưa hoàn thành</span>`;
+          statusIcon = '<i class="ph ph-circle text-slate-300 dark:text-slate-700 text-base"></i>';
+          dateHtml = `<span class="text-[11px] text-slate-400 dark:text-slate-500">Chưa hoàn thành</span>`;
         }
 
         const stepEl = document.createElement('div');
-        stepEl.className = `flex items-center justify-between p-2.5 rounded-lg border border-brand-100 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 ${statusClass}`;
+        stepEl.className = `flex items-center justify-between p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 ${statusClass}`;
         stepEl.innerHTML = `
           <div class="flex items-center gap-2.5">
             <span class="flex items-center justify-center">${statusIcon}</span>
             <div>
-              <div class="text-xs font-semibold text-brand-900 dark:text-brand-100">${label}</div>
+              <div class="text-xs font-semibold text-slate-900 dark:text-slate-100">${label}</div>
               ${dateHtml}
             </div>
           </div>
@@ -678,11 +679,11 @@
       document.getElementById('jsonPreviewCount').innerHTML=`<i class="ph ph-check-circle text-emerald-500"></i> Phân tích thành công <span class="font-bold text-accent">${arr.length} từ vựng</span>`;
       prev.innerHTML=arr.slice(0,8).map(w=>`
         <div class="json-row">
-          <span class="jr-en font-semibold text-brand-900 dark:text-white min-w-[120px]">${w.en||'?'}</span>
-          <span class="jr-ipa text-brand-400 dark:text-brand-500 font-mono text-xs">${w.ipa||''}</span>
-          <span class="jr-vi text-brand-500 dark:text-brand-400 flex-1">${w.vi||'?'}</span>
-          <span class="px-1.5 py-0.5 bg-brand-100 dark:bg-brand-800 text-brand-600 dark:text-brand-300 text-[10px] font-bold tracking-wider uppercase rounded">${w.type||'n.'}</span>
-        </div>`).join('')+(arr.length>8?`<div class="text-center text-brand-400 dark:text-brand-500 text-xs py-3">...và ${arr.length-8} từ nữa</div>`:'');
+          <span class="jr-en font-semibold text-slate-900 dark:text-white min-w-[120px]">${w.en||'?'}</span>
+          <span class="jr-ipa text-slate-400 dark:text-slate-500 font-mono text-xs">${w.ipa||''}</span>
+          <span class="jr-vi text-slate-500 dark:text-slate-400 flex-1">${w.vi||'?'}</span>
+          <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold tracking-wider uppercase rounded">${w.type||'n.'}</span>
+        </div>`).join('')+(arr.length>8?`<div class="text-center text-slate-400 dark:text-slate-500 text-xs py-3">...và ${arr.length-8} từ nữa</div>`:'');
     }catch{wrap.style.display='none';}
   }
   
@@ -719,7 +720,7 @@
 
   function showToast(msg,type='success'){
     const t=document.createElement('div');
-    t.className = `p-4 bg-white dark:bg-brand-900 text-brand-800 dark:text-brand-100 rounded-lg shadow-xl shadow-brand-950/10 border-l-4 ${type==='error'?'border-red-500':type==='warning'?'border-amber-500':'border-emerald-500'} flex items-center gap-3 text-sm font-medium animate-slide-up border border-brand-100 dark:border-brand-800`;
+    t.className = `p-4 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-lg shadow-xl shadow-slate-950/10 border-l-4 ${type==='error'?'border-red-500':type==='warning'?'border-amber-500':'border-emerald-500'} flex items-center gap-3 text-sm font-medium animate-slide-up border border-slate-100 dark:border-slate-800`;
     const icon = type === 'error' ? 'ph-x-circle text-red-500' : (type === 'warning' ? 'ph-warning text-amber-500' : 'ph-check-circle text-emerald-500');
     t.innerHTML=`<i class="ph ${icon} text-lg"></i> ${msg}`;
     document.getElementById('toastContainer').appendChild(t); 

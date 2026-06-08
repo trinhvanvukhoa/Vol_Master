@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang chủ — VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<div data-include="header"></div>
+
+<main class="container glass-panel" style="padding-top: var(--nav-h); padding-bottom: 60px;">
+  <!-- Trang trống -->
+</main>
+
+<!-- Footer -->
+<div data-include="footer"></div>
+
+<script src="js/include-layout.js"></script>
+<script src="js/api.js"></script>
+<script>
+  if (localStorage.getItem('vm_dark') === '1') {
+    document.body.classList.add('dark');
+  }
+
+  (async () => {
+    const ok = await VM.init();
+    if (!ok) { window.location.href = 'index.html'; return; }
+    
+    const user = VM.user;
+    const btn = document.getElementById('avatarBtn');
+    if (btn && user?.avatar) {
+      if (user.avatar.startsWith('data:') || user.avatar.startsWith('http') || user.avatar.length > 10) {
+        btn.innerHTML = `<img src="${user.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;">`;
+      }
+    }
+  })();
+
+  const darkToggle = document.getElementById('darkToggle');
+  if (darkToggle) {
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('vm_dark', document.body.classList.contains('dark') ? '1' : '0');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const notifBtn = document.getElementById('notifBtn');
+    const notifDropdown = document.getElementById('notifDropdown');
+    const avatarBtn = document.getElementById('avatarBtn');
+    const userDropdown = document.getElementById('userDropdown');
+
+    if (notifBtn && notifBtn.contains(e.target)) {
+      notifDropdown?.classList.toggle('open');
+      userDropdown?.classList.remove('open');
+    } else if (avatarBtn && avatarBtn.contains(e.target)) {
+      userDropdown?.classList.toggle('open');
+      notifDropdown?.classList.remove('open');
+    } else {
+      notifDropdown?.classList.remove('open');
+      userDropdown?.classList.remove('open');
+    }
+  });
+
+  function logout() {
+    localStorage.removeItem('vm_token');
+    localStorage.removeItem('vm_user');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

@@ -92,9 +92,9 @@ input[type="file"] { display: none; }
 <div data-include="header"></div>
 
 <main style="margin-top:var(--nav-h)">
-<div class="profile-wrap">
+<div class="profile-wrap container">
   <!-- Hero -->
-  <div class="profile-hero">
+  <div class="profile-hero glass-panel">
     <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarUpload').click()">
       <span id="avatarText"><i class="ph ph-user"></i></span>
       <div class="avatar-edit"><i class="ph ph-camera"></i></div>
@@ -110,7 +110,7 @@ input[type="file"] { display: none; }
   </div>
 
   <!-- Edit form (hidden by default) -->
-  <div id="editForm" style="display:none" class="profile-card" style="margin-bottom:24px">
+  <div id="editForm" style="display:none" class="profile-card glass-panel" style="margin-bottom:24px">
     <div class="pc-title"><i class="ph ph-pencil-simple"></i> Cập nhật thông tin</div>
     <div class="form-group">
       <label class="form-label">Tên hiển thị</label>
@@ -146,7 +146,7 @@ input[type="file"] { display: none; }
 
   <div class="profile-grid">
     <!-- Info card -->
-    <div class="profile-card">
+    <div class="profile-card glass-panel">
       <div class="pc-title"><i class="ph ph-user-circle"></i> Thông tin cá nhân <button class="edit-btn" onclick="openEdit()"><i class="ph ph-pencil"></i> Chỉnh sửa</button></div>
       <div class="info-row"><span class="info-label">Họ và tên</span><span class="info-val" id="infoName">—</span></div>
       <div class="info-row"><span class="info-label">Email</span><span class="info-val" id="infoEmail">—</span></div>
@@ -157,7 +157,7 @@ input[type="file"] { display: none; }
     </div>
 
     <!-- Settings -->
-    <div class="profile-card">
+    <div class="profile-card glass-panel">
       <div class="pc-title"><i class="ph ph-gear"></i> Tùy chỉnh ứng dụng</div>
       <div class="notif-row">
         <div><div class="notif-label">Giao diện tối (Dark mode)</div><div class="notif-sub">Dịu mắt khi sử dụng ban đêm</div></div>

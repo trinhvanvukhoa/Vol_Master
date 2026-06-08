@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Glass Template — VocabMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/glass-theme.css">
+</head>
+<body class="topics-page">
+  <!-- You can replace the header include with your existing header fragment -->
+  <!-- Include: layout/header.html -->
+  <div class="container">
+    <header class="app-header">
+      <div class="app-brand">
+        <img src="/asset/img/logo.png" alt="logo">
+        <div>
+          <div style="font-weight:800">VocabMaster</div>
+          <div style="font-size:0.86rem;color:var(--muted)">Học từ vựng thông minh</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn">Khám phá</button>
+        <button class="btn primary">Bắt đầu</button>
+      </div>
+    </header>
+
+    <section style="margin-top:20px" class="glass-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h1 style="margin:0">Chủ đề</h1>
+        <div class="card-meta">Tổng <span class="badge count">24</span></div>
+      </div>
+
+      <div style="margin-top:16px" class="grid">
+        <article class="glass-card glass-panel">
+          <img class="card-media" src="/asset/img/sample-topic.jpg" alt="">
+          <div class="card-body">
+            <div class="card-title">Everyday Conversations</div>
+            <div class="card-meta">
+              <span class="badge level beginner">Beginner</span>
+              <span style="margin-left:auto;color:var(--muted)">12 words</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card glass-panel">
+          <img class="card-media" src="/asset/img/sample-topic-2.jpg" alt="">
+          <div class="card-body">
+            <div class="card-title">Work & Office</div>
+            <div class="card-meta">
+              <span class="badge level intermediate">Intermediate</span>
+              <span style="margin-left:auto;color:var(--muted)">8 words</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Footer include: layout/footer.html -->
+    <!-- Example minimal footer -->
+    <footer class="app-footer">
+      <div>© 2026 VocabMaster — Học từ vựng thông minh</div>
+      <div class="links">
+        <a href="mailto:hello@vocabmaster.app">hello@vocabmaster.app</a>
+        <img class="social" src="/asset/img/github.png" alt="github">
+        <img class="social" src="/asset/img/youtube.png" alt="youtube">
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

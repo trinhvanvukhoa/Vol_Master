@@ -81,6 +81,9 @@
   /* Navbar */
   --nav-h: 72px;
 }
+ 
+ /* Load optional glass theme to apply site-wide styles (overrides/additions) */
+ @import url('glass-theme.css');
 
 /* ===== DARK MODE ===== */
 .dark {

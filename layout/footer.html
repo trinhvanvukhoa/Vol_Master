@@ -1,6 +1,122 @@
 <!-- Shared footer -->
-<footer style="padding:18px 40px;border-top:1px solid var(--border);background:var(--card);margin-top:32px">
-  <div style="max-width:1100px;margin:0 auto;text-align:center;color:var(--text-secondary);font-size:0.95rem">
-    © 2026 VocabMaster — <a href="topics.html">Thư viện</a> • <a href="profile.html">Hồ sơ</a> • <a href="quiz.html">Kiểm tra</a>
+<footer class="site-footer">
+  <style>
+    /* Enforce the placeholder container to be full width */
+    [data-include="footer"] { width: 100% !important; max-width: 100% !important; display: block !important; padding: 0 !important; margin: 0 !important; }
+    .site-footer{width:100% !important;max-width:100% !important;padding:0 !important;margin-top:56px !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box !important;display:block !important;clear:both !important}
+    
+    /* Dải nền glassmorphism tràn viền 100% - đồng bộ với phong cách kính mờ của topic-detail */
+    .site-footer-bleed{
+      width:100% !important;
+      max-width:100% !important;
+      padding:40px 0 !important;
+      margin:0 !important;
+      background: rgba(255, 255, 255, 0.45) !important;
+      backdrop-filter: blur(28px) saturate(1.9) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.72) !important;
+      box-shadow: 
+        0 -8px 32px rgba(0, 0, 0, 0.02),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.25) !important;
+      box-sizing:border-box !important;
+    }
+    
+    /* Dark mode cho dải nền */
+    .dark .site-footer-bleed{
+      background: rgba(15, 23, 42, 0.45) !important;
+      backdrop-filter: blur(28px) saturate(1.9) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+      border-top-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 
+        0 -8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06) !important;
+    }
+    
+    .site-footer .inner{max-width:1200px;margin:0 auto;padding:0 36px;box-sizing:border-box}
+    
+    /* footer-card bây giờ là grid nội dung trong suốt, không còn là chiếc hộp bo góc lơ lửng */
+    .footer-card{
+      display:grid;
+      grid-template-columns:1.4fr 220px 160px 200px;
+      gap:32px;
+      align-items:start;
+      width:100%;
+      max-width:none;
+      position:relative;
+      z-index:2;
+      background:transparent !important;
+      border:none !important;
+      border-radius:0 !important;
+      padding:0 !important;
+      box-shadow:none !important;
+    }
+    
+    .site-footer h4{margin:0 0 12px 0;font-size:1rem;color:var(--text);font-weight:700}
+    .site-footer p.lead{margin:0;color:var(--text-secondary);font-size:0.92rem;line-height:1.6;max-width:640px}
+    .site-footer .small{font-size:0.82rem;color:var(--text-muted);margin-top:16px}
+    .site-footer a{color:var(--text);text-decoration:none}
+    .site-footer .contact{display:flex;flex-direction:column;gap:8px;justify-content:center}
+    .site-footer .contact a{display:flex;align-items:center;gap:10px;color:var(--text-secondary);font-size:0.92rem}
+    .site-footer .links{display:flex;flex-direction:column;gap:8px}
+    .site-footer .social{display:flex;gap:10px;margin-top:6px}
+    .site-footer .s-btn{width:40px;height:40px;border-radius:999px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);box-shadow:var(--shadow-sm);border:1px solid var(--border);transition:transform .12s,box-shadow .12s}
+    .site-footer .s-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);background:var(--white)}
+    .site-footer .s-btn img{width:20px;height:20px;object-fit:contain;display:block}
+    @media (max-width:920px){.footer-card{grid-template-columns:1fr;gap:24px;padding:0}}
+  </style>
+
+  <div class="site-footer-bleed">
+    <div class="inner">
+      <div class="footer-card">
+      <div>
+        <h4>VocabMaster</h4>
+        <p class="lead">Empowering learners with a clean, focused vocabulary experience. Designed for clarity and speed, suitable for daily practice.</p>
+        <div class="small">© 2026 VocabMaster. All rights reserved.</div>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <div class="contact">
+          <a href="mailto:trinhvanvukhoa@gmail.com">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px"><path d="M2 6.5A2.5 2.5 0 014.5 4h15A2.5 2.5 0 0122 6.5v11A2.5 2.5 0 0119.5 20h-15A2.5 2.5 0 012 17.5v-11zM4.7 6l7.3 4.8L19.3 6H4.7z"/></svg>
+            <span>trinhvanvukhoa@gmail.com</span>
+          </a>
+          <a href="tel:+84332214199">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px"><path d="M6.6 10.2a15.05 15.05 0 006.2 6.2l1.9-1.9a1 1 0 01.9-.2c1 .3 2 .5 2.9.5a1 1 0 011 1V20a1 1 0 01-1 1C9.8 21 3 14.2 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1 .2 1.9.5 2.9.1.4 0 .8-.3 1.2L6.6 10.2z"/></svg>
+            <span>+84 332 214 199</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <div class="links">
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a class="s-btn" href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="asset/img/facebook.png" alt="Facebook" width="22" height="22">
+          </a>
+          <a class="s-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
+            <img src="asset/img/github.png" alt="GitHub" width="22" height="22">
+          </a>
+          <a class="s-btn" href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+            <img src="asset/img/youtube.png" alt="YouTube" width="22" height="22">
+          </a>
+          <a class="s-btn" href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+            <img src="asset/img/tiktok.png" alt="TikTok" width="22" height="22">
+          </a>
+        </div>
+      </div>
+      </div>
+    </div>
   </div>
 </footer>

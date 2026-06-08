@@ -71,38 +71,38 @@
     display: inline-flex;
     align-items: center;
     padding: 8px 18px;
-    border-radius: 8px;
+    border-radius: 10px;
     background: transparent !important;
-    color: #0f172a !important;
-    font-size: 1.06rem !important;
-    font-weight: 700 !important;
+    color: var(--text, #1a202c) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
     text-decoration: none !important;
-    transition: color 0.18s, background 0.18s;
+    transition: all 0.2s ease;
   }
   [data-include] .nav-link-item:hover {
-    color: var(--primary, #2563eb) !important;
+    color: var(--primary, #0284c7) !important;
     background: transparent !important;
   }
   [data-include] .nav-link-item.active {
-    color: var(--primary, #2563eb) !important;
-    font-weight: 800 !important;
+    color: var(--primary, #0284c7) !important;
+    font-weight: 700 !important;
     background: transparent !important;
   }
   [data-include] .nav-link-item::after {
     content: '';
     position: absolute;
-    bottom: 2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
+    bottom: 4px;
+    left: 18px;
+    right: 18px;
     height: 3px;
-    background: var(--gradient, linear-gradient(135deg, #0EA5E9 0%, #10B981 100%));
-    border-radius: 4px;
-    transition: width 0.25s ease;
+    background: var(--primary, #0284c7);
+    border-radius: 99px;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
   }
   [data-include] .nav-link-item.active::after,
   [data-include] .nav-link-item:hover::after {
-    width: 20px;
+    transform: scaleX(1);
   }
   
   /* Dropdown always on top */

@@ -77,6 +77,7 @@ const Api = {
     initForTopic:   (topicId) => Api.post('/reminders/init-for-topic', { topic_id: topicId }),
     getByTopic:     (topicId) => Api.get(`/reminders/topic/${topicId}`),
     getAll:         ()        => Api.get('/reminders'),
+    getPending:     ()        => Api.get('/reminders/pending'),
     complete:       (id)      => Api.put(`/reminders/${id}/complete`, {}),
     uncomplete:     (id)      => Api.put(`/reminders/${id}/uncomplete`, {}),
     getSummary:     ()        => Api.get('/reminders/summary'),
@@ -93,15 +94,25 @@ const VM = {
     total_words_learned: 0,
     topic_progress: {}
   },
+  progressSummary: {},
+  pendingReminders: [],
 
   // Load everything after login
   async init() {
     if (!localStorage.getItem('vm_token')) return false;
     try {
-      [this.user, this.topics, this.words] = await Promise.all([
+      [this.user, this.topics, this.words, this.progressSummary, this.pendingReminders] = await Promise.all([
         Api.auth.me(),
         Api.topics.getAll(),
         Api.words.getAll(),
+        Api.reminders.getSummary().catch(err => {
+          console.error('Lỗi tải tiến độ học chủ đề:', err);
+          return {};
+        }),
+        Api.reminders.getPending().catch(err => {
+          console.error('Lỗi tải danh sách ôn tập hôm nay:', err);
+          return [];
+        })
       ]);
       const prog = await Api.progress.get();
       this.progress = {
@@ -109,12 +120,112 @@ const VM = {
         topic_progress: typeof prog.topic_progress === 'string'
           ? JSON.parse(prog.topic_progress) : (prog.topic_progress || {})
       };
+
+      // Tự động thiết lập sự kiện Header và kết xuất thông báo
+      setTimeout(() => {
+        this.setupGlobalHeader();
+      }, 0);
+
       return true;
     } catch (e) {
       console.error('VM.init failed:', e.message);
       localStorage.removeItem('vm_token');
       return false;
     }
+  },
+
+  setupGlobalHeader() {
+    if (window.__globalHeaderBound) {
+      // Nếu đã gán sự kiện trước đó, chỉ cần render lại thông báo mới nhất
+      this.renderGlobalNotifications();
+      return;
+    }
+    window.__globalHeaderBound = true;
+
+    // Đăng ký bộ lắng nghe click duy nhất trên document cho chuông và avatar
+    document.addEventListener('click', (e) => {
+      const notifBtn = document.getElementById('notifBtn');
+      const notifDropdown = document.getElementById('notifDropdown');
+      const avatarBtn = document.getElementById('avatarBtn');
+      const userDropdown = document.getElementById('userDropdown');
+
+      // 1. Click vào chuông thông báo
+      if (notifBtn && notifBtn.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (notifDropdown) notifDropdown.classList.toggle('open');
+        if (userDropdown) userDropdown.classList.remove('open');
+      }
+      // 2. Click vào nút avatar tài khoản
+      else if (avatarBtn && avatarBtn.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (userDropdown) userDropdown.classList.toggle('open');
+        if (notifDropdown) notifDropdown.classList.remove('open');
+      }
+      // 3. Click bên trong dropdown thông báo hoặc dropdown avatar
+      else if (
+        (notifDropdown && notifDropdown.contains(e.target)) ||
+        (userDropdown && userDropdown.contains(e.target))
+      ) {
+        // Giữ nguyên sự kiện để người dùng click link bên trong
+      }
+      // 4. Click ra ngoài
+      else {
+        if (notifDropdown) notifDropdown.classList.remove('open');
+        if (userDropdown) userDropdown.classList.remove('open');
+      }
+    });
+
+    this.renderGlobalNotifications();
+  },
+
+  renderGlobalNotifications() {
+    const notifList = document.getElementById('notifList');
+    const notifBadge = document.getElementById('notifBadge');
+    if (!notifList || !notifBadge) return;
+
+    const items = this.pendingReminders || [];
+
+    if (!items.length) {
+      notifList.innerHTML = '<div class="notif-empty">Hôm nay không có chủ đề cần ôn lại.</div>';
+      notifBadge.style.display = 'none';
+      notifBadge.classList.add('hidden');
+      return;
+    }
+
+    notifList.innerHTML = items.map(it => {
+      const schedule = it.scheduled_date ? new Date(it.scheduled_date).toLocaleDateString('vi-VN') : '';
+      return `
+      <div class="notif-item">
+        <div style="flex: 1; min-width: 0;">
+          <div class="notif-item-title" title="${it.topic_name}">${it.topic_name}</div>
+          <div class="notif-item-sub">Ôn tập ${schedule ? 'ngày ' + schedule : 'hôm nay'}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0;">
+          <a href="topic-detail.html?id=${it.topic_id}" class="notif-btn-study">Chi tiết</a>
+          <a href="study.html?topicId=${it.topic_id}" class="notif-btn-detail">Học ngay</a>
+        </div>
+      </div>`;
+    }).join('');
+
+    notifBadge.textContent = items.length;
+    notifBadge.style.display = 'block';
+    notifBadge.classList.remove('hidden');
+
+    notifBadge.textContent = items.length;
+    notifBadge.style.display = 'block';
+    notifBadge.classList.remove('hidden');
+  },
+
+  async refreshPendingReminders() {
+    try {
+      this.pendingReminders = await Api.reminders.getPending();
+    } catch (err) {
+      console.error('Lỗi làm mới danh sách ôn tập hôm nay:', err);
+      this.pendingReminders = [];
+    }
+    this.renderGlobalNotifications();
   },
 
   async saveProgress() {

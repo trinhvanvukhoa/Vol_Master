@@ -47,24 +47,6 @@
     });
   }
 
-  document.addEventListener('click', (e) => {
-    const notifBtn = document.getElementById('notifBtn');
-    const notifDropdown = document.getElementById('notifDropdown');
-    const avatarBtn = document.getElementById('avatarBtn');
-    const userDropdown = document.getElementById('userDropdown');
-
-    if (notifBtn && notifBtn.contains(e.target)) {
-      notifDropdown?.classList.toggle('open');
-      userDropdown?.classList.remove('open');
-    } else if (avatarBtn && avatarBtn.contains(e.target)) {
-      userDropdown?.classList.toggle('open');
-      notifDropdown?.classList.remove('open');
-    } else {
-      notifDropdown?.classList.remove('open');
-      userDropdown?.classList.remove('open');
-    }
-  });
-
   function logout() {
     localStorage.removeItem('vm_token');
     localStorage.removeItem('vm_user');

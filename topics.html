@@ -55,6 +55,24 @@
     );
   }
 
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .glass-panel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  }
+  .dark .glass-panel {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+
   /* ===== TOPIC CARD — Modern EdTech Clean Design (Apple / Duolingo Style) ===== */
   .topic-card {
     position: relative;
@@ -62,12 +80,14 @@
     display: flex;
     flex-direction: column;
     border-radius: 20px;
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.07);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(16px) saturate(1.1);
+    -webkit-backdrop-filter: blur(16px) saturate(1.1);
     box-shadow:
       0 1px 3px rgba(15, 23, 42, 0.04),
-      0 6px 20px rgba(15, 23, 42, 0.06),
-      0 16px 40px rgba(15, 23, 42, 0.04);
+      0 6px 20px rgba(15, 23, 42, 0.05),
+      0 16px 40px rgba(15, 23, 42, 0.06);
     overflow: hidden;
     transition:
       transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -365,7 +385,7 @@
 
   /* ===== NỀN TRANG (đồng bộ hoàn toàn với topic-detail.html) ===== */
   body.topics-page {
-    background: #fdfdfd !important;
+    background: #ffffff !important;
     position: relative;
     min-height: 100vh;
   }
@@ -376,11 +396,11 @@
     pointer-events: none;
     z-index: -30;
     background:
-      radial-gradient(circle at 10% 20%, rgba(219, 234, 254, 0.85) 0%, transparent 45%),   /* Light Blue */
-      radial-gradient(circle at 90% 10%, rgba(253, 244, 255, 0.85) 0%, transparent 50%),   /* Light Purple */
-      radial-gradient(circle at 80% 90%, rgba(240, 253, 250, 0.75) 0%, transparent 45%),   /* Light Teal */
-      radial-gradient(circle at 30% 80%, rgba(254, 243, 199, 0.65) 0%, transparent 40%),   /* Light Yellow */
-      linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
+      linear-gradient(135deg, #ffffff 0%, #fefeff 100%);
   }
   body.topics-page.dark {
     background: #0b0f19 !important;
@@ -629,15 +649,11 @@
       // else: keep the default ph-user-circle icon, no text
     }
 
-    try {
-      progressSummary = await Api.reminders.getSummary();
-    } catch (e) {
-      console.error('Lỗi tải tiến độ học chủ đề:', e);
-    }
+    // Tiến độ được tải toàn cục từ VM
+    progressSummary = VM.progressSummary || {};
 
     updateStats(); 
     renderTopics();
-    renderNotifications();
     
     const isDark = localStorage.getItem('vm_dark') === '1';
     if(isDark) { 
@@ -700,7 +716,6 @@
 
       const card = document.createElement('div');
       card.className = 'topic-card';
-      card.onclick = () => { window.location.href = `topic-detail.html?id=${t.id}`; };
       card.innerHTML = `
         <!-- Banner + Level badge -->
         <div class="tc-banner">
@@ -737,13 +752,23 @@
           </div>
 
           <!-- CTA Button -->
-          <button class="tc-btn"
-            onclick="event.stopPropagation(); window.location.href='study.html?topicId=${t.id}'">
+          <button class="tc-btn">
             ${isDone ? 'Ôn tập lại' : completed > 0 ? 'Tiếp tục học' : 'Bắt đầu học'}
             <i class="ph ph-arrow-right"></i>
           </button>
         </div>
       `;
+
+      // Điều hướng chuẩn xác: Bấm nút thì đi học, bấm chỗ khác trong card thì vào chi tiết
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.tc-btn')) {
+          e.stopPropagation();
+          window.location.href = `topic-detail.html?id=${t.id}`;
+          return;
+        }
+        window.location.href = `topic-detail.html?id=${t.id}`;
+      });
+
       grid.appendChild(card);
     });
   }
@@ -773,74 +798,6 @@
     localStorage.setItem('vm_dark', isDark ? '1' : '0');
   });
   
-  // Toggle user dropdown using the CSS 'open' class (matches .dropdown.open in CSS)
-  document.getElementById('avatarBtn').addEventListener('click',()=>{
-    const d = document.getElementById('userDropdown');
-    if(d) d.classList.toggle('open');
-  });
-  document.addEventListener('click',e=>{ 
-    if(!e.target.closest('#avatarBtn') && !e.target.closest('#userDropdown')){
-      const d = document.getElementById('userDropdown'); if(d) d.classList.remove('open');
-    }
-  });
-
-  // Notification dropdown handling
-  function renderNotifications() {
-    const listWrap = document.getElementById('notifList');
-    const badge = document.getElementById('notifBadge');
-    if(!listWrap || !badge) return;
-
-    // Build list from progressSummary and VM.topics
-    const items = [];
-    VM.topics.forEach(t => {
-      const summary = progressSummary[t.id] || { total: 5, completed: 0 };
-      const completed = summary.completed || 0;
-      const pct = Math.round((completed / 5) * 100);
-      // Show topics that are in progress or not completed
-      if (completed > 0 && completed < 5) {
-        items.push({ id: t.id, name: t.name, pct, completed });
-      }
-    });
-
-    if(!items.length){
-      listWrap.innerHTML = '<div class="px-4 py-3 text-sm text-slate-500">Không có thông báo tiến độ mới.</div>';
-      badge.classList.add('hidden');
-      return;
-    }
-
-    // Populate list
-    listWrap.innerHTML = items.map(it=>`
-      <div class="flex items-center justify-between gap-3 px-3 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-        <div class="flex-1">
-          <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">${it.name}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Đã hoàn thành ${it.completed}/5 (${it.pct}%)</div>
-        </div>
-        <div class="flex flex-col items-end gap-2">
-          <a href="study.html?topicId=${it.id}" class="text-xs bg-accent text-white px-3 py-1 rounded-md">Học</a>
-          <a href="topic-detail.html?id=${it.id}" class="text-[11px] text-slate-500">Chi tiết</a>
-        </div>
-      </div>
-    `).join('');
-
-    // Update badge
-    badge.textContent = items.length;
-    badge.classList.remove('hidden');
-  }
-
-  // Toggle notif dropdown
-  const notifBtn = document.getElementById('notifBtn');
-  if(notifBtn){
-    notifBtn.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      const d = document.getElementById('notifDropdown'); if(d) d.classList.toggle('open');
-    });
-  }
-  document.addEventListener('click', e=>{
-    if(!e.target.closest('#notifBtn') && !e.target.closest('#notifDropdown')){
-      const d = document.getElementById('notifDropdown'); if(d) d.classList.remove('open');
-    }
-  });
-
   // ===== TOPIC CRUD =====
   function openCreateTopicModal(){ 
     editingTopicId=null; 

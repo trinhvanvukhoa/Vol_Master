@@ -8,8 +8,24 @@ const STUDY_SESSIONS = [
   { step: 2, label: 'Lần 2' },
   { step: 3, label: 'Lần 3' },
   { step: 4, label: '1 Tuần' },
-  { step: 5, label: '1 Tháng' }
+  { step: 5, label: 'Hoàn thành chủ đề' }
 ];
+
+const REMINDER_OFFSETS = {
+  1: 0,
+  2: 1,
+  3: 3,
+  4: 7,
+  5: 30
+};
+
+function formatScheduledDate(step) {
+  const offset = REMINDER_OFFSETS[step] || 0;
+  const nextDate = new Date();
+  nextDate.setHours(0, 0, 0, 0);
+  nextDate.setDate(nextDate.getDate() + offset);
+  return nextDate.toISOString().slice(0, 19).replace('T', ' ');
+}
 
 // ===== POST /api/reminders/init-for-topic =====
 // Initialize 5 study session records for a topic (if not exist)
@@ -46,11 +62,11 @@ router.post('/init-for-topic', auth, async (req, res) => {
       [topic_id, req.userId]
     );
 
-    // Create 5 study session records
+    // Create 5 study session records with spaced scheduled dates
     for (const session of STUDY_SESSIONS) {
       await db.query(
-        'INSERT INTO topic_reminders (user_id, topic_id, reminder_sequence, scheduled_date, completed) VALUES (?,?,?,NOW(),0)',
-        [req.userId, topic_id, session.step]
+        'INSERT INTO topic_reminders (user_id, topic_id, reminder_sequence, scheduled_date, completed) VALUES (?,?,?,?,0)',
+        [req.userId, topic_id, session.step, formatScheduledDate(session.step)]
       );
     }
 
@@ -86,8 +102,8 @@ router.get('/topic/:topic_id', auth, async (req, res) => {
     if (records.length === 0) {
       for (const session of STUDY_SESSIONS) {
         await db.query(
-          'INSERT INTO topic_reminders (user_id, topic_id, reminder_sequence, scheduled_date, completed) VALUES (?,?,?,NOW(),0)',
-          [req.userId, req.params.topic_id, session.step]
+          'INSERT INTO topic_reminders (user_id, topic_id, reminder_sequence, scheduled_date, completed) VALUES (?,?,?,?,0)',
+          [req.userId, req.params.topic_id, session.step, formatScheduledDate(session.step)]
         );
       }
       const [newRecords] = await db.query(
@@ -98,6 +114,27 @@ router.get('/topic/:topic_id', auth, async (req, res) => {
     }
 
     res.json(records);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Lỗi server' });
+  }
+});
+
+// ===== GET /api/reminders/pending =====
+// Get reminders due today or earlier for current user
+router.get('/pending', auth, async (req, res) => {
+  try {
+    const [pending] = await db.query(
+      `SELECT tr.*, t.name as topic_name, t.icon, t.color
+       FROM topic_reminders tr
+       JOIN topics t ON t.id = tr.topic_id
+       WHERE tr.user_id = ?
+         AND tr.completed = 0
+         AND DATE(tr.scheduled_date) <= CURDATE()
+       ORDER BY tr.scheduled_date ASC, tr.topic_id ASC`,
+      [req.userId]
+    );
+    res.json(pending);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Lỗi server' });

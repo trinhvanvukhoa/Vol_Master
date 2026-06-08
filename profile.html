@@ -412,12 +412,6 @@ document.getElementById('darkToggle').addEventListener('click',()=>{
   localStorage.setItem('vm_dark',d?'1':'0'); 
 });
 
-document.addEventListener('click',e=>{ 
-  if(!e.target.closest('.avatar-btn') && !e.target.closest('#userDropdown')) {
-    document.getElementById('userDropdown').classList.remove('open');
-  }
-});
-
 function logout() { 
   localStorage.removeItem('vm_token'); 
   localStorage.removeItem('vm_user'); 

@@ -388,6 +388,69 @@ input, textarea, select { font-family: inherit; }
   height: 1px; background: var(--border); margin: 4px 0;
 }
 
+/* ===== NOTIFICATION DROPDOWN STYLES ===== */
+.notif-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s;
+}
+.notif-item:last-child {
+  border-bottom: none;
+}
+.notif-item:hover {
+  background-color: var(--bg-2);
+}
+.notif-item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+.notif-item-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.notif-btn-study {
+  font-size: 0.75rem;
+  background: var(--gradient, var(--primary));
+  color: white !important;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+}
+.notif-btn-study:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  color: white !important;
+  background: var(--gradient-hover, var(--primary-dark)) !important;
+}
+.notif-btn-detail {
+  font-size: 11px;
+  color: var(--primary) !important;
+  font-weight: 600;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+.notif-btn-detail:hover {
+  color: var(--primary-dark) !important;
+  background: transparent !important;
+}
+.notif-empty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 /* ===== MODAL ===== */
 .modal-overlay {
   position: fixed; inset: 0;

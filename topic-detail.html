@@ -22,8 +22,9 @@
       inset 0 -1px 1px rgba(255, 255, 255, 0.25),
       inset 1.5px 0 2px rgba(255, 255, 255, 0.4);
     --td-glass-shadow:
-      0 12px 32px rgba(0, 0, 0, 0.03),
-      0 4px 12px rgba(0, 0, 0, 0.02);
+      0 16px 48px rgba(0, 0, 0, 0.12),
+      0 6px 16px rgba(0, 0, 0, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.04);
     --td-glass-radius: 24px;
     --td-glass-shine: linear-gradient(
       135deg,
@@ -169,7 +170,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
     color: var(--text);
   }
   .dark .detail-info {
@@ -214,7 +215,7 @@
   .detail-meta-block {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 20px;
   }
 
   /* Optional: "ALBUM / TOPIC" type label */
@@ -1037,7 +1038,7 @@
 
   /* ===== PAGE — nền trung tính để glass hiện rõ ===== */
   body.topic-detail-page {
-    background: #fdfdfd !important;
+    background: #ffffff !important;
     position: relative;
     min-height: 100vh;
   }
@@ -1048,11 +1049,11 @@
     pointer-events: none;
     z-index: -30;
     background:
-      radial-gradient(circle at 10% 20%, rgba(219, 234, 254, 0.85) 0%, transparent 45%),   /* Light Blue */
-      radial-gradient(circle at 90% 10%, rgba(253, 244, 255, 0.85) 0%, transparent 50%),   /* Light Purple */
-      radial-gradient(circle at 80% 90%, rgba(240, 253, 250, 0.75) 0%, transparent 45%),   /* Light Teal */
-      radial-gradient(circle at 30% 80%, rgba(254, 243, 199, 0.65) 0%, transparent 40%),   /* Light Yellow */
-      linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
+      linear-gradient(135deg, #ffffff 0%, #fefeff 100%);
   }
   body.topic-detail-page.dark {
     background: #0b0f19 !important;
@@ -1744,8 +1745,10 @@
     width: 20px;
   }
 </style>
+ 
+<div data-include="header"></div>
 
-<main class="main container">
+<main class="main container" style="padding-top: calc(var(--nav-h) + 8px);">
   <div style="margin-bottom: 24px;">
     <a href="topics.html" class="btn btn-outline btn-sm" style="border-radius: 10px; gap: 6px;">
       <i class="ph ph-arrow-left"></i> Quay lại Thư viện
@@ -2137,6 +2140,10 @@
       renderTopicInfo();
       renderProgressCard();
       renderWords();
+
+      // Cập nhật chuông thông báo toàn cục khi tiến độ thay đổi
+      VM.progressSummary = await Api.reminders.getSummary().catch(() => ({}));
+      await VM.refreshPendingReminders();
     } catch(e) {
       showToast('Không thể tải dữ liệu chủ đề: ' + e.message, 'error');
     }
@@ -2907,8 +2914,6 @@ Danh sách từ vựng của tôi:
     localStorage.setItem('vm_dark', isDark ? '1' : '0');
   });
   
-  document.getElementById('avatarBtn').addEventListener('click', () => document.getElementById('userDropdown').classList.toggle('open'));
-  document.addEventListener('click', e => { if(!e.target.closest('.avatar-btn') && !e.target.closest('#userDropdown')) document.getElementById('userDropdown').classList.remove('open'); });
   // Actions dropdown toggle (updates aria-expanded)
   const actionsToggle = document.getElementById('actionsToggle');
   if (actionsToggle) {

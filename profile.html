@@ -123,9 +123,9 @@ input[type="file"] { display: none; }
     <div class="form-group">
       <label class="form-label">Trình độ</label>
       <select class="form-control" id="editLevel">
-        <option value="Beginner">Beginner (Cơ bản)</option>
-        <option value="Intermediate">Intermediate (Trung bình)</option>
-        <option value="Advanced">Advanced (Nâng cao)</option>
+        <option value="Beginner">Level A</option>
+        <option value="Intermediate">Level B</option>
+        <option value="Advanced">Level C</option>
       </select>
     </div>
     <div class="form-group">
@@ -190,6 +190,7 @@ input[type="file"] { display: none; }
 <div data-include="footer"></div>
 <div class="toast-container" id="toastContainer"></div>
 <script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script>
 (async () => {
@@ -230,13 +231,14 @@ function loadProfileData() {
   
   // Calculate total words learned properly if needed
   let totalWords = p.totalWordsLearned || 0;
+  const lvlMap = { 'Beginner': 'Level A', 'Intermediate': 'Level B', 'Advanced': 'Level C' };
   document.getElementById('heroWords').textContent=totalWords;
-  document.getElementById('heroLevel').textContent=u.level||'Beginner';
+  document.getElementById('heroLevel').textContent=lvlMap[u.level] || u.level || 'Level A';
   document.getElementById('heroJoin').textContent=new Date(u.joinDate||Date.now()).toLocaleDateString('vi-VN',{month:'numeric',year:'numeric'});
   
   document.getElementById('infoName').textContent=u.name;
   document.getElementById('infoEmail').textContent=u.email;
-  document.getElementById('infoLevel').textContent=u.level||'Beginner';
+  document.getElementById('infoLevel').textContent=lvlMap[u.level] || u.level || 'Level A';
   document.getElementById('infoJoin').textContent=new Date(u.joinDate||Date.now()).toLocaleDateString('vi-VN');
   document.getElementById('infoGoal').textContent=(p.dailyGoal||10)+' từ';
 }

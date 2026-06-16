@@ -1,0 +1,12 @@
+{
+  "_comment": "Cấu hình CSS selector cho trang bài tập. Dùng tính năng inspect để tìm selector phù hợp.",
+
+  "selectors": {
+    "question": ".question-text, .quiz-question, [class*=question]",
+    "choices": ".choice-item, .quiz-option, [class*=answer], [class*=option]",
+    "next_button": ".btn-next, .next-question, [class*=next]",
+    "choice_input": "input[type=radio], input[type=checkbox]"
+  },
+
+  "_note": "Khi chạy inspect, tool sẽ thử từng selector và báo kết quả."
+}

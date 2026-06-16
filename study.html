@@ -7,295 +7,482 @@
 <!-- Professional Icons (Phosphor Icons) -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <style>
-.study-wrap{max-width:760px;margin:0 auto;padding:0 20px 8px 20px}
-
-/* Large screen (1440px+) */
-@media (min-width: 1440px) {
-  .study-wrap { max-width: 960px; padding: 0 32px 12px 32px; }
-  .flashcard-scene { height: 480px; }
-  .card-word { font-size: 3.8rem; }
-  .card-ipa { font-size: 1.3rem; }
-  .card-vi { font-size: 2.2rem; }
-  .card-example { font-size: 1.1rem; max-width: 560px; }
-  .card-img { width: 140px; height: 140px; }
-  .btn-audio-main { font-size: 1.2rem; padding: 14px 32px; }
-  .nav-arrow-btn { width: 64px; height: 64px; font-size: 1.8rem; }
-  .done-title { font-size: 2.6rem; }
-  .mode-btn { padding: 12px 24px; font-size: 0.95rem; }
+/* ===== Study page — minimal modern layout ===== */
+.study-wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
 }
 
-/* Extra large screen (1920px+ / 24-inch) */
-@media (min-width: 1920px) {
-  .study-wrap { max-width: 1200px; padding: 0 48px 16px 48px; }
-  .flashcard-scene { height: 560px; }
-  .card-word { font-size: 4.5rem; }
-  .card-ipa { font-size: 1.5rem; }
-  .card-vi { font-size: 2.8rem; }
-  .card-example { font-size: 1.2rem; max-width: 680px; }
-  .card-img { width: 160px; height: 160px; }
-  .btn-audio-main { font-size: 1.3rem; padding: 16px 40px; }
-  .nav-arrow-btn { width: 72px; height: 72px; font-size: 2rem; }
-  .done-title { font-size: 3rem; }
-  .done-stats { gap: 24px; }
-  .ds-num { font-size: 2.2rem; }
-  .mode-btn { padding: 14px 28px; font-size: 1rem; }
-  .card-face { padding: 40px; }
-  .flashcard-container { gap: 32px; }
-  .study-progress-wrapper { padding: 24px 28px; }
-  .study-progress-bar { height: 14px; }
-  .card-counter { font-size: 1.05rem; }
+/* Header */
+.study-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
 }
-.study-progress-wrapper{background:var(--card);padding:16px 20px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:32px;}
-.study-progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
-.study-progress-label{font-weight:700;font-size:0.92rem;color:var(--text-secondary);display:flex;align-items:center;gap:8px;}
-.study-progress-bar{width:100%;height:10px;background:var(--border);border-radius:99px;overflow:hidden;position:relative;}
-.study-progress-fill{height:100%;background:var(--primary);transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:99px;position:relative;overflow:hidden;}
-.study-progress-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.3),rgba(255,255,255,0));transform:translateX(-100%);animation:shimmer 2s infinite;}
-.card-counter{font-weight:700;font-size:0.95rem;color:var(--text-secondary);white-space:nowrap;min-width:45px;text-align:right;font-variant-numeric:tabular-nums;}
-
-@keyframes shimmer{100%{transform:translateX(100%);}}
-
-/* Flashcard */
-.flashcard-scene{width:100%;height:auto;aspect-ratio:1/1;max-height:560px;perspective:1500px;cursor:pointer;margin-bottom:32px;user-select:none;position:relative}
-.flashcard{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);position:relative}
-.flashcard.flipped{transform:rotateY(180deg)}
-.flashcard.swiping{transition:none}
-/* Swipe overlays */
-.swipe-overlay{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:4rem;font-weight:800;opacity:0;transition:opacity .15s;z-index:10;pointer-events:none;border:4px solid transparent;}
-.swipe-left{background:rgba(225,29,72,.15);color:var(--red);border-color:var(--red);left:0;width:50%}
-.swipe-right{background:rgba(16,185,129,.15);color:var(--green);border-color:var(--green);right:0;width:50%;left:auto}
-/* Swipe hint bar */
-.swipe-guide{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;font-size:.85rem;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);}
-.sg-left{color:var(--red);display:flex;align-items:center;gap:6px;}.sg-mid{color:var(--text-secondary);display:flex;align-items:center;gap:6px;}.sg-right{color:var(--green);display:flex;align-items:center;gap:6px;}
-.card-face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;box-shadow:var(--shadow-lg);text-align:center;border:1px solid var(--border);}
-.card-front{background:var(--card);}
-.card-back{background:linear-gradient(145deg,#134e4a,#0f766e,#115e59);transform:rotateY(180deg);color:white;border:1px solid #0d9488;opacity:0;transition:opacity .15s ease-out;}
-.card-back-ref{font-size:1.1rem;font-weight:700;color:rgba(255,255,255,0.65);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;font-family:'Outfit',sans-serif;}
-.card-back-meaning-group{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;}
-.card-back .card-type{background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.25);}
-.flashcard.flipped .card-back{opacity:1;transition:opacity .2s ease-in .1s;}
-.card-hint{font-size:.8rem;color:var(--text-secondary);margin-bottom:20px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px;}
-.card-word{font-size:3rem;font-weight:800;color:var(--text);margin-bottom:12px;line-height:1.1;letter-spacing:-1px;word-break:break-word;}
-.card-ipa{font-size:1.2rem;color:var(--text-secondary);margin-top:8px;margin-bottom:24px;font-family:monospace;}
-.card-type{display:inline-block;background:var(--primary-light);color:var(--primary);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700;text-transform:lowercase;}
-.card-img{width:150px;height:150px;object-fit:cover;border-radius:20px;margin-bottom:24px;box-shadow:var(--shadow-md);border:4px solid var(--bg);display:none;}
-.card-back .card-img{border-color:rgba(255,255,255,0.15);box-shadow:0 10px 25px rgba(0,0,0,0.25);}
-.card-vi{font-size:2.2rem;font-weight:800;margin-bottom:0;letter-spacing:-0.5px;word-break:break-word;}
-.card-example{font-size:1rem;opacity:.8;font-style:italic;line-height:1.6;margin-top:20px;max-width:450px;}
-.card-back .card-example{color:rgba(255,255,255,0.9);max-width:500px;}
-.card-example mark{background:rgba(37,99,235,.3);color:#93C5FD;border-radius:4px;padding:0 6px;}
-.card-front .card-example mark{background:rgba(37,99,235,0.15);color:var(--primary);}
-.synonyms{margin-top:16px;font-size:.95rem;padding:6px 12px;background:rgba(255,255,255,0.1);border-radius:8px;border:1px solid rgba(255,255,255,0.15);display:none;}
-.btn-audio-main { background: var(--primary-light); border: none; color: var(--primary); padding: 12px 28px; border-radius: 99px; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); margin-top: 10px;}
-.btn-audio-main:hover { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
-.btn-audio-fc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:10px 20px;border-radius:99px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;margin-top:20px;transition:all .2s;display:flex;align-items:center;gap:8px;}
-.btn-audio-fc:hover{background:rgba(255,255,255,.2);}
-
-/* Card position badge */
-.card-position-badge {
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  padding: 6px 14px;
+.study-back-btn {
+  flex-shrink: 0;
   border-radius: 99px;
+  padding: 8px 16px;
   font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  background: var(--bg);
+  text-decoration: none;
+}
+
+/* Progress — below flashcard */
+.study-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.study-progress-bar {
+  flex: 1;
+  height: 28px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+}
+.word-slider {
+  --slider-progress: 0%;
+  width: 100%;
+  height: 28px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.word-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--primary) 0%, var(--primary) var(--slider-progress), var(--border-strong) var(--slider-progress), var(--border-strong) 100%);
+}
+.word-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  margin-top: -8px;
+}
+.word-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border-strong);
+}
+.word-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--primary);
+}
+.word-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.card-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Toolbar */
+.flash-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.study-header .flash-settings {
+  justify-content: flex-end;
+  margin-bottom: 0;
+  margin-left: auto;
+}
+.fs-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fs-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.segmented-control {
+  display: inline-flex;
+  background: var(--bg-2);
+  padding: 3px;
+  border-radius: 10px;
+}
+.sc-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  font-family: 'Inter', sans-serif;
+}
+.sc-btn.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+.fs-actions {
+  display: flex;
+  gap: 6px;
+}
+.fs-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  letter-spacing: 0.5px;
-  z-index: 10;
-  pointer-events: none;
+  background: var(--card);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  font-size: 1.05rem;
 }
-.card-back .card-position-badge {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-/* Card group badge */
-.card-group-badge {
-  position: absolute;
-  top: 24px;
-  left: 28px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-size: 0.85rem;
-  font-weight: 700;
+.fs-icon-btn:hover {
+  border-color: var(--primary);
   color: var(--primary);
   background: var(--primary-light);
-  border: 1px solid var(--primary-glow);
-  letter-spacing: 0.5px;
-  z-index: 10;
+}
+
+/* Flashcard */
+.flashcard-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  margin-bottom: 16px;
+  position: relative;
+}
+.flashcard-scene {
+  flex: none;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 10;
+  max-height: 560px;
+  min-height: 460px;
+  perspective: 1200px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.flashcard {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard.swiping { transition: none; }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 36px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-front { z-index: 2; }
+.card-back {
+  transform: rotateY(180deg);
+  background: var(--gradient-soft);
+  border-color: rgba(14, 165, 233, 0.12);
+}
+
+.card-position-badge {
+  display: none;
+}
+.card-group-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
   pointer-events: none;
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.card-back .card-group-badge {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.25);
+
+.card-word {
+  font-size: clamp(2.45rem, 6vw, 4.25rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  word-break: break-word;
+  margin: 0;
 }
-
-.flip-hint{text-align:center;color:var(--text-secondary);font-size:.9rem;margin-bottom:20px;font-weight:600;animation:pulse 2.5s infinite;display:flex;align-items:center;justify-content:center;gap:8px;}
-
-/* Done screen */
-.done-screen{display:none;text-align:center;padding:60px 24px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-lg);}
-.done-screen.show{display:block;animation:slideUp .5s cubic-bezier(.4,0,.2,1)}
-.done-icon{font-size:4.5rem;margin-bottom:20px;color:var(--primary);}
-.done-title{font-size:2.2rem;font-weight:800;margin-bottom:12px;color:var(--text);letter-spacing:-0.5px;}
-.done-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0}
-.ds-card{background:var(--bg);padding:20px;border-radius:var(--radius-sm);border:1px solid var(--border);}
-.ds-num{font-size:1.8rem;font-weight:800;margin-bottom:4px;}
-.ds-lbl{font-size:0.85rem;color:var(--text-secondary);font-weight:600;}
-
-/* Modes */
-.mode-selector{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.mode-btn{padding:10px 20px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;color:var(--text-secondary);}
-.mode-btn:hover{background:var(--bg);border-color:var(--text-secondary);}
-.mode-btn.active{border-color:var(--primary);background:var(--primary);color:white;}
-
-/* Segmented Control for Language Selector & Settings */
-.flash-settings {
+.card-ipa {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  color: var(--text-muted);
+  margin-top: 16px;
+  font-family: ui-monospace, monospace;
+}
+.card-type {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.card-back-meaning-group {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 10px 20px;
-  border-radius: 16px;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.card-vi {
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+  color: var(--text);
+}
+.card-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
   margin-bottom: 24px;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s;
-  flex-wrap: wrap;
+  display: none;
 }
-.fs-group {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.fs-label {
-  font-size: 0.92rem;
-  font-weight: 700;
+.card-example {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
   color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-style: italic;
+  line-height: 1.55;
+  margin-top: 28px;
+  max-width: 90%;
 }
-.segmented-control {
-  display: flex;
-  background: var(--bg);
-  padding: 4px;
-  border-radius: 99px;
-  border: 1px solid var(--border);
+.card-example mark {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-style: normal;
 }
-.sc-btn {
-  border: none;
+.synonyms {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  background: var(--bg-2);
+  border-radius: var(--radius-xs);
+  display: none;
+}
+
+.btn-audio-main {
+  margin-top: 28px;
   background: transparent;
-  padding: 6px 16px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  border: 1px solid var(--border);
   color: var(--text-secondary);
+  padding: 12px 24px;
   border-radius: 99px;
   cursor: pointer;
-  transition: all 0.2s;
   font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
 }
-.sc-btn.active {
-  background: var(--primary);
-  color: white;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+.btn-audio-main:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
 }
 
-/* Custom navigation arrows for easier card switching */
-.flashcard-container {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  position: relative;
-  width: 100%;
-  margin-bottom: 32px;
-}
+/* Navigation */
 .nav-arrow-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: var(--transition);
-  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
   flex-shrink: 0;
   z-index: 20;
 }
 .nav-arrow-btn:hover {
-  background: var(--primary);
-  color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  color: var(--primary);
+  background: var(--primary-light);
 }
-.nav-arrow-btn:active {
-  transform: translateY(0);
-}
-@media (max-width: 768px) {
-  .flashcard-container {
-    gap: 0;
-  }
-  .nav-arrow-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    font-size: 1.2rem;
-    background: var(--card);
-    opacity: 0.9;
-    box-shadow: var(--shadow-md);
-  }
-  .prev-arrow {
-    left: -12px;
-  }
-  .next-arrow {
-    right: -12px;
-  }
-  .nav-arrow-btn:hover {
-    transform: translateY(-50%) scale(1.05);
-  }
+.prev-arrow { left: -4px; }
+.next-arrow { right: -4px; }
+
+.flip-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-/* ====== FULLSCREEN MODE (FOCUS MODE) ====== */
+/* Done screen */
+.done-screen {
+  display: none;
+  text-align: center;
+  padding: 48px 28px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+.done-screen.show {
+  display: block;
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.done-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  color: var(--primary);
+}
+.done-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.done-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.done-stats { margin: 28px 0; }
+.ds-card {
+  display: inline-block;
+  background: var(--bg-2);
+  padding: 20px 32px;
+  border-radius: var(--radius-sm);
+}
+.ds-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.ds-lbl {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+.done-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .study-header {
+    align-items: flex-start;
+  }
+  .study-header .flash-settings {
+    width: auto;
+  }
+  .flashcard-container { gap: 0; position: relative; }
+  .flashcard-scene {
+    aspect-ratio: 3 / 4;
+    max-width: 100%;
+    min-height: 460px;
+  }
+  .card-face {
+    padding: 36px 24px;
+  }
+  .nav-arrow-btn {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+  }
+  .dark .nav-arrow-btn { background: rgba(38, 38, 38, 0.92); }
+  .prev-arrow { left: -8px; }
+  .next-arrow { right: -8px; }
+  .nav-arrow-btn:hover { transform: translateY(-50%); }
+  .fs-label { display: none; }
+}
+
+@media (min-width: 1440px) {
+  .study-wrap { max-width: 980px; padding: 32px 32px 56px; }
+  .flashcard-scene { max-width: 860px; max-height: 620px; min-height: 540px; }
+}
+
+@media (min-width: 1920px) {
+  .study-wrap { max-width: 1120px; padding: 32px 48px 56px; }
+  .flashcard-scene { max-width: 980px; max-height: 680px; min-height: 600px; }
+}
+
+/* ===== FULLSCREEN MODE ===== */
 :fullscreen,
-:-webkit-full-screen,
-:-moz-full-screen,
-:-ms-fullscreen {
+:-webkit-full-screen {
   background: var(--bg);
   overflow: hidden;
 }
-
-/* Hide all unnecessary elements in fullscreen */
 :fullscreen .navbar,
 :-webkit-full-screen .navbar,
-:fullscreen .topic-info-header,
-:-webkit-full-screen .topic-info-header,
-:fullscreen .mode-selector,
-:-webkit-full-screen .mode-selector,
-:fullscreen .study-header,
-:-webkit-full-screen .study-header {
+:fullscreen #studyProgressRow,
+:-webkit-full-screen #studyProgressRow,
+:fullscreen .flip-hint,
+:-webkit-full-screen .flip-hint {
   display: none !important;
 }
-
-
-
-/* Format main wrapper to center the card */
 :fullscreen main,
 :-webkit-full-screen main {
   margin-top: 0 !important;
@@ -304,302 +491,152 @@
   align-items: center;
   justify-content: center;
 }
-
 :fullscreen .study-wrap,
 :-webkit-full-screen .study-wrap {
   max-width: 1100px;
   width: 95%;
-  height: 100vh;
-  padding: 0;
+  padding: 84px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+:fullscreen .study-header,
+:-webkit-full-screen .study-header {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9998;
+  display: flex !important;
+  justify-content: center;
+  width: min(520px, calc(100vw - 128px));
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  pointer-events: none;
 }
-
-:fullscreen #flashMode,
-:-webkit-full-screen #flashMode {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-:fullscreen .flashcard-container,
-:-webkit-full-screen .flashcard-container {
-  width: 100%;
-  max-width: 1000px;
-  gap: 40px;
-  margin-bottom: 24px;
-}
-
-/* Zoom the flashcard */
-:fullscreen .flashcard-scene,
-:-webkit-full-screen .flashcard-scene {
-  height: 680px;
-  max-height: 80vh;
-  margin-bottom: 0;
-}
-
-:fullscreen .card-face,
-:-webkit-full-screen .card-face {
-  border-radius: 36px;
-  padding: 56px;
-}
-
-:fullscreen .card-word,
-:-webkit-full-screen .card-word {
-  font-size: 3.5rem;
-}
-
-:fullscreen .card-ipa,
-:-webkit-full-screen .card-ipa {
-  font-size: 1.5rem;
-  margin-top: 20px;
-  margin-bottom: 40px;
-}
-
-:fullscreen .card-vi,
-:-webkit-full-screen .card-vi {
-  font-size: 3.2rem;
-  letter-spacing: -1px;
-}
-
-:fullscreen .card-img,
-:-webkit-full-screen .card-img {
-  width: 200px;
-  height: 200px;
-  border-radius: 32px;
-  margin-bottom: 32px;
-}
-
-:fullscreen .card-example,
-:-webkit-full-screen .card-example {
-  font-size: 1.2rem;
-  max-width: 700px;
-  margin-top: 20px;
-}
-
-:fullscreen .card-type,
-:-webkit-full-screen .card-type {
+:fullscreen .study-back-btn,
+:-webkit-full-screen .study-back-btn {
   display: none !important;
 }
-
-:fullscreen .btn-audio-main,
-:-webkit-full-screen .btn-audio-main {
-  font-size: 1.4rem;
-  padding: 16px 40px;
+:fullscreen .study-header .flash-settings,
+:-webkit-full-screen .study-header .flash-settings {
+  display: flex !important;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
 }
-
-/* Make navigation arrows larger and floating */
+:fullscreen .flashcard-scene,
+:-webkit-full-screen .flashcard-scene {
+  max-height: 70vh;
+  aspect-ratio: 16 / 10;
+}
 :fullscreen .nav-arrow-btn,
 :-webkit-full-screen .nav-arrow-btn {
-  width: 72px;
-  height: 72px;
-  font-size: 2rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-}
-:fullscreen .card-position-badge,
-:-webkit-full-screen .card-position-badge {
-  top: 32px;
-  right: 36px;
-  font-size: 1rem;
-  padding: 8px 18px;
-}
-
-
-/* Exit button styling in Fullscreen */
-.exit-fs-btn, .shuffle-fs-btn {
-  display: none;
+  width: 52px;
+  height: 52px;
 }
 
 .exit-fs-btn {
   display: none;
   position: fixed;
-  top: 32px;
-  right: 32px;
-  padding: 12px 24px;
-  border-radius: 99px;
+  top: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  border-radius: 10px;
   background: var(--card);
   color: var(--text);
   border: 1px solid var(--border);
   font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 0.85rem;
   cursor: pointer;
   z-index: 9999;
   align-items: center;
-  gap: 8px;
-  transition: all 0.2s;
-  box-shadow: var(--shadow-md);
+  gap: 6px;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
-
 .exit-fs-btn:hover {
-  background: var(--primary);
-  color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
+  color: var(--primary);
 }
-
 :fullscreen .exit-fs-btn,
 :-webkit-full-screen .exit-fs-btn {
   display: flex;
 }
 
-@media (max-width: 767px) {
-  .exit-fs-btn {
-    top: 16px;
-    right: 16px;
-    padding: 10px;
-    gap: 0;
-  }
-  .exit-fs-btn span {
-    display: none;
-  }
-}
-
-/* Toast Notification Styling */
+/* Toast */
 .toast-container {
   position: fixed;
-  bottom: 32px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10000;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   pointer-events: none;
 }
 .toast-msg {
-  background: rgba(17, 24, 39, 0.9);
+  background: var(--text);
   color: #fff;
-  padding: 12px 24px;
-  border-radius: 99px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
   display: flex;
   align-items: center;
   gap: 8px;
-  animation: toastFadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1), toastFadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) 2.2s forwards;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.2s forwards;
 }
-@keyframes toastFadeInUp {
-  from { opacity: 0; transform: translate(-50%, 20px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-@keyframes toastFadeOut {
-  from { opacity: 1; transform: translate(-50%, 0); }
-  to { opacity: 0; transform: translate(-50%, -20px); }
-}
-.toast-container .toast-msg {
-  /* Do đã có translateX của container cha, ta reset transform trong animation cho chuẩn */
-  animation: toastFadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1), toastFadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) 2.2s forwards;
-}
-@keyframes toastFadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes toastFadeOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-20px); }
-}
-
-/* Auto-scale down on smaller vertical screens to prevent overflow */
-@media (max-height: 720px) {
-  :fullscreen .flashcard-scene,
-  :-webkit-full-screen .flashcard-scene {
-    height: 420px;
-  }
-  :fullscreen .card-word,
-  :-webkit-full-screen .card-word {
-    font-size: 3.5rem;
-  }
-  :fullscreen .card-ipa,
-  :-webkit-full-screen .card-ipa {
-    font-size: 1.3rem;
-    margin-bottom: 24px;
-  }
-  :fullscreen .card-vi,
-  :-webkit-full-screen .card-vi {
-    font-size: 2.2rem;
-  }
-  :fullscreen .card-img,
-  :-webkit-full-screen .card-img {
-    width: 140px;
-    height: 140px;
-    margin-bottom: 16px;
-  }
-  :fullscreen .rating-btn,
-  :-webkit-full-screen .rating-btn {
-    padding: 12px 8px;
-    font-size: 0.85rem;
-  }
-}
-.card-back .btn-audio-main {
-  margin: 0 auto 20px auto;
-  background: rgba(255,255,255,0.15);
-  color: white;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-.card-back .btn-audio-main:hover {
-  background: white;
-  color: #115e59;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-  transform: translateY(-2px);
+@keyframes toastOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(-8px); }
 }
 </style>
 </head>
 <body>
 <div data-include="header"></div>
 
-<main style="margin-top:var(--nav-h); padding-top:3px">
-<div class="study-wrap container">
-  <!-- Exit fullscreen button (only shown in fullscreen) -->
+<main style="margin-top:var(--nav-h)">
+<div class="study-wrap">
   <button id="exitFullscreenBtn" class="exit-fs-btn" onclick="toggleFullscreen()" title="Thoát chế độ tập trung (Esc)">
     <i class="ph ph-x"></i> <span>Thoát</span>
   </button>
 
-  <!-- Topic info -->
-  <div class="topic-info-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-    <div>
-      <h1 class="page-title" id="topicTitle" style="font-size:1.6rem"><i class="ph-fill ph-cards"></i> Học Flashcard</h1>
-      <p style="color:var(--text-secondary);font-size:.95rem;margin-top:4px;" id="topicSub">Lật thẻ để xem nghĩa và ghi nhớ từ vựng</p>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-      <a href="topic-detail.html" id="backToTopicBtn" class="btn btn-outline btn-sm"><i class="ph ph-arrow-left"></i> Quay lại</a>
-    </div>
-  </div>
+  <header class="study-header">
+    <a href="topic-detail.html" id="backToTopicBtn" class="btn btn-outline btn-sm study-back-btn"><i class="ph ph-arrow-left"></i> Quay lại</a>
 
-
-
-  <!-- Flashcard settings (Unified Cluster) -->
-  <div class="flash-settings" id="flashSettings">
-    <div class="fs-group">
-      <div class="fs-label"><i class="ph ph-sliders"></i> Mặt trước hiển thị:</div>
-      <div class="segmented-control">
-        <button class="sc-btn active" onclick="setFrontLang('en', this)">Tiếng Anh</button>
-        <button class="sc-btn" onclick="setFrontLang('vi', this)">Tiếng Việt</button>
+    <div class="flash-settings" id="flashSettings">
+      <div class="fs-group">
+        <div class="segmented-control">
+          <button class="sc-btn active" onclick="setFrontLang('en', this)">EN</button>
+          <button class="sc-btn" onclick="setFrontLang('vi', this)">VI</button>
+        </div>
+      </div>
+      <div class="fs-actions">
+        <button class="fs-icon-btn" id="shuffleBtn" onclick="shuffleWords()" title="Xáo trộn (S)"><i class="ph ph-shuffle"></i></button>
+        <button class="fs-icon-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="Chế độ tập trung (F)"><i class="ph ph-arrows-out"></i></button>
+        <button class="fs-icon-btn" onclick="toggleHelpModal()" title="Phím tắt"><i class="ph ph-keyboard"></i></button>
       </div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-outline btn-sm" id="shuffleBtn" onclick="shuffleWords()" title="Xáo trộn danh sách từ (S)">
-        <i class="ph ph-shuffle"></i> Xáo từ
-      </button>
-      <button class="btn btn-outline btn-sm" onclick="toggleHelpModal()" title="Xem phím tắt học tập">
-        <i class="ph ph-keyboard"></i> Phím tắt
-      </button>
-    </div>
-  </div>
+  </header>
 
   <!-- Flashcard mode -->
   <div id="flashMode">
+ 
     <div class="flashcard-container">
-      <button class="nav-arrow-btn prev-arrow" onclick="prevCard()" title="Thẻ trước đó"><i class="ph ph-caret-left"></i></button>
-      <div class="flashcard-scene" style="margin-bottom:0;">
+      <button class="nav-arrow-btn prev-arrow" onclick="prevCard()" title="Thẻ trước (←)"><i class="ph ph-caret-left"></i></button>
+      <div class="flashcard-scene">
         <div class="flashcard" id="flashcard">
           <!-- Front -->
           <div class="card-face card-front">
@@ -608,7 +645,7 @@
             <img class="card-img" id="cardFrontImg" src="" alt="" onerror="this.style.display='none'">
             <div class="card-word" id="cardWord">—</div>
             <div class="card-ipa" id="cardIpa">/—/</div>
-            <button class="btn-audio-main" onclick="event.stopPropagation();speakWord()"><i class="ph-fill ph-speaker-high"></i> <span>Phát âm</span></button>
+            <button class="btn-audio-main" onclick="event.stopPropagation();speakWord()"><i class="ph ph-speaker-high"></i> Phát âm</button>
             <div class="card-example" id="cardFrontExample" style="display:none;"></div>
           </div>
           <!-- Back -->
@@ -624,16 +661,21 @@
               <div class="card-type" id="cardType">n.</div>
             </div>
             
-            <button class="btn-audio-main" id="cardBackAudio" onclick="event.stopPropagation();speakWord()" style="display:none;"><i class="ph-fill ph-speaker-high"></i> <span>Phát âm</span></button>
+            <button class="btn-audio-main" id="cardBackAudio" onclick="event.stopPropagation();speakWord()" style="display:none;"><i class="ph ph-speaker-high"></i> Phát âm</button>
             <div class="card-example" id="cardExample" style="display:none;"></div>
             <div class="synonyms" id="cardSyn" style="display:none;"></div>
           </div>
         </div>
       </div>
-      <button class="nav-arrow-btn next-arrow" onclick="nextCard()" title="Thẻ tiếp theo"><i class="ph ph-caret-right"></i></button>
+      <button class="nav-arrow-btn next-arrow" onclick="nextCard()" title="Thẻ sau (→)"><i class="ph ph-caret-right"></i></button>
     </div>
+  </div>
 
-
+  <div class="study-progress-row" id="studyProgressRow">
+    <div class="study-progress-bar">
+      <input type="range" class="word-slider" id="wordSlider" min="1" max="1" value="1" step="1" oninput="jumpToWord(this.value)" aria-label="Chọn từ để học">
+    </div>
+    <span class="card-counter" id="cardCounter">0/0</span>
   </div>
 
   <!-- Fill mode -->
@@ -656,16 +698,16 @@
 
   <!-- Done screen -->
   <div class="done-screen" id="doneScreen">
-    <div class="done-icon" id="doneIcon"><i class="ph-fill ph-trophy"></i></div>
-    <div class="done-title">Chúc mừng bạn!</div>
-    <p style="color:var(--text-secondary);font-size:1.05rem;">Bạn đã hoàn thành phiên học xuất sắc.</p>
-    <div class="done-stats" style="display:flex;justify-content:center;margin:32px 0;">
-      <div class="ds-card" style="min-width:200px;"><div class="ds-num" id="doneTotal" style="color:var(--primary)">0</div><div class="ds-lbl">Từ vựng đã học</div></div>
+    <div class="done-icon" id="doneIcon"><i class="ph-fill ph-check-circle"></i></div>
+    <div class="done-title">Hoàn thành!</div>
+    <p class="done-desc">Bạn đã học xong tất cả từ trong phiên này.</p>
+    <div class="done-stats">
+      <div class="ds-card"><div class="ds-num" id="doneTotal">0</div><div class="ds-lbl">từ vựng</div></div>
     </div>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-cta" onclick="restartSession()"><i class="ph ph-arrows-clockwise"></i> Bắt đầu lại</button>
-      <a href="quiz.html" id="doneQuizBtn" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary);"><i class="ph ph-pencil-simple"></i> Làm bài kiểm tra</a>
-      <a href="topics.html" class="btn btn-outline"><i class="ph ph-folders"></i> Chủ đề khác</a>
+    <div class="done-actions">
+      <button class="btn btn-cta" onclick="restartSession()"><i class="ph ph-arrows-clockwise"></i> Học lại</button>
+      <a href="quiz.html" id="doneQuizBtn" class="btn btn-primary"><i class="ph ph-pencil-simple"></i> Kiểm tra</a>
+      <a href="topics.html" class="btn btn-outline">Chủ đề khác</a>
     </div>
   </div>
 </div>
@@ -715,6 +757,7 @@
 
 <div data-include="footer"></div>
 <script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script src="js/speak.js"></script>
 <script>
@@ -738,11 +781,6 @@ let idx=0, isFlipped=false, scores={again:0,hard:0,good:0,easy:0}, currentMode='
   } catch(e) {
     words = VM.getTopicWords(topicId);
   }
-
-  const topic = VM.getTopic(topicId);
-  const iconHtml = topic && topic.icon ? (topic.icon.startsWith('ph') ? `<i class="ph ${topic.icon}"></i>` : `<i class="ph ph-books"></i>`) : '<i class="ph-fill ph-cards"></i>';
-  document.getElementById('topicTitle').innerHTML = `${iconHtml} Học Flashcard: ${topic ? topic.name : ''}`;
-  document.getElementById('topicSub').textContent = `${words.length} từ vựng · Cố gắng ghi nhớ thật tốt nhé!`;
 
   // Thiết lập link quay lại trang chi tiết chủ đề
   const backBtn = document.getElementById('backToTopicBtn');
@@ -884,13 +922,26 @@ function toggleFrontLang(){
 }
 
 function updateProgress(){
-  const pct=(idx/words.length)*100;
-  const bar = document.getElementById('studyBar');
-  if (bar) bar.style.width=pct+'%';
-  const text=`${Math.min(idx+1,words.length)}/${words.length}`;
+  const total = words.length || 1;
+  const current = Math.min(idx + 1, total);
+  const pct = total > 1 ? ((current - 1) / (total - 1)) * 100 : 0;
+  const slider = document.getElementById('wordSlider');
+  if (slider) {
+    slider.max = total;
+    slider.value = current;
+    slider.style.setProperty('--slider-progress', `${pct}%`);
+  }
+  const text=`${current}/${words.length}`;
   const counter = document.getElementById('cardCounter');
   if (counter) counter.textContent=text;
   document.querySelectorAll('.card-position-badge').forEach(el=>el.textContent=text);
+}
+
+function jumpToWord(value){
+  const target = Math.max(0, Math.min(words.length - 1, Number(value) - 1));
+  if (Number.isNaN(target) || target === idx) return;
+  idx = target;
+  loadCard();
 }
 
 function loadCard(){
@@ -943,7 +994,7 @@ function loadCard(){
     }
   } else {
     document.getElementById('cardWord').textContent=w.vi;
-    document.getElementById('cardIpa').textContent=w.type ? `(${w.type})` : '';
+    document.getElementById('cardIpa').textContent='';
     if (frontAudioBtn) frontAudioBtn.style.display = 'none';
     if (frontImg) {
       if (w.image) {
@@ -958,6 +1009,7 @@ function loadCard(){
   // Xóa sạch mặt sau để tránh bị lộ khi chuyển thẻ
   document.getElementById('cardVi').textContent='';
   document.getElementById('cardType').textContent='';
+  document.getElementById('cardType').style.display='inline-block';
   document.getElementById('cardImg').style.display='none';
   document.getElementById('cardImg').src='';
   document.getElementById('cardBackAudio').style.display='none';
@@ -977,10 +1029,14 @@ function flipCard(){
   if(isFlipped){
     const w=words[idx];
     const backAudioBtn = document.getElementById('cardBackAudio');
+    const cardTypeEl = document.getElementById('cardType');
     
     if (frontLang === 'en') {
       document.getElementById('cardVi').textContent=w.vi;
-      document.getElementById('cardType').textContent=w.type || 'n.';
+      if (cardTypeEl) {
+        cardTypeEl.textContent='';
+        cardTypeEl.style.display='none';
+      }
       if(backAudioBtn) backAudioBtn.style.display='none';
       
       const img=document.getElementById('cardImg');
@@ -996,7 +1052,10 @@ function flipCard(){
       document.getElementById('cardExample').innerHTML='';
     } else {
       document.getElementById('cardVi').textContent=w.en;
-      document.getElementById('cardType').textContent=w.ipa || '';
+      if (cardTypeEl) {
+        cardTypeEl.textContent=w.ipa || '';
+        cardTypeEl.style.display=cardTypeEl.textContent ? 'inline-block' : 'none';
+      }
       if(backAudioBtn) backAudioBtn.style.display='flex';
       document.getElementById('cardImg').style.display='none';
       
@@ -1049,24 +1108,14 @@ async function showDone(){
   document.getElementById('flashMode').style.display='none';
   document.getElementById('fillMode').style.display='none';
   document.getElementById('matchMode').style.display='none';
+  const progressRow = document.getElementById('studyProgressRow');
+  if (progressRow) progressRow.style.display = 'none';
   const ds=document.getElementById('doneScreen'); ds.classList.add('show');
   document.getElementById('doneTotal').textContent=words.length;
-  document.getElementById('doneIcon').innerHTML='<i class="ph-fill ph-trophy" style="color:var(--orange);"></i>';
+  document.getElementById('doneIcon').innerHTML='<i class="ph-fill ph-check-circle"></i>';
   
   VM.progress.topic_progress[topicId] = 100;
   await VM.saveProgress();
-
-  // Tự động hoàn thành nhắc học nếu chủ đề này đang có lịch ôn tập đến hạn (pending)
-  try {
-    const pendingList = await Api.reminders.getPending();
-    const currentPending = pendingList.filter(item => item.topic_id == topicId);
-    for (const item of currentPending) {
-      console.log(`Tự động hoàn thành nhắc học (ID: ${item.id}) cho chủ đề: ${item.topic_name}`);
-      await Api.reminders.complete(item.id);
-    }
-  } catch (err) {
-    console.error('Lỗi khi tự động hoàn thành nhắc học:', err);
-  }
 }
 
 function restartSession(){
@@ -1076,6 +1125,8 @@ function restartSession(){
   document.getElementById('flashMode').style.display = 'block';
   document.getElementById('fillMode').style.display = 'none';
   document.getElementById('matchMode').style.display = 'none';
+  const progressRow = document.getElementById('studyProgressRow');
+  if (progressRow) progressRow.style.display = 'flex';
   const settingsEl = document.getElementById('flashSettings');
   if (settingsEl) settingsEl.style.display = 'flex';
   currentMode = 'flash';

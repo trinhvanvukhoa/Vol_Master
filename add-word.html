@@ -228,6 +228,7 @@ beautiful,xinh đẹp,/ˈbjuːtɪfl/,adj.,</code>
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script>
 let currentTopics = [];
@@ -382,10 +383,23 @@ function findAutoImage(){
   showToast('Đã lấy ảnh ngẫu nhiên từ kho ảnh!');
 }
 
+function optimizeSearchKeyword(word) {
+  if (!word) return '';
+  let cleaned = word.trim();
+  // Loại bỏ phần trong ngoặc đơn (Ví dụ: (n), (v), (n.), (adj.))
+  cleaned = cleaned.replace(/\s*\(.*?\)/g, '');
+  // Loại bỏ từ "to " ở đầu nếu là động từ (Ví dụ: to run -> run)
+  cleaned = cleaned.replace(/^to\s+/i, '');
+  // Chỉ lấy từ/cụm từ đầu tiên nếu có nhiều từ phân cách bởi dấu gạch chéo hoặc dấu phẩy
+  cleaned = cleaned.split(/[\/,]/)[0].trim();
+  return cleaned;
+}
+
 function searchGoogleImages(){
   const word=document.getElementById('wordEn').value.trim();
   if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước để tìm kiếm','error'); return; }
-  window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(word + ' clipart OR illustration')}`, 'google_img_search');
+  const optimized = optimizeSearchKeyword(word);
+  window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(optimized + ' clipart OR illustration')}`, 'google_img_search');
 }
 
 function getSelectedTopicId(){ 

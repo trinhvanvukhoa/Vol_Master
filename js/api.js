@@ -74,19 +74,26 @@ const Api = {
 
   // ─── Reminders (Spaced Repetition / Learning Progress) ───
   reminders: {
-    initForTopic:   (topicId) => Api.post('/reminders/init-for-topic', { topic_id: topicId }),
-    getByTopic:     (topicId) => Api.get(`/reminders/topic/${topicId}`),
-    getAll:         ()        => Api.get('/reminders'),
-    getPending:     ()        => Api.get('/reminders/pending'),
-    complete:       (id)      => Api.put(`/reminders/${id}/complete`, {}),
-    uncomplete:     (id)      => Api.put(`/reminders/${id}/uncomplete`, {}),
-    getSummary:     ()        => Api.get('/reminders/summary'),
-    deleteByTopic:  (topicId) => Api.delete(`/reminders/topic/${topicId}`),
+    initForTopic:   async (topicId) => ({}),
+    getByTopic:     async (topicId) => [],
+    getAll:         async ()        => [],
+    getPending:     async ()        => {
+      if (window.VM && window.VM.reminders) {
+        return window.VM.reminders.getDue();
+      }
+      return [];
+    },
+    complete:       async (id)      => ({}),
+    uncomplete:     async (id)      => ({}),
+    getSummary:     async ()        => ({}),
+    deleteByTopic:  async (topicId) => ({}),
   },
 };
 
 // ─── VM Object (replaces old data.js VM) ───
-const VM = {
+const VM = window.VM || {};
+window.VM = VM;
+Object.assign(VM, {
   user: null,
   topics: [],
   words: [],
@@ -116,6 +123,7 @@ const VM = {
       ]);
       const prog = await Api.progress.get();
       this.progress = {
+        ...prog,
         total_words_learned: prog.total_words_learned || 0,
         topic_progress: typeof prog.topic_progress === 'string'
           ? JSON.parse(prog.topic_progress) : (prog.topic_progress || {})
@@ -153,8 +161,19 @@ const VM = {
       if (notifBtn && notifBtn.contains(e.target)) {
         e.preventDefault();
         e.stopPropagation();
-        if (notifDropdown) notifDropdown.classList.toggle('open');
-        if (userDropdown) userDropdown.classList.remove('open');
+        if (notifDropdown) {
+          const isOpen = notifDropdown.classList.contains('open');
+          if (userDropdown) userDropdown.classList.remove('open');
+          if (!isOpen) {
+            notifDropdown.classList.add('open');
+            if (window.VM && window.VM.reminders) {
+              window.VM.reminders.markAllRead();
+              window.VM.reminders.renderBell();
+            }
+          } else {
+            notifDropdown.classList.remove('open');
+          }
+        }
       }
       // 2. Click vào nút avatar tài khoản
       else if (avatarBtn && avatarBtn.contains(e.target)) {
@@ -181,6 +200,10 @@ const VM = {
   },
 
   renderGlobalNotifications() {
+    if (window.VM && window.VM.reminders) {
+      window.VM.reminders.renderBell();
+      return;
+    }
     const notifList = document.getElementById('notifList');
     const notifBadge = document.getElementById('notifBadge');
     if (!notifList || !notifBadge) return;
@@ -252,4 +275,4 @@ const VM = {
   },
 
   wordOfTheDay: { en: 'perseverance', ipa: '/ˌpɜː.sɪˈvɪər.əns/', type: 'n.', vi: 'sự kiên trì, bền chí', example: 'Success comes through perseverance.' },
-};
+});

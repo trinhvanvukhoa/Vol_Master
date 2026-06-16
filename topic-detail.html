@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="css/main.css">
 <!-- Professional Icons (Phosphor Icons) -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital@0;1&display=swap">
+<!-- Charis SIL font removed from global load; used locally via CSS fallback for .wc-ipa only -->
 <style>
   /* ===== TOPIC DETAIL — Frosted glass (giống ảnh tham chiếu) ===== */
   :root {
@@ -393,6 +393,7 @@
     display: flex; align-items: center; gap: 12px;
     padding: 10px 14px; color: var(--text);
     border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
   }
   .actions-dropdown .dropdown a i { font-size: 1.1rem; flex-shrink: 0; }
   /* Dropdown section label */
@@ -400,6 +401,7 @@
     font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: 1.2px; color: var(--text-muted);
     padding: 6px 14px 3px; display: block;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
   }
   /* "Khác" toggle button */
   .btn-khac {
@@ -691,7 +693,7 @@
     background: var(--bg);
   }
   .word-card.selected .wc-check {
-    background: var(--gradient);
+    background: var(--primary);
     border-color: var(--primary);
     color: white;
   }
@@ -718,12 +720,22 @@
     display: flex; align-items: center; gap: 8px;
   }
   .selection-bar-info .sel-count {
-    background: var(--gradient); color: white;
+    background: var(--primary); color: white;
     border-radius: 99px; padding: 2px 10px;
     font-size: 0.82rem; min-width: 28px; text-align: center;
     transition: all 0.2s ease;
   }
   .selection-bar-actions { display: flex; gap: 8px; }
+  #btnConfirmGroup {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: white !important;
+    box-shadow: none !important;
+  }
+  #btnConfirmGroup:hover {
+    background: var(--primary-dark, #0369a1) !important;
+    border-color: var(--primary-dark, #0369a1) !important;
+  }
 
   /* Word groups */
   .word-group-container {
@@ -1019,16 +1031,17 @@
     position: relative; overflow: hidden;
   }
   .pm-step-card.pm-done {
-    border-color: rgba(16,185,129,0.3);
-    background: rgba(16,185,129,0.05);
+    border-color: rgba(37, 99, 235, 0.15);
+    background: transparent;
   }
   .pm-step-card.pm-active {
-    border-color: rgba(14,165,233,0.4);
-    background: rgba(14,165,233,0.05);
-    box-shadow: 0 4px 16px rgba(14,165,233,0.1);
+    border-color: var(--primary, #2563eb);
+    background: rgba(37, 99, 235, 0.04);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06);
   }
   .pm-step-card.pm-locked {
-    opacity: 0.5;
+    opacity: 0.6;
+    border-style: dashed;
   }
   .pm-step-num {
     width: 40px; height: 40px; border-radius: 50%;
@@ -1036,8 +1049,8 @@
     font-size: 1rem; font-weight: 800; flex-shrink: 0;
     font-family: 'Outfit', sans-serif;
   }
-  .pm-step-num.done { background: rgba(16,185,129,0.15); color: #10B981; }
-  .pm-step-num.active { background: var(--gradient); color: white; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .pm-step-num.done { background: rgba(37, 99, 235, 0.08); color: var(--primary, #2563eb); }
+  .pm-step-num.active { background: var(--primary, #2563eb); color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
   .pm-step-num.locked { background: var(--border); color: var(--text-muted); }
   .pm-step-info { flex: 1; }
   .pm-step-name {
@@ -1050,13 +1063,13 @@
   .pm-step-action { flex-shrink: 0; }
   .pm-btn-complete {
     padding: 8px 16px; border-radius: 10px; border: none;
-    background: var(--gradient); color: white;
+    background: var(--primary, #2563eb); color: white;
     font-size: 0.82rem; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     transition: all 0.2s; font-family: 'Outfit', sans-serif;
-    box-shadow: 0 4px 10px rgba(14,165,233,0.2);
+    box-shadow: none;
   }
-  .pm-btn-complete:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(14,165,233,0.3); }
+  .pm-btn-complete:hover { background: #1d4ed8; transform: translateY(-1px); }
   .pm-btn-undo {
     padding: 8px 14px; border-radius: 10px;
     border: 1.5px solid var(--border);
@@ -1076,7 +1089,7 @@
     border-radius: 99px; overflow: hidden;
   }
   .pm-overall-bar-fill {
-    height: 100%; background: var(--gradient);
+    height: 100%; background: var(--primary, #2563eb);
     border-radius: 99px;
     transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
   }
@@ -1088,6 +1101,174 @@
   @keyframes fadeSlideUp {
     from { opacity:0; transform: translateY(10px); }
     to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Override modal background to solid white, flat shadow, and larger border-radius */
+  .modal {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 20px !important;
+  }
+
+  /* Override modal overlay z-index to render in front of navbar */
+  .modal-overlay {
+    z-index: 9000 !important;
+  }
+
+  /* Modern Title style for all modals (fixes Charis SIL font bug) */
+  .modal-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.35rem !important;
+    color: var(--text, #1e293b) !important;
+    letter-spacing: -0.4px !important;
+  }
+
+  /* Harmonize modal fonts to prevent Charis SIL inheritance */
+  .modal-overlay .modal,
+  .modal-overlay .modal-title,
+  .modal-overlay .form-label,
+  .modal-overlay button,
+  .modal-overlay .btn,
+  .progress-modal-overlay .progress-modal,
+  .progress-modal-overlay .progress-modal-title,
+  .progress-modal-overlay button {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+
+  .modal-overlay .form-control,
+  .modal-overlay input,
+  .modal-overlay textarea,
+  .modal-overlay select,
+  .modal-overlay ::placeholder,
+  .progress-modal-overlay input,
+  .progress-modal-overlay textarea,
+  .progress-modal-overlay ::placeholder {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+
+  #jsonInput {
+    font-family: 'Fira Code', 'SF Mono', Monaco, Consolas, 'Lucida Console', monospace !important;
+    background: #18181b !important;
+    color: #4ade80 !important;
+    border: 1.5px solid #27272a !important;
+    border-radius: 12px !important;
+    padding: 16px 20px !important;
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+    height: 220px !important;
+    caret-color: #4ade80 !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.2s ease !important;
+  }
+  #jsonInput:focus {
+    border-color: #4ade80 !important;
+    background: #09090b !important;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    outline: none !important;
+  }
+  #jsonInput::placeholder {
+    color: #52525b !important;
+  }
+
+  /* Exclude Phosphor icons inside modals from font overrides */
+  .modal-overlay i.ph,
+  .modal-overlay [class^="ph-"],
+  .modal-overlay [class*=" ph-"],
+  .modal-overlay .ph,
+  .progress-modal-overlay i.ph,
+  .progress-modal-overlay [class^="ph-"],
+  .progress-modal-overlay [class*=" ph-"],
+  .progress-modal-overlay .ph {
+    font-family: 'Phosphor' !important;
+  }
+
+  /* Harmonized form groups inside modals */
+  .modal .form-group {
+    margin-bottom: 22px !important;
+  }
+
+  /* Harmonized form labels inside modals */
+  .modal .form-label {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    color: #475569 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 10px !important;
+    display: block !important;
+  }
+
+  /* Harmonized input and textarea fields inside modals */
+  .modal .form-control {
+    font-family: 'Inter', sans-serif !important;
+    border-radius: 12px !important;
+    padding: 12px 18px !important;
+    font-size: 0.95rem !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: none !important;
+  }
+  .modal input.form-control {
+    height: 48px !important;
+  }
+  .modal .form-control::placeholder {
+    color: #94a3b8 !important;
+  }
+  .modal .form-control:focus {
+    border-color: var(--primary, #2563eb) !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08) !important;
+  }
+
+  /* Flat solid blue primary button style for all modals */
+  .modal .btn-primary {
+    background: var(--primary, #2563eb) !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    padding: 12px 24px !important;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+    color: white !important;
+  }
+  .modal .btn-primary:hover {
+    background: #1d4ed8 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.15) !important;
+  }
+
+  /* Harmonized outline buttons inside modals - styled with a dark gray color stack */
+  .modal .btn-outline {
+    background: #f8fafc !important;
+    border: 1.5px solid #e2e8f0 !important;
+    color: #475569 !important;
+    border-radius: 12px !important;
+    padding: 12px 24px !important;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+  .modal .btn-outline:hover {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Make the title of Add/Edit Word modal bigger */
+  #wordFormModal .modal-title {
+    font-size: 1.6rem !important;
   }
 
   @media(max-width:768px){
@@ -1929,107 +2110,9 @@
 </head>
 <body class="topic-detail-page">
 
-<nav class="navbar glass-surface" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px;">
-
-  <!-- LEFT: Logo only — larger & bolder -->
-  <div style="display: flex; align-items: center;">
-    <a href="topics.html" class="navbar-brand" style="display: flex; align-items: center; padding: 0; line-height: 1;">
-      <img
-        src="asset/img/logo.png"
-        alt="VocabMaster Logo"
-        style="height: 56px; width: auto; object-fit: contain; border-radius: 12px; transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), filter 0.2s; filter: drop-shadow(0 2px 8px rgba(37,99,235,0.18));"
-        onmouseover="this.style.transform='scale(1.09)'; this.style.filter='drop-shadow(0 4px 14px rgba(37,99,235,0.30))';"
-        onmouseout="this.style.transform='scale(1)'; this.style.filter='drop-shadow(0 2px 8px rgba(37,99,235,0.18))';"
-      >
-    </a>
-  </div>
-
-  <!-- CENTER: Plain text nav links — no border, no background -->
-  <div style="display: flex; align-items: center; gap: 6px;">
-    <a href="index.html"  class="nav-link-item td-nav-link" style="padding: 8px 18px; font-weight: 600; font-size: 1rem; color: var(--text-secondary); text-decoration: none; border-radius: 8px; transition: color 0.18s, background 0.18s;">Trang chủ</a>
-    <a href="topics.html" class="nav-link-item td-nav-link" style="padding: 8px 18px; font-weight: 600; font-size: 1rem; color: var(--text-secondary); text-decoration: none; border-radius: 8px; transition: color 0.18s, background 0.18s;">Thư viện</a>
-    <a href="quiz.html"   class="nav-link-item td-nav-link" style="padding: 8px 18px; font-weight: 600; font-size: 1rem; color: var(--text-secondary); text-decoration: none; border-radius: 8px; transition: color 0.18s, background 0.18s;">Kiểm tra</a>
-    <a href="#"           class="nav-link-item td-nav-link" style="padding: 8px 18px; font-weight: 600; font-size: 1rem; color: var(--text-secondary); text-decoration: none; border-radius: 8px; transition: color 0.18s, background 0.18s;">Kỹ năng</a>
-  </div>
-
-  <!-- RIGHT: Icon-only utility buttons — larger icons -->
-  <div style="display: flex; align-items: center; gap: 10px; justify-content: flex-end;">
-
-    <!-- Hidden darkToggle to prevent JS errors -->
-    <button class="btn-icon" id="darkToggle" title="Giao diện tối" style="display: none !important;"><i class="ph ph-moon"></i></button>
-
-    <!-- Notification Bell -->
-    <div style="position: relative;">
-      <button id="notifBtn" title="Thông báo" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.65);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;position:relative;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,0.08);"
-        onmouseover="this.style.background='var(--primary,#2563eb)';this.style.color='white';this.style.borderColor='var(--primary,#2563eb)';this.style.boxShadow='0 4px 14px rgba(37,99,235,0.3)';"
-        onmouseout="this.style.background='rgba(255,255,255,0.65)';this.style.color='var(--text-secondary)';this.style.borderColor='rgba(255,255,255,0.5)';this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)';">
-        <i class="ph ph-bell" style="font-size:1.45rem;"></i>
-        <span id="notifBadge" style="position:absolute;top:5px;right:5px;background:#ef4444;color:white;border-radius:99px;padding:1px 5px;font-size:.55rem;display:none;line-height:1.4;font-weight:700;min-width:16px;text-align:center;">0</span>
-      </button>
-      <div id="notifDropdown" class="dropdown" style="right:0;left:auto;width:290px;top:calc(100% + 10px);z-index:9999;">
-        <div style="padding:14px 16px;font-weight:700;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:.95rem;">
-          <i class="ph ph-bell" style="color:var(--primary);font-size:1.1rem;"></i> Thông báo tiến độ
-        </div>
-        <div id="notifList" style="max-height:240px;overflow:auto;"></div>
-        <div style="padding:10px 14px;border-top:1px solid var(--border);text-align:center;font-size:.875rem;">
-          <a href="topics.html" style="color:var(--primary);font-weight:600;">Xem tất cả chủ đề</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- User Avatar — icon only -->
-    <div style="position: relative;">
-      <button id="avatarBtn" title="Tài khoản" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.65);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,0.08);"
-        onmouseover="this.style.background='var(--primary,#2563eb)';this.style.color='white';this.style.borderColor='var(--primary,#2563eb)';this.style.boxShadow='0 4px 14px rgba(37,99,235,0.3)';"
-        onmouseout="this.style.background='rgba(255,255,255,0.65)';this.style.color='var(--text-secondary)';this.style.borderColor='rgba(255,255,255,0.5)';this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)';">
-        <i class="ph ph-user-circle" style="font-size:1.5rem;"></i>
-      </button>
-      <div class="dropdown" id="userDropdown" style="right:0;left:auto;top:calc(100% + 10px);z-index:9999;">
-        <a href="profile.html"><i class="ph ph-user-circle"></i> Hồ sơ của tôi</a>
-        <div class="dropdown-divider"></div>
-        <a href="#" onclick="logout()" style="color: var(--red);"><i class="ph ph-sign-out"></i> Đăng xuất</a>
-      </div>
-    </div>
-
-  </div>
-</nav>
-
-<style>
-  /* Plain text nav links in topic-detail — hover & active */
-  .td-nav-link {
-    position: relative;
-    background: transparent !important;
-  }
-  .td-nav-link:hover {
-    color: var(--primary, #2563eb) !important;
-    background: transparent !important;
-  }
-  .td-nav-link.active {
-    color: var(--primary, #2563eb) !important;
-    font-weight: 700 !important;
-    background: transparent !important;
-  }
-  .td-nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 3px;
-    background: var(--gradient, linear-gradient(135deg, #0EA5E9 0%, #10B981 100%));
-    border-radius: 4px;
-    transition: width 0.25s ease;
-  }
-  .td-nav-link.active::after,
-  .td-nav-link:hover::after {
-    width: 20px;
-  }
-</style>
- 
 <div data-include="header"></div>
 
-<main class="main container" style="padding-top: calc(var(--nav-h) + 8px);">
+<main class="main container" style="padding-top: calc(var(--nav-h) + 40px);">
   <div style="margin-bottom: 24px;">
     <a href="topics.html" class="btn btn-outline btn-sm" style="border-radius: 10px; gap: 6px;">
       <i class="ph ph-arrow-left"></i> Quay lại Thư viện
@@ -2074,15 +2157,11 @@
             </button>
             <div class="actions-dropdown">
               <button class="btn-khac" id="actionsToggle" aria-expanded="false" title="Tùy chọn khác">
-                <i class="ph ph-dots-three-vertical"></i>
                 Khác
                 <i class="ph ph-caret-down chevron"></i>
               </button>
               <div class="dropdown" id="actionsMenu">
                 <span class="dd-section-label">Học tập</span>
-                <a href="javascript:void(0)" onclick="startStudy(); document.getElementById('actionsMenu').classList.remove('open');">
-                  <i class="ph-fill ph-play-circle" style="color:var(--red);"></i> Bắt đầu học
-                </a>
                 <a href="javascript:void(0)" onclick="startQuiz(); document.getElementById('actionsMenu').classList.remove('open');">
                   <i class="ph ph-pencil-simple" style="color:var(--primary);"></i> Kiểm tra
                 </a>
@@ -2174,7 +2253,7 @@
     <div class="progress-modal" id="progressModal">
       <div class="progress-modal-header">
         <div class="progress-modal-title">
-          <i class="ph-fill ph-chart-line-up"></i>
+         
           Cập nhật tiến độ học
         </div>
         <button class="progress-modal-close" onclick="closeProgressModal()" title="Đóng">
@@ -2215,7 +2294,7 @@
   <!-- Group Menu Panel (shared, outside containers to avoid stacking context issues) -->
   <div class="group-card-panel" id="groupMenuPanel">
     <button class="panel-item" id="gmpRename"><i class="ph ph-pencil-simple" style="color:var(--yellow);"></i> Đổi tên</button>
-    <button class="panel-item" id="gmpAddWords"><i class="ph ph-plus-circle" style="color:var(--green);"></i> Thêm từ</button>
+    <button class="panel-item" id="gmpAddWords"><i class="ph ph-plus-circle" style="color:var(--primary);"></i> Thêm từ</button>
     <button class="panel-item" id="gmpRemoveWords"><i class="ph ph-minus-circle" style="color:var(--orange);"></i> Xóa từ</button>
     <div style="height:1px;background:var(--border);margin:4px 8px;"></div>
     <button class="panel-item danger" id="gmpDissolve"><i class="ph ph-trash"></i> Xóa nhóm</button>
@@ -2230,7 +2309,7 @@
 <div class="modal-overlay" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="topicFormTitle"><i class="ph ph-pencil-simple"></i> Sửa chủ đề</div>
+      <div class="modal-title" id="topicFormTitle">Sửa chủ đề</div>
       <button class="modal-close" onclick="closeTopicFormModal()"><i class="ph ph-x"></i></button>
     </div>
     <div class="form-group">
@@ -2242,26 +2321,26 @@
       <input type="text" class="form-control" id="editTopicDesc">
     </div>
     <div class="form-group">
-      <label class="form-label">URL Hình ảnh (Ảnh nền)</label>
+      <label class="form-label">Đường dẫn hình ảnh</label>
       <input type="text" class="form-control" id="editTopicImage" placeholder="https://...">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div class="form-group">
-        <label class="form-label">Biểu tượng (Phosphor class)</label>
+        <label class="form-label">Biểu tượng</label>
         <input type="text" class="form-control" id="editTopicIcon" placeholder="Ví dụ: ph-books">
       </div>
       <div class="form-group">
         <label class="form-label">Mức độ</label>
         <select class="form-control" id="editTopicLevel">
-          <option value="Beginner">Beginner (Cơ bản)</option>
-          <option value="Intermediate">Intermediate (Trung bình)</option>
-          <option value="Advanced">Advanced (Nâng cao)</option>
+          <option value="Beginner">Level A</option>
+          <option value="Intermediate">Level B</option>
+          <option value="Advanced">Level C</option>
         </select>
       </div>
     </div>
     <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="saveTopic()" style="flex:1"><i class="ph ph-floppy-disk"></i> Lưu thay đổi</button>
-      <button class="btn btn-outline" style="color:var(--red); border-color:#FECDD3; background:#FFF1F2;" onclick="deleteCurrentTopic()"><i class="ph ph-trash"></i> Xóa chủ đề</button>
+      <button class="btn btn-primary" onclick="saveTopic()" style="flex:1"> Lưu thay đổi</button>
+      <button class="btn btn-outline" style="color:var(--red); border-color:#FECDD3; background:#FFF1F2;" onclick="deleteCurrentTopic()"></i> Xóa chủ đề</button>
       <button class="btn btn-outline" onclick="closeTopicFormModal()">Hủy bỏ</button>
     </div>
   </div>
@@ -2275,48 +2354,38 @@
 <div class="modal-overlay" id="wordFormModal" onclick="if(event.target===this)closeWordFormModal()">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="wordFormTitle"><i class="ph ph-plus-circle"></i> Thêm từ vựng</div>
+      <div class="modal-title" id="wordFormTitle">Thêm từ vựng</div>
       <button class="modal-close" onclick="closeWordFormModal()"><i class="ph ph-x"></i></button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div class="form-group">
-        <label class="form-label">Tiếng Anh <span style="color:var(--red)">*</span></label>
-        <input type="text" class="form-control" id="editWordEn" placeholder="VD: apple">
+        <input type="text" class="form-control" id="editWordEn" placeholder="Nhập từ tiếng Anh...">
       </div>
       <div class="form-group">
-        <label class="form-label">Tiếng Việt <span style="color:var(--red)">*</span></label>
-        <input type="text" class="form-control" id="editWordVi" placeholder="VD: quả táo">
+        <input type="text" class="form-control" id="editWordVi" placeholder="Nhập từ tiếng Việt...">
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div class="form-group">
-        <label class="form-label">Phiên âm</label>
-        <input type="text" class="form-control" id="editWordIpa" placeholder="VD: /ˈæp.əl/">
+        <input type="text" class="form-control" id="editWordIpa" placeholder="Nhập phiên âm...">
       </div>
       <div class="form-group">
-        <label class="form-label">Từ loại</label>
-        <input type="text" class="form-control" id="editWordType" placeholder="VD: n., v., adj.">
+        <input type="text" class="form-control" id="editWordType" placeholder="Nhập từ loại...">
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Câu ví dụ</label>
-      <textarea class="form-control" id="editWordExample" rows="2" placeholder="He ate an apple."></textarea>
+      <textarea class="form-control" id="editWordExample" rows="2" placeholder="Nhập câu ví dụ..."></textarea>
     </div>
     <div class="form-group">
-      <label class="form-label">URL Hình ảnh (Minh họa cho từ)</label>
-      <div style="display:flex; gap:8px;">
-        <input type="text" class="form-control" id="editWordImage" placeholder="https://..." style="flex:1;">
-        <button class="btn btn-outline btn-sm" title="Tìm ngẫu nhiên (Flickr)" onclick="findTopicAutoImage()"><i class="ph ph-magic-wand"></i></button>
-        <button class="btn btn-outline btn-sm" title="Tìm Google Ảnh" onclick="searchTopicGoogleImages()"><i class="ph ph-google-logo"></i></button>
-      </div>
+      <input type="text" class="form-control" id="editWordImage" placeholder="Nhập đường dẫn...">
     </div>
     <div class="form-group">
-      <label class="form-label">URL Audio (.mp3)</label>
-      <input type="text" class="form-control" id="editWordAudio" placeholder="https://...">
+      <input type="text" class="form-control" id="editWordAudio" placeholder="Nhập đường dẫn...">
     </div>
-    <div style="display:flex;gap:12px;margin-top:24px">
-      <button class="btn btn-primary" onclick="saveWordForm()" style="flex:1"><i class="ph ph-floppy-disk"></i> Lưu từ vựng</button>
-      <button class="btn btn-outline" style="color:var(--red); border-color:var(--red);" id="btnDeleteWord" onclick="deleteWord()" style="display:none;"><i class="ph ph-trash"></i> Xóa</button>
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="btnSaveWord" onclick="saveWordForm()" style="flex:1;">Lưu từ vựng</button>
+      <button class="btn btn-outline" style="color:var(--red); border-color:#FECDD3; background:#FFF1F2; display:none;" id="btnDeleteWord" onclick="deleteWord()">Xóa từ</button>
+      <button class="btn btn-outline" onclick="closeWordFormModal()">Hủy bỏ</button>
     </div>
   </div>
 </div>
@@ -2325,7 +2394,7 @@
 <div class="modal-overlay" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
   <div class="modal" style="max-width: 600px;">
     <div class="modal-header">
-      <div class="modal-title"><i class="ph ph-download-simple"></i> Nhập từ vựng bằng JSON</div>
+      <div class="modal-title">Nhập từ vựng bằng JSON</div>
       <button class="modal-close" onclick="closeJsonModal()"><i class="ph ph-x"></i></button>
     </div>
     
@@ -2334,13 +2403,13 @@
         Sao chép prompt để AI tạo định dạng JSON chuẩn
       </span>
       <button class="btn btn-sm btn-primary" onclick="copyAiPrompt()" style="display: flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; background: linear-gradient(135deg,#6366f1,#a855f7); border: none; box-shadow: 0 4px 10px rgba(99,102,241,0.2); color: white;">
-        <i class="ph ph-copy"></i> Sao chép Prompt
+         Sao chép Prompt
       </button>
     </div>
 
     <div class="form-group">
       <label class="form-label" style="font-weight: 600;">Dán dữ liệu JSON vào đây:</label>
-      <textarea class="form-control" id="jsonInput" style="height: 220px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; border-radius: 8px;" placeholder='[
+      <textarea class="form-control" id="jsonInput" placeholder='[
   {
     "en": "Nuclear family",
     "vi": "Gia đình hạt nhân (chỉ gồm bố mẹ và con cái)",
@@ -2352,7 +2421,7 @@
     </div>
     <div id="jsonResult" style="margin-top:12px"></div>
     <div style="display:flex;gap:12px;margin-top:24px">
-      <button class="btn btn-primary" onclick="importJson()" style="flex:1"><i class="ph ph-check"></i> Xử lý dữ liệu</button>
+      <button class="btn btn-primary" onclick="importJson()" style="flex:1"> Xử lý dữ liệu</button>
       <button class="btn btn-outline" onclick="closeJsonModal()">Đóng</button>
     </div>
   </div>
@@ -2366,6 +2435,7 @@
 
 
 <script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script src="js/speak.js"></script>
 <script>
@@ -2427,15 +2497,13 @@
     try {
       currentTopic = await Api.topics.getOne(topicId);
       topicWords = await Api.words.getByTopic(topicId);
-      topicProgressRecords = await Api.reminders.getByTopic(topicId);
+      // Load saved progress from localStorage
+      const saved = _loadProgressFromStorage(topicId);
+      topicProgressRecords = saved;
       _loadGroups();
       renderTopicInfo();
       renderProgressCard();
       renderWords();
-
-      // Cập nhật chuông thông báo toàn cục khi tiến độ thay đổi
-      VM.progressSummary = await Api.reminders.getSummary().catch(() => ({}));
-      await VM.refreshPendingReminders();
     } catch(e) {
       showToast('Không thể tải dữ liệu chủ đề: ' + e.message, 'error');
     }
@@ -2471,8 +2539,9 @@
     document.getElementById('topicName').textContent = currentTopic.name;
     document.getElementById('topicDesc').textContent = currentTopic.description || currentTopic.desc || 'Chưa có mô tả.';
     const lvl = currentTopic.level || '';
-    document.getElementById('topicLevel').innerHTML = lvl
-      ? `&nbsp;·&nbsp;<i class="ph ph-medal" style="vertical-align:-2px;"></i> ${lvl}`
+    const lvlDisplay = lvl === 'Intermediate' ? 'Level B' : lvl === 'Advanced' ? 'Level C' : lvl === 'Beginner' ? 'Level A' : lvl;
+    document.getElementById('topicLevel').innerHTML = lvlDisplay
+      ? `&nbsp;·&nbsp;<i class="ph ph-medal" style="vertical-align:-2px;"></i> ${lvlDisplay}`
       : '';
 
     const tp        = VM.progress.topic_progress || {};
@@ -2594,7 +2663,7 @@
         firstUncompletedFound = true;
         statusClass = 'active-step';
         statusIcon = '<i class="ph-fill ph-circle" style="color: var(--primary); animation: pulse 2s infinite;"></i>';
-        actionBtn = `<button class="btn-progress-action btn-progress-complete" onclick="completeStep(${record.id})"><i class="ph ph-check"></i> Xác nhận đã học</button>`;
+        actionBtn = `<button class="btn-progress-action btn-progress-complete" onclick="completeStep(${record.id})">Xác nhận đã học</button>`;
         dateHtml = `<span class="progress-step-date" style="color: var(--primary); font-weight: 600;">Đang chờ học</span>`;
       } else {
         // Future steps
@@ -2626,25 +2695,62 @@
     document.getElementById('progressPercentText').textContent = `${completedCount}/5 (${percent}%)`;
   }
 
-  async function completeStep(id) {
+  // ── Progress localStorage helpers ────────────────────────────────────────
+  function _progressStorageKey(tid) {
+    return 'vm_topic_progress_' + (tid || topicId);
+  }
+
+  function _loadProgressFromStorage(tid) {
     try {
-      await Api.reminders.complete(id);
-      showToast('Chúc mừng bạn đã hoàn thành lần học!');
-      await loadTopicData();
-    } catch(e) {
-      showToast(e.message, 'error');
+      const raw = localStorage.getItem(_progressStorageKey(tid));
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return [
+      { id: 1, reminder_sequence: 1, completed: 0, completed_at: null },
+      { id: 2, reminder_sequence: 2, completed: 0, completed_at: null },
+      { id: 3, reminder_sequence: 3, completed: 0, completed_at: null },
+      { id: 4, reminder_sequence: 4, completed: 0, completed_at: null },
+      { id: 5, reminder_sequence: 5, completed: 0, completed_at: null },
+    ];
+  }
+
+  function _saveProgressToStorage() {
+    localStorage.setItem(_progressStorageKey(topicId), JSON.stringify(topicProgressRecords));
+  }
+  // ─────────────────────────────────────────────────────────────────────────
+
+  async function completeStep(id) {
+    const record = topicProgressRecords.find(r => r.id === id);
+    if (!record) return;
+    if (record.completed === 1) return;
+
+    record.completed = 1;
+    record.completed_at = new Date().toISOString();
+    _saveProgressToStorage();
+
+    // Schedule spaced-repetition reminders on FIRST step completion
+    if (record.reminder_sequence === 1) {
+      if (window.VM && window.VM.reminders) {
+        const name = currentTopic ? (currentTopic.name || 'Chủ đề') : 'Chủ đề';
+        window.VM.reminders.scheduleForTopic(topicId, name);
+      }
     }
+
+    showToast('✅ Đã xác nhận học! Lịch ôn tập đã được lên kế hoạch.', 'success');
+    renderProgressCard();
   }
 
   async function undoStep(id) {
-    if (!confirm('Bạn có chắc chắn muốn hủy xác nhận lần học này không?')) return;
-    try {
-      await Api.reminders.uncomplete(id);
-      showToast('Đã hoàn tác trạng thái lần học.');
-      await loadTopicData();
-    } catch(e) {
-      showToast(e.message, 'error');
-    }
+    const record = topicProgressRecords.find(r => r.id === id);
+    if (!record) return;
+    // Only undo if no later steps are completed
+    const hasLater = topicProgressRecords.some(r => r.reminder_sequence > record.reminder_sequence && (r.completed === 1 || r.completed === true));
+    if (hasLater) { showToast('Không thể hoàn tác vì các bước sau đã hoàn thành.', 'warning'); return; }
+    record.completed = 0;
+    record.completed_at = null;
+    _saveProgressToStorage();
+    showToast('Đã hoàn tác bước học.', 'info');
+    renderProgressCard();
   }
 
   // ==== Render a single word card (used in both group and free lists) ====
@@ -2879,8 +2985,21 @@
     quickPasteImageLink(wordId, en);
   }
 
+  function optimizeSearchKeyword(word) {
+    if (!word) return '';
+    let cleaned = word.trim();
+    // Loại bỏ phần trong ngoặc đơn (Ví dụ: (n), (v), (n.), (adj.))
+    cleaned = cleaned.replace(/\s*\(.*?\)/g, '');
+    // Loại bỏ từ "to " ở đầu nếu là động từ (Ví dụ: to run -> run)
+    cleaned = cleaned.replace(/^to\s+/i, '');
+    // Chỉ lấy từ/cụm từ đầu tiên nếu có nhiều từ phân cách bởi dấu gạch chéo hoặc dấu phẩy
+    cleaned = cleaned.split(/[\/,]/)[0].trim();
+    return cleaned;
+  }
+
   function quickSearchGoogleImage(en) {
-    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(en)}`, '_blank');
+    const optimized = optimizeSearchKeyword(en);
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(optimized + ' clipart OR illustration')}`, '_blank');
   }
 
   async function quickPasteImageLink(wordId, wordEn) {
@@ -3176,7 +3295,7 @@
     editingWordId = id;
     if(id) {
       const w = topicWords.find(x => x.id == id);
-      document.getElementById('wordFormTitle').innerHTML = '<i class="ph ph-pencil-simple"></i> Cập nhật từ vựng';
+      document.getElementById('wordFormTitle').textContent = 'Cập nhật từ vựng';
       document.getElementById('editWordEn').value = w.en;
       document.getElementById('editWordVi').value = w.vi;
       document.getElementById('editWordIpa').value = w.ipa || '';
@@ -3186,7 +3305,7 @@
       document.getElementById('editWordAudio').value = w.audio || '';
       document.getElementById('btnDeleteWord').style.display = 'inline-flex';
     } else {
-      document.getElementById('wordFormTitle').innerHTML = '<i class="ph ph-plus-circle"></i> Thêm từ mới';
+      document.getElementById('wordFormTitle').textContent = 'Thêm từ mới';
       ['editWordEn','editWordVi','editWordIpa','editWordType','editWordExample','editWordImage','editWordAudio'].forEach(el => document.getElementById(el).value = '');
       document.getElementById('btnDeleteWord').style.display = 'none';
     }
@@ -3240,7 +3359,8 @@
   function searchTopicGoogleImages(){
     const word=document.getElementById('editWordEn').value.trim();
     if(!word){ showToast('Vui lòng nhập từ tiếng Anh trước','error'); return; }
-    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(word + ' clipart OR illustration')}`, '_blank');
+    const optimized = optimizeSearchKeyword(word);
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(optimized + ' clipart OR illustration')}`, '_blank');
   }
 
   // ==== PROMPT BUILDER ====
@@ -3415,7 +3535,7 @@ Danh sách từ vựng của tôi:
         numClass += ' done';
         numContent = '<i class="ph-fill ph-check" style="font-size:1.1rem"></i>';
         const dt = rec.completed_at ? new Date(rec.completed_at).toLocaleDateString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' }) : '';
-        descExtra = `<span style="color:#10B981; font-size:0.78rem; font-weight:700;">✓ Hoàn thành${dt ? ' - ' + dt : ''}</span>`;
+        descExtra = `<span style="color:var(--primary, #2563eb); font-size:0.78rem; font-weight:700;">✓ Hoàn thành${dt ? ' - ' + dt : ''}</span>`;
         // only allow undo on last completed (no completed steps after it)
         const hasCompletedNext = records.slice(idx+1).some(r => r.completed===1||r.completed===true);
         if (!hasCompletedNext) {
@@ -3427,7 +3547,7 @@ Danh sách từ vựng của tôi:
         numClass += ' active';
         numContent = seq;
         descExtra = `<span style="color:var(--primary); font-size:0.78rem; font-weight:700; animation: pulse 2s infinite;">● Đang chờ học</span>`;
-        actionHtml = `<button class="pm-btn-complete" onclick="pmCompleteStep(${rec.id})"><i class="ph ph-check"></i> Xác nhận đã học</button>`;
+        actionHtml = `<button class="pm-btn-complete" onclick="pmCompleteStep(${rec.id})">Xác nhận đã học</button>`;
       } else {
         cardClass += ' pm-locked';
         numClass += ' locked';
@@ -3457,22 +3577,13 @@ Danh sách từ vựng của tôi:
   }
 
   async function pmCompleteStep(id) {
-    try {
-      await Api.reminders.complete(id);
-      showToast('🎉 Chúc mừng! Bạn đã hoàn thành lần học này!');
-      await loadTopicData();
-      renderProgressModal();    // refresh modal in-place
-    } catch(e) { showToast(e.message, 'error'); }
+    await completeStep(id);
+    renderProgressModal();
   }
 
   async function pmUndoStep(id) {
-    if (!confirm('Bạn có chắc chắn muốn hủy xác nhận lần học này không?')) return;
-    try {
-      await Api.reminders.uncomplete(id);
-      showToast('Đã hoàn tác trạng thái lần học.');
-      await loadTopicData();
-      renderProgressModal();    // refresh modal in-place
-    } catch(e) { showToast(e.message, 'error'); }
+    await undoStep(id);
+    renderProgressModal();
   }
 
   // Close modal on Escape key

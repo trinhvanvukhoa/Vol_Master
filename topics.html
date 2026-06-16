@@ -174,39 +174,19 @@
     z-index: 10;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 11px;
-    border-radius: 99px;
+    padding: 4px 8px;
+    border-radius: 6px;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.3px;
     white-space: nowrap;
-    backdrop-filter: blur(10px) saturate(1.6);
-    -webkit-backdrop-filter: blur(10px) saturate(1.6);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     transition: transform 0.2s ease;
   }
   .topic-card:hover .tc-badge { transform: translateY(-1px); }
-  .tc-badge i { font-size: 0.78rem; }
-  .tc-badge.beginner    { background: rgba(16, 185, 129, 0.88); color: #fff; }
-  .tc-badge.intermediate { background: rgba(99, 102, 241, 0.88); color: #fff; }
-  .tc-badge.advanced    { background: rgba(236, 72, 153, 0.88);  color: #fff; }
-
-  /* Make 'Beginner' badge match white background + dark text like search/total badge */
-  .tc-badge.beginner {
-    background: #ffffff;
-    color: #111827;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
-  }
-  /* Dark-mode variant for consistency */
-  .dark .tc-badge.beginner {
-    background: #0f172a;
-    color: #f1f5f9;
-    border-color: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  }
 
   /* ===== CARD BODY ===== */
   .tc-body {
@@ -463,9 +443,9 @@
     <div class="text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Lọc theo cấp độ & tiến trình</div>
     <div class="filter-chips flex flex-wrap gap-2">
       <span class="chip active" onclick="setFilter('all',this)"><i class="ph ph-squares-four"></i> Tất cả</span>
-      <span class="chip" onclick="setFilter('Beginner',this)"><i class="ph ph-leaf"></i> Cơ bản</span>
-      <span class="chip" onclick="setFilter('Intermediate',this)"><i class="ph ph-chart-line-up"></i> Trung bình</span>
-      <span class="chip" onclick="setFilter('Advanced',this)"><i class="ph ph-trophy"></i> Nâng cao</span>
+      <span class="chip" onclick="setFilter('Beginner',this)"><i class="ph ph-leaf"></i> Trình độ A</span>
+      <span class="chip" onclick="setFilter('Intermediate',this)"><i class="ph ph-chart-line-up"></i> Trình độ B</span>
+      <span class="chip" onclick="setFilter('Advanced',this)"><i class="ph ph-trophy"></i> Trình độ C</span>
       <span class="chip" onclick="setFilter('progress',this)"><i class="ph ph-hourglass-high"></i> Đang học</span>
       <span class="chip" onclick="setFilter('done',this)"><i class="ph ph-check-circle"></i> Hoàn thành</span>
     </div>
@@ -508,9 +488,9 @@
         <div>
           <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Mức độ</label>
           <select class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors cursor-pointer" id="newTopicLevel">
-            <option value="Beginner">Beginner (Cơ bản)</option>
-            <option value="Intermediate">Intermediate (Trung bình)</option>
-            <option value="Advanced">Advanced (Nâng cao)</option>
+            <option value="Beginner">Level A</option>
+            <option value="Intermediate">Level B</option>
+            <option value="Advanced">Level C</option>
           </select>
         </div>
       </div>
@@ -645,6 +625,7 @@
 <div data-include="footer"></div>
 
 <script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script>
   let activeFilter = 'all';
@@ -716,26 +697,18 @@
       const summary = progressSummary[t.id] || { total: 5, completed: 0 };
       const completed = summary.completed || 0;
 
-      let lvlClass='bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400', lvlIcon='ph-leaf';
-      if(t.level==='Intermediate') { lvlClass='bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400'; lvlIcon='ph-chart-line-up'; }
-      if(t.level==='Advanced') { lvlClass='bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400'; lvlIcon='ph-trophy'; }
-
-      const iconClass = (t.icon && t.icon.startsWith('ph')) ? t.icon : 'ph-books';
-
-      // Use semantic level class instead of inline background style
-      const lvlClassName = (t.level || '').toString().toLowerCase();
-
       const progressPct = Math.min(Math.round((completed / 5) * 100), 100);
       const isDone = completed >= 5;
-      const levelLabel = t.level === 'Intermediate' ? 'Trung bình' : t.level === 'Advanced' ? 'Nâng cao' : 'Cơ bản';
+      const levelLabel = t.level === 'Intermediate' ? 'Level B' : t.level === 'Advanced' ? 'Level C' : 'Level A';
+      const iconClass = (t.icon && t.icon.startsWith('ph')) ? t.icon : 'ph-books';
 
       const card = document.createElement('div');
       card.className = 'topic-card';
       card.innerHTML = `
         <!-- Banner + Level badge -->
         <div class="tc-banner">
-          <div class="tc-badge ${lvlClassName}">
-            <i class="ph ${lvlIcon}"></i>${levelLabel}
+          <div class="tc-badge">
+            ${levelLabel}
           </div>
           ${t.image
             ? `<img src="${t.image}" alt="${t.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -832,8 +805,13 @@
     document.getElementById('progressDetailModal').style.display = 'flex';
 
     try {
-      const records = await Api.reminders.getByTopic(topicId);
-      records.sort((a, b) => a.reminder_sequence - b.reminder_sequence);
+      const records = [
+        { id: 1, reminder_sequence: 1, completed: 0, completed_at: null },
+        { id: 2, reminder_sequence: 2, completed: 0, completed_at: null },
+        { id: 3, reminder_sequence: 3, completed: 0, completed_at: null },
+        { id: 4, reminder_sequence: 4, completed: 0, completed_at: null },
+        { id: 5, reminder_sequence: 5, completed: 0, completed_at: null }
+      ];
 
       const STEP_LABELS = {
         1: 'Lần 1 (Lần đầu)',

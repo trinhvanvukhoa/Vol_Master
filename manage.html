@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý học tập - VocabMaster</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Project main stylesheet -->
+<link rel="stylesheet" href="css/main.css">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  :root {
+    --tc-glass: rgba(255, 255, 255, 0.72);
+    --tc-glass-soft: rgba(255, 255, 255, 0.56);
+    --tc-glass-strong: rgba(255, 255, 255, 0.82);
+    --tc-glass-border: rgba(148, 163, 184, 0.2);
+    --tc-glass-border-light: rgba(255, 255, 255, 0.9);
+    --tc-glass-blur: blur(24px) saturate(1.7);
+    --tc-glass-bevel:
+      inset 0 1px 2px rgba(255, 255, 255, 0.88),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+      inset 1px 0 1px rgba(255, 255, 255, 0.45);
+    --tc-glass-shadow:
+      0 14px 34px rgba(15, 23, 42, 0.06),
+      0 6px 16px rgba(15, 23, 42, 0.04);
+    --tc-glass-radius: 28px;
+  }
+
+  body.dark {
+    --tc-glass: rgba(15, 23, 42, 0.45);
+    --tc-glass-strong: rgba(15, 23, 42, 0.6);
+    --tc-glass-border: rgba(255, 255, 255, 0.16);
+    --tc-glass-border-light: rgba(255, 255, 255, 0.22);
+    --tc-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --tc-glass-bevel:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.18),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+      inset 1.5px 0 1.5px rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .glass-panel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  }
+  .dark .glass-panel {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -30;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+      radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
+      linear-gradient(135deg, #ffffff 0%, #fefeff 100%);
+  }
+  body.dark {
+    background: #0b0f19 !important;
+  }
+  body.dark::before {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(30, 41, 59, 0.8) 0%, transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 75% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+      linear-gradient(160deg, #0f172a 0%, #0b0f19 50%, #030712 100%);
+  }
+</style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen">
+
+<!-- Shared header -->
+<div data-include="header"></div>
+
+<main class="max-w-6xl mx-auto px-6 py-8 space-y-6 container" style="padding-top: calc(var(--nav-h) + 16px);">
+  <!-- Stats Section -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <!-- Box 1: Tổng số từ đã học -->
+    <div class="glass-panel p-6 rounded-[24px] flex items-center gap-5">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl">
+        <i class="ph ph-graduation-cap"></i>
+      </div>
+      <div>
+        <div class="text-xs font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Tổng số từ đã học</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1" id="totalWords">0</div>
+      </div>
+    </div>
+    
+    <!-- Box 2: Thời gian học -->
+    <div class="glass-panel p-6 rounded-[24px] flex items-center gap-5">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl">
+        <i class="ph ph-timer"></i>
+      </div>
+      <div>
+        <div class="text-xs font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Thời gian học</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1" id="studyTime">0 phút</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Streak Section -->
+  <section class="glass-panel p-6 rounded-[24px] flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center text-4xl animate-pulse">
+        <i class="ph-fill ph-fire"></i>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-slate-800 dark:text-slate-200">Chuỗi học tập hàng ngày</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Duy trì chuỗi học tập bằng cách truy cập ứng dụng mỗi ngày!</p>
+      </div>
+    </div>
+    <div class="text-center md:text-right">
+      <div class="text-4xl font-black text-amber-500 flex items-center justify-center md:justify-end gap-1">
+        <span id="streakCount">0</span>
+        <span class="text-lg font-bold text-slate-700 dark:text-slate-300"> ngày</span>
+      </div>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mt-1" id="streakStatus">Bạn đã duy trì chuỗi học tập hôm nay!</p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="space-y-4">
+    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+      <i class="ph ph-chart-bar text-xl text-indigo-500"></i> Thành tích kỹ năng (Demo)
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Nghe (Listening) -->
+      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl">
+            <i class="ph ph-headphones"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-purple-100/50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-[10px] font-bold uppercase tracking-wider">Level B</span>
+        </div>
+        <div class="mt-4">
+          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Nghe</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 15 bài học nghe</div>
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div class="bg-purple-600 h-full rounded-full" style="width: 75%"></div>
+          </div>
+          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">75% hoàn thành</div>
+        </div>
+      </div>
+
+      <!-- Đọc (Reading) -->
+      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-2xl">
+            <i class="ph ph-book-open"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-100/50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-[10px] font-bold uppercase tracking-wider">Level A</span>
+        </div>
+        <div class="mt-4">
+          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Đọc</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 12 bài đọc hiểu</div>
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div class="bg-sky-600 h-full rounded-full" style="width: 60%"></div>
+          </div>
+          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">60% hoàn thành</div>
+        </div>
+      </div>
+
+      <!-- Viết (Writing) -->
+      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">
+            <i class="ph ph-pencil-line"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100/50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[10px] font-bold uppercase tracking-wider">Level A</span>
+        </div>
+        <div class="mt-4">
+          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Viết</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 8 bài luận viết</div>
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div class="bg-amber-500 h-full rounded-full" style="width: 45%"></div>
+          </div>
+          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">45% hoàn thành</div>
+        </div>
+      </div>
+
+      <!-- Nói (Speaking) -->
+      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
+        <div class="flex justify-between items-start">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl">
+            <i class="ph ph-microphone"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-rose-100/50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-[10px] font-bold uppercase tracking-wider">Level B</span>
+        </div>
+        <div class="mt-4">
+          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Nói</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 50 từ phát âm</div>
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div class="bg-rose-500 h-full rounded-full" style="width: 50%"></div>
+          </div>
+          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">50% hoàn thành</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Chart Section -->
+  <section class="glass-panel p-6 rounded-[24px]">
+    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 mb-4">
+      <i class="ph ph-chart-line text-xl text-indigo-500"></i> Từ vựng đã học trong tuần
+    </h3>
+    <div style="position: relative; height: 300px; width: 100%;">
+      <canvas id="weeklyChart"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<!-- Shared footer -->
+<div data-include="footer"></div>
+
+<script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/api.js"></script>
+<script>
+  (async () => {
+    const ok = await VM.init();
+    if(!ok){ window.location.href='index.html'; return; }
+    
+    const user = VM.user;
+    if(user.avatar) {
+      if(user.avatar.startsWith('data:') || user.avatar.startsWith('http') || user.avatar.length > 10) {
+        const avatarBtn = document.getElementById('avatarBtn');
+        if (avatarBtn) {
+          avatarBtn.innerHTML = `<img src="${user.avatar}" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">`;
+        }
+      }
+    }
+
+    const isDark = localStorage.getItem('vm_dark') === '1';
+    if(isDark) { 
+      document.body.classList.add('dark'); 
+      document.documentElement.classList.add('dark');
+    }
+
+    // Load total words learned
+    const totalWords = VM.progress.total_words_learned || 0;
+    document.getElementById('totalWords').textContent = totalWords;
+    
+    // Estimate study time (2 minutes per word learned)
+    const minutes = totalWords * 2;
+    document.getElementById('studyTime').textContent = `${minutes} phút`;
+
+    // Check and update streak
+    const todayStr = new Date().toLocaleDateString('en-CA');
+    let currentStreak = VM.progress.streak || 0;
+    let lastStudyDateStr = null;
+
+    if (VM.progress.last_study_date) {
+      lastStudyDateStr = new Date(VM.progress.last_study_date).toLocaleDateString('en-CA');
+    }
+
+    if (!lastStudyDateStr) {
+      // First access
+      currentStreak = 1;
+      VM.progress.streak = currentStreak;
+      VM.progress.last_study_date = new Date().toISOString();
+      await VM.saveProgress();
+    } else if (lastStudyDateStr !== todayStr) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = yesterday.toLocaleDateString('en-CA');
+
+      if (lastStudyDateStr === yesterdayStr) {
+        currentStreak += 1;
+      } else {
+        currentStreak = 1;
+      }
+      VM.progress.streak = currentStreak;
+      VM.progress.last_study_date = new Date().toISOString();
+      await VM.saveProgress();
+    }
+
+    document.getElementById('streakCount').textContent = currentStreak;
+
+    // Initialize Weekly Study Chart
+    const ctx = document.getElementById('weeklyChart').getContext('2d');
+    const isDarkTheme = document.body.classList.contains('dark');
+    const primaryColor = '#6366f1'; // Indigo 500
+    const textColor = isDarkTheme ? '#94a3b8' : '#64748b';
+    const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
+
+    // Weekly data demo
+    const weeklyData = [4, 8, 12, 6, 18, 14, 22];
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'],
+        datasets: [{
+          label: 'Số từ đã học',
+          data: weeklyData,
+          borderColor: primaryColor,
+          backgroundColor: 'rgba(99, 102, 241, 0.08)',
+          borderWidth: 3,
+          tension: 0.35,
+          fill: true,
+          pointBackgroundColor: primaryColor,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: textColor, font: { weight: '600' } }
+          },
+          y: {
+            grid: { color: gridColor },
+            ticks: { color: textColor, font: { weight: '600' } },
+            border: { dash: [5, 5] }
+          }
+        }
+      }
+    });
+  })();
+
+  function logout(){ 
+    localStorage.removeItem('vm_token');
+    localStorage.removeItem('vm_user');
+    sessionStorage.removeItem('vm_pass');
+    window.location.href='index.html'; 
+  }
+</script>
+</body>
+</html>

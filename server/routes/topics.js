@@ -46,15 +46,6 @@ router.post('/', auth, async (req, res) => {
       [req.userId, name, description||'', icon||'📚', color||'#4A90D9', bg||'#EFF6FF', image||'', level||'Beginner']
     );
 
-    // Auto-create 5 progress sessions
-    const STUDY_SESSIONS = [1, 2, 3, 4, 5];
-    for (const step of STUDY_SESSIONS) {
-      await db.query(
-        'INSERT INTO topic_reminders (user_id, topic_id, reminder_sequence, scheduled_date, completed) VALUES (?,?,?,NOW(),0)',
-        [req.userId, result.insertId, step]
-      );
-    }
-
     const [newTopic] = await db.query('SELECT * FROM topics WHERE id=?', [result.insertId]);
     res.status(201).json(newTopic[0]);
   } catch (err) {

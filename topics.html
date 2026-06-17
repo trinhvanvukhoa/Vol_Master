@@ -407,9 +407,535 @@
       radial-gradient(circle at 75% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
       linear-gradient(160deg, #0f172a 0%, #0b0f19 50%, #030712 100%);
   }
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ===== QUIZ SETTINGS MODAL (phong cách quiz.html) ===== */
+  .qs-modal-card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    animation: pop-in .3s cubic-bezier(.2, .8, .2, 1);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body.dark .qs-modal-card { background: #1e293b; }
+
+  .qs-modal-header {
+    padding: 22px 26px;
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .qs-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.3px;
+  }
+  .qs-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .qs-modal-close:hover { background: rgba(255, 255, 255, 0.35); transform: rotate(90deg); }
+
+  .qs-modal-body {
+    padding: 24px 26px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .qs-field-group { margin-bottom: 22px; }
+  .qs-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  body.dark .qs-field-label { color: #f1f5f9; }
+  .qs-field-label i { color: #6366F1; font-size: 18px; }
+
+  .qs-skill-check-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .qs-skill-check {
+    position: relative;
+    padding: 16px 8px;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    background: #F8FAFC;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s ease;
+  }
+  body.dark .qs-skill-check { background: #0f172a; border-color: #334155; }
+  .qs-skill-check input { position: absolute; opacity: 0; pointer-events: none; }
+  .qs-skill-check i { font-size: 26px; color: #94a3b8; display: block; margin-bottom: 4px; transition: color .2s ease; }
+  .qs-skill-check span { font-size: 13px; font-weight: 600; color: #475569; }
+  body.dark .qs-skill-check span { color: #cbd5e1; }
+  .qs-skill-check:hover { border-color: #8B5CF6; transform: translateY(-2px); }
+  .qs-skill-check.is-checked {
+    border-color: #6366F1;
+    background: linear-gradient(135deg, #EEF2FF 0%, #FAF5FF 100%);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.2);
+  }
+  body.dark .qs-skill-check.is-checked { background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); }
+  .qs-skill-check.is-checked i,
+  .qs-skill-check.is-checked span { color: #6366F1; font-weight: 800; }
+  body.dark .qs-skill-check.is-checked i,
+  body.dark .qs-skill-check.is-checked span { color: #A5B4FC; }
+
+  .qs-form-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    background: #F8FAFC;
+    color: #0f172a;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236366F1' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px;
+    padding-right: 40px;
+    transition: all .2s ease;
+  }
+  body.dark .qs-form-select { background-color: #0f172a; color: #e2e8f0; border-color: #334155; }
+  .qs-form-select:focus { outline: none; border-color: #6366F1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15); }
+
+  .qs-modal-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .qs-modal-topic-btn {
+    padding: 12px 14px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    font-family: inherit;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+  body.dark .qs-modal-topic-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  .qs-modal-topic-btn:hover {
+    border-color: #10B981;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+  }
+  .qs-modal-topic-btn i { font-size: 16px; color: #10B981; }
+  .qs-modal-topic-btn.is-selected {
+    border-color: #10B981;
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+  }
+  body.dark .qs-modal-topic-btn.is-selected {
+    background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
+  }
+
+  .qs-modal-footer {
+    padding: 18px 26px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    display: flex;
+    gap: 10px;
+  }
+  body.dark .qs-modal-footer { background: #0f172a; border-color: #334155; }
+  .qs-modal-footer button { flex: 1; }
+
+  /* ===== FULLSCREEN QUIZ OVERLAY ===== */
+  #quizFullscreen {
+    --qf-primary: #6366F1;
+    --qf-primary-light: #EEF2FF;
+    --qf-green: #10B981;
+    --qf-red: #EF4444;
+    --qf-card: #fff;
+    --qf-text: #0f172a;
+    --qf-text-secondary: #64748b;
+    --qf-border: #E2E8F0;
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  }
+  body.dark #quizFullscreen {
+    --qf-card: #1e293b;
+    --qf-text: #f1f5f9;
+    --qf-text-secondary: #94a3b8;
+    --qf-border: #334155;
+    background: #0f172a !important;
+  }
+
+  .qf-header {
+    position: sticky; top: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--qf-card);
+    border-bottom: 1px solid var(--qf-border);
+    z-index: 10;
+  }
+  body.dark .qf-header { background: #1e293b; }
+  .qf-header-left { display: flex; align-items: center; gap: 18px; flex: 1; }
+  .qf-skill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px; border-radius: 99px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    background: var(--qf-primary-light); color: var(--qf-primary);
+  }
+  body.dark .qf-skill-tag { background: rgba(99,102,241,0.15); color: #A5B4FC; }
+  .qf-progress-wrap { display: flex; align-items: center; gap: 12px; flex: 1; }
+  .qf-progress-bar { flex: 1; height: 6px; background: var(--qf-border); border-radius: 99px; }
+  body.dark .qf-progress-bar { background: #334155; }
+  .qf-progress-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 99px; transition: width .4s ease; width: 0; }
+  .qf-progress-text { font-size: 12px; font-weight: 700; color: var(--qf-text-secondary); min-width: 60px; text-align: right; }
+  .qf-close-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: transparent; color: var(--qf-text-secondary); font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .2s ease;
+  }
+  .qf-close-btn:hover { background: rgba(239,68,68,0.1); color: var(--qf-red); }
+
+  .qf-body { max-width: 700px; margin: 0 auto; padding: 32px 24px 100px; }
+  .qf-question-card {
+    background: var(--qf-card);
+    border-radius: 22px;
+    padding: 40px 36px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  body.dark .qf-question-card { box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+  .qf-emoji { font-size: 80px; margin-bottom: 12px; display: inline-block; animation: float 3s ease-in-out infinite; }
+  .qf-word-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 4px; }
+  .qf-word { font-size: 32px; font-weight: 800; color: var(--qf-text); margin: 0; }
+  body.dark .qf-word { color: #f1f5f9; }
+  .qf-speak-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--qf-border);
+    background: var(--qf-card); color: var(--qf-text-secondary); font-size: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .2s ease;
+  }
+  .qf-speak-btn:hover { border-color: var(--qf-primary); color: var(--qf-primary); transform: scale(1.1); }
+  .qf-pos {
+    display: inline-block;
+    padding: 3px 12px; border-radius: 99px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    background: #F1F5F9; color: #475569; margin-bottom: 12px;
+  }
+  body.dark .qf-pos { background: #334155; color: #cbd5e1; }
+  .qf-prompt { font-size: 15px; font-weight: 600; color: var(--qf-text-secondary); margin-bottom: 20px; }
+
+  .qf-pane { margin-top: 20px; }
+  .qf-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qf-option-btn {
+    padding: 16px 18px; border: 2px solid var(--qf-border); border-radius: 14px;
+    background: var(--qf-card); color: var(--qf-text);
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all .2s ease; text-align: left;
+    display: flex; align-items: center; gap: 12px;
+  }
+  body.dark .qf-option-btn { background: #0f172a; }
+  .qf-option-btn .opt-label {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #F1F5F9; color: #475569;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  body.dark .qf-option-btn .opt-label { background: #334155; color: #cbd5e1; }
+  .qf-option-btn:hover:not(:disabled) { border-color: #8B5CF6; transform: translateY(-2px); }
+  .qf-option-btn.selected { border-color: var(--qf-primary); background: var(--qf-primary-light); box-shadow: 0 6px 18px rgba(99,102,241,0.2); }
+  body.dark .qf-option-btn.selected { background: rgba(99,102,241,0.15); }
+  .qf-option-btn.correct { border-color: var(--qf-green); background: #ECFDF5; color: #065F46; }
+  body.dark .qf-option-btn.correct { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+  .qf-option-btn.wrong { border-color: var(--qf-red); background: #FEF2F2; color: #991B1B; }
+  body.dark .qf-option-btn.wrong { background: rgba(239,68,68,0.15); color: #FCA5A5; }
+  .qf-option-btn:disabled { cursor: not-allowed; opacity: .85; }
+  .qf-option-btn .opt-icon { margin-left: auto; font-size: 20px; }
+
+  /* Speaking */
+  .qf-speaking-area {
+    display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px;
+    background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%);
+    border-radius: 18px;
+  }
+  body.dark .qf-speaking-area { background: linear-gradient(135deg, #422006 0%, #431407 100%); }
+  .qf-record-btn {
+    width: 90px; height: 90px; border-radius: 50%; border: 4px solid #F59E0B;
+    background: #fff; color: #B45309; font-size: 40px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .25s ease;
+  }
+  .qf-record-btn:hover { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(245,158,11,0.2); }
+  .qf-record-btn.recording { border-color: var(--qf-red); color: var(--qf-red); animation: qf-pulse-ring 1.2s ease-in-out infinite; }
+  .qf-speaking-status { font-size: 13px; font-weight: 600; color: #92400E; }
+  .qf-speaking-recognized {
+    padding: 12px 20px; border-radius: 12px; background: #fff; color: #0f172a;
+    font-size: 15px; font-weight: 600; min-height: 44px; min-width: 200px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.dark .qf-speaking-recognized { background: #0f172a; color: #e2e8f0; }
+
+  /* Writing */
+  .qf-writing-input {
+    width: 100%; padding: 14px 18px; border: 2px solid var(--qf-border); border-radius: 14px;
+    font-size: 16px; font-weight: 600; font-family: inherit;
+    background: #F8FAFC; color: var(--qf-text); outline: none;
+    transition: all .2s ease; text-align: center;
+  }
+  body.dark .qf-writing-input { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+  .qf-writing-input:focus { border-color: var(--qf-primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+  .qf-writing-hint { font-size: 12px; color: var(--qf-text-secondary); margin-top: 6px; }
+  .qf-feedback-line {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px; border-radius: 12px; margin-top: 20px;
+    font-size: 14px; font-weight: 700;
+  }
+  .qf-feedback-line.is-correct { background: #ECFDF5; color: #065F46; }
+  body.dark .qf-feedback-line.is-correct { background: rgba(16,185,129,0.1); color: #6EE7B7; }
+  .qf-feedback-line.is-wrong { background: #FEF2F2; color: #991B1B; }
+  body.dark .qf-feedback-line.is-wrong { background: rgba(239,68,68,0.1); color: #FCA5A5; }
+  .qf-feedback-line i { font-size: 20px; }
+
+  /* Actions */
+  .qf-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .qf-btn {
+    padding: 14px 24px; border-radius: 14px; font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer; transition: all .2s ease;
+    display: flex; align-items: center; gap: 8px; border: none;
+  }
+  .qf-btn:disabled { cursor: not-allowed; opacity: .4; }
+  .qf-btn-ghost { background: var(--qf-card); border: 2px solid var(--qf-border); color: var(--qf-text-secondary); }
+  body.dark .qf-btn-ghost { border-color: #334155; }
+  .qf-btn-ghost:hover:not(:disabled) { border-color: var(--qf-primary); color: var(--qf-primary); }
+  .qf-btn-submit { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #fff; box-shadow: 0 8px 22px rgba(16,185,129,0.35); flex: 1; }
+  .qf-btn-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(16,185,129,0.45); }
+  .qf-btn-next { background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%); color: #fff; box-shadow: 0 8px 22px rgba(59,130,246,0.35); flex: 1; }
+  .qf-btn-next:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(59,130,246,0.45); }
+  .qf-btn-coral { background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%); color: #fff; box-shadow: 0 8px 22px rgba(244,63,94,0.35); }
+  .qf-btn-coral:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(244,63,94,0.45); }
+
+  /* Results */
+  .qf-results-card {
+    max-width: 600px; margin: 0 auto; padding: 40px 36px;
+    background: var(--qf-card); border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18); text-align: center;
+  }
+  body.dark .qf-results-card { box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+  .qf-results-emoji { font-size: 90px; margin-bottom: 16px; display: inline-block; animation: float 3s ease-in-out infinite; }
+  .qf-results-card h2 { font-size: 32px; font-weight: 800; margin: 0 0 8px; color: var(--qf-text); }
+  .qf-results-sub { color: var(--qf-text-secondary); font-size: 16px; margin: 0 0 28px; }
+  .qf-score-circle {
+    width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 32px;
+    background: conic-gradient(var(--qf-green) var(--p,0), #E2E8F0 var(--p,0));
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  body.dark .qf-score-circle { background: conic-gradient(var(--qf-green) var(--p,0), #334155 var(--p,0)); }
+  .qf-score-inner {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--qf-card); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .qf-score-pct { font-size: 44px; font-weight: 800; color: var(--qf-text); line-height: 1; }
+  .qf-score-fraction { font-size: 14px; color: var(--qf-text-secondary); margin-top: 4px; }
+  .qf-results-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .qf-result-stat { padding: 16px; border-radius: 16px; }
+  .qf-result-stat.correct { background: #ECFDF5; }
+  body.dark .qf-result-stat.correct { background: rgba(16,185,129,0.1); }
+  .qf-result-stat.wrong { background: #FEF2F2; }
+  body.dark .qf-result-stat.wrong { background: rgba(239,68,68,0.1); }
+  .qf-result-stat.skipped { background: #F8FAFC; }
+  body.dark .qf-result-stat.skipped { background: rgba(148,163,184,0.1); }
+  .qf-stat-num { font-size: 28px; font-weight: 800; color: var(--qf-text); }
+  .qf-stat-label { font-size: 12px; font-weight: 600; color: var(--qf-text-secondary); margin-top: 2px; }
+  .qf-results-list h4 { font-size: 14px; font-weight: 700; color: var(--qf-text); margin: 0 0 12px; text-align: left; }
+  .qf-result-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; margin-bottom: 6px;
+    background: #F8FAFC; border: 1px solid var(--qf-border);
+  }
+  body.dark .qf-result-row { background: #0f172a; }
+  .qf-result-row.is-correct { border-left: 4px solid var(--qf-green); }
+  .qf-result-row.is-wrong { border-left: 4px solid var(--qf-red); }
+  .qf-result-row.is-skipped { border-left: 4px solid #94A3B8; }
+  .qf-row-icon { font-size: 20px; flex-shrink: 0; }
+  .qf-result-row.is-correct .qf-row-icon { color: var(--qf-green); }
+  .qf-result-row.is-wrong .qf-row-icon { color: var(--qf-red); }
+  .qf-result-row.is-skipped .qf-row-icon { color: #94a3b8; }
+  .qf-row-english { font-size: 14px; font-weight: 700; color: var(--qf-text); min-width: 80px; }
+  .qf-row-answer { font-size: 12px; color: var(--qf-text-secondary); font-style: italic; }
+  .qf-row-badge { margin-left: auto; padding: 2px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+  .qf-row-badge.is-correct { background: #ECFDF5; color: #065F46; }
+  .qf-row-badge.is-wrong { background: #FEF2F2; color: #991B1B; }
+  .qf-row-badge.is-skipped { background: #F1F5F9; color: #475569; }
+  .qf-results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .qf-results-actions .qf-btn { min-width: 180px; }
+
+  @keyframes qf-pulse-ring { 0%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)} 50%{box-shadow:0 0 0 16px rgba(239,68,68,0)} 100%{box-shadow:0 0 0 0 rgba(239,68,68,0)} }
+
+  @media (max-width: 639px) {
+    .qf-body { padding: 20px 14px 80px; }
+    .qf-question-card { padding: 24px 18px; }
+    .qf-word { font-size: 24px; }
+    .qf-emoji { font-size: 60px; }
+    .qf-options-grid { grid-template-columns: 1fr; }
+    .qf-results-breakdown { grid-template-columns: 1fr; }
+    .qf-score-circle { width: 150px; height: 150px; }
+    .qf-score-inner { width: 120px; height: 120px; }
+    .qf-score-pct { font-size: 34px; }
+    .qf-results-actions .qf-btn { width: 100%; }
+  }
+
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen topics-page">
+
+<!-- Fullscreen Quiz Overlay -->
+<div id="quizFullscreen" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--bg,#f8fafc);overflow-y:auto;">
+  <div class="qf-header">
+    <div class="qf-header-left">
+      <span class="qf-skill-tag" id="qfSkillTag">LISTENING</span>
+      <div class="qf-progress-wrap">
+        <div class="qf-progress-bar"><div class="qf-progress-fill" id="qfProgressFill"></div></div>
+        <span class="qf-progress-text" id="qfProgressText">0 / 0</span>
+      </div>
+    </div>
+    <button class="qf-close-btn" id="qfCloseBtn" title="Thoát"><i class="ph ph-x"></i></button>
+  </div>
+
+  <div class="qf-body">
+    <!-- Question area -->
+    <div id="qfQuestionArea">
+      <div class="qf-question-card">
+        <div class="qf-emoji" id="qfEmoji">🍎</div>
+        <div class="qf-word-row">
+          <h2 class="qf-word" id="qfWord">Apple</h2>
+          <button class="qf-speak-btn" id="qfSpeakBtn"><i class="ph ph-speaker-high"></i></button>
+        </div>
+        <div class="qf-pos" id="qfPos">noun</div>
+        <div class="qf-prompt" id="qfPrompt">Chọn nghĩa đúng:</div>
+
+        <!-- Listening pane -->
+        <div class="qf-pane" id="qfPaneListening">
+          <div class="qf-options-grid" id="qfOptionsGrid"></div>
+        </div>
+
+        <!-- Speaking pane -->
+        <div class="qf-pane" id="qfPaneSpeaking" style="display:none">
+          <div class="qf-speaking-area">
+            <button class="qf-record-btn" id="qfRecordBtn"><i class="ph ph-microphone"></i></button>
+            <div class="qf-speaking-status" id="qfSpeakingStatus">Nhấn micro để nói</div>
+            <div class="qf-speaking-recognized" id="qfSpeakingRecognized"></div>
+          </div>
+        </div>
+
+        <!-- Writing pane -->
+        <div class="qf-pane" id="qfPaneWriting" style="display:none">
+          <input class="qf-writing-input" id="qfWritingInput" type="text" placeholder="Gõ nghĩa tiếng Việt..." autocomplete="off">
+          <div class="qf-writing-hint">Nhấn Enter để gửi</div>
+        </div>
+
+        <div class="qf-feedback-line" id="qfFeedbackLine" style="display:none">
+          <i class="ph ph-check-circle"></i>
+          <span id="qfFeedbackText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="qf-actions">
+      <button class="qf-btn qf-btn-ghost" id="qfBackBtn"><i class="ph ph-arrow-left"></i> Thoát</button>
+      <button class="qf-btn qf-btn-submit" id="qfSubmitBtn" disabled>Kiểm tra</button>
+      <button class="qf-btn qf-btn-next" id="qfNextBtn" disabled>Tiếp theo <i class="ph ph-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Results screen -->
+  <div id="qfResults" style="display:none">
+    <div class="qf-results-card">
+      <div class="qf-results-emoji" id="qfResultsEmoji">🎉</div>
+      <h2>Hoàn thành!</h2>
+      <p class="qf-results-sub" id="qfResultsSub">Tuyệt vời!</p>
+
+      <div class="qf-score-circle" id="qfScoreCircle">
+        <div class="qf-score-inner">
+          <div class="qf-score-pct" id="qfScorePct">0%</div>
+          <div class="qf-score-fraction" id="qfScoreFraction">0/0</div>
+        </div>
+      </div>
+
+      <div class="qf-results-breakdown">
+        <div class="qf-result-stat correct">
+          <div class="qf-stat-num" id="qfStatCorrect">0</div>
+          <div class="qf-stat-label">Đúng</div>
+        </div>
+        <div class="qf-result-stat wrong">
+          <div class="qf-stat-num" id="qfStatWrong">0</div>
+          <div class="qf-stat-label">Sai</div>
+        </div>
+        <div class="qf-result-stat skipped">
+          <div class="qf-stat-num" id="qfStatSkipped">0</div>
+          <div class="qf-stat-label">Bỏ qua</div>
+        </div>
+      </div>
+
+      <div class="qf-results-list" id="qfResultsList">
+        <h4>Chi tiết từng câu</h4>
+        <div id="qfResultsListBody"></div>
+      </div>
+
+      <div class="qf-results-actions">
+        <button class="qf-btn qf-btn-ghost" id="qfChangeSettingsBtn"><i class="ph ph-gear"></i> Đổi cấu hình</button>
+        <button class="qf-btn qf-btn-coral" id="qfRetakeBtn"><i class="ph ph-arrow-counter-clockwise"></i> Làm lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <!-- Shared header -->
 <div data-include="header"></div>
@@ -435,6 +961,9 @@
       <button class="btn-primary h-12 rounded-3xl px-5 text-sm font-semibold" onclick="openCreateTopicModal()">
         <i class="ph ph-plus text-xs"></i> Tạo chủ đề mới
       </button>
+      <button class="h-12 rounded-3xl px-5 text-sm font-semibold border border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-white dark:bg-transparent hover:bg-emerald-50 dark:hover:bg-emerald-950/20 transition-colors" onclick="openQuizSettingsModal()">
+        <i class="ph ph-pencil-line text-xs"></i> Kiểm tra
+      </button>
     </div>
   </section>
 
@@ -454,6 +983,76 @@
   <!-- Topics Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="topicsGrid"></div>
 </main>
+
+<!-- Quiz Settings Modal -->
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="quizSettingsModal" onclick="if(event.target===this)closeQuizSettingsModal()">
+  <div class="qs-modal-card">
+    <div class="qs-modal-header">
+      <h3><i class="ph ph-pencil-line"></i> Kiểm tra từ vựng</h3>
+      <button class="qs-modal-close" onclick="closeQuizSettingsModal()" aria-label="Đóng"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="qs-modal-body">
+      <form id="qsForm" novalidate>
+        <!-- Skills -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-headset"></i>
+            <span>Kỹ năng</span>
+          </label>
+          <div class="qs-skill-check-group" id="qsSkills">
+            <label class="qs-skill-check is-checked" data-skill="listening">
+              <input type="checkbox" value="listening" checked>
+              <i class="ph ph-ear"></i>
+              <span>Nghe</span>
+            </label>
+            <label class="qs-skill-check" data-skill="speaking">
+              <input type="checkbox" value="speaking">
+              <i class="ph ph-microphone"></i>
+              <span>Nói</span>
+            </label>
+            <label class="qs-skill-check" data-skill="writing">
+              <input type="checkbox" value="writing">
+              <i class="ph ph-pencil-line"></i>
+              <span>Viết</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Word count -->
+        <div class="qs-field-group">
+          <label class="qs-field-label" for="qsWordCount">
+            <i class="ph ph-list-numbers"></i>
+            <span>Số lượng từ</span>
+          </label>
+          <select class="qs-form-select" id="qsWordCount" name="wordCount">
+            <option value="10">10 từ</option>
+            <option value="20" selected>20 từ</option>
+            <option value="50">50 từ</option>
+          </select>
+        </div>
+
+        <!-- Topics -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-book-open"></i>
+            <span>Chọn chủ đề</span>
+          </label>
+          <div class="qs-modal-topic-grid" id="qsTopicGrid"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="qs-modal-footer">
+      <button type="button" class="h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer" onclick="closeQuizSettingsModal()">
+        <i class="ph ph-x-circle"></i> Đóng
+      </button>
+      <button type="button" class="h-11 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all cursor-pointer" id="qsStartBtn" onclick="startQuizFromTopics()">
+        <i class="ph ph-play"></i> Bắt đầu kiểm tra
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- Create/Edit Topic Modal -->
 <div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
@@ -657,6 +1256,8 @@
       document.documentElement.classList.add('dark');
       document.getElementById('darkToggle').innerHTML = '<i class="ph ph-sun text-lg"></i>';
     }
+
+    renderQSTopics();
   })();
 
   function updateStats(){
@@ -966,6 +1567,439 @@
       setTimeout(()=>{closeJsonModal();renderTopics();},1500);
     }catch(e){res.innerHTML=`<div class="text-red-500 font-semibold text-sm flex items-center gap-1.5"><i class="ph ph-x-circle"></i> Lỗi máy chủ: ${e.message}</div>`;}
   }
+
+  // ===== QUIZ SETTINGS MODAL =====
+  function renderQSTopics() {
+    const grid = document.getElementById('qsTopicGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (VM.topics || []).forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'qs-modal-topic-btn is-selected';
+      btn.dataset.topicId = t.id;
+      btn.innerHTML = `<i class="${t.icon || 'ph ph-book-open'}"></i> ${t.name}`;
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('is-selected');
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function openQuizSettingsModal() {
+    const sel = document.getElementById('qsWordCount');
+    if (sel) sel.value = '20';
+    document.querySelectorAll('.qs-skill-check').forEach(el => {
+      const cb = el.querySelector('input');
+      if (cb) { cb.checked = el.dataset.skill === 'listening'; }
+      el.classList.toggle('is-checked', cb && cb.checked);
+    });
+    document.getElementById('quizSettingsModal').style.display = 'flex';
+    document.querySelectorAll('.qs-modal-topic-btn').forEach(b => b.classList.add('is-selected'));
+    setTimeout(() => document.getElementById('qsStartBtn')?.focus(), 50);
+  }
+
+  document.getElementById('qsSkills')?.addEventListener('click', (e) => {
+    const label = e.target.closest('.qs-skill-check');
+    if (!label) return;
+    const cb = label.querySelector('input');
+    if (!cb) return;
+    const wasChecked = cb.checked;
+    cb.checked = !wasChecked;
+    label.classList.toggle('is-checked', !wasChecked);
+  });
+
+  function closeQuizSettingsModal() {
+    document.getElementById('quizSettingsModal').style.display = 'none';
+  }
+
+  function startQuizFromTopics() {
+    const skills = [];
+    document.querySelectorAll('.qs-skill-check').forEach(el => {
+      const cb = el.querySelector('input');
+      if (cb && cb.checked) skills.push(cb.value);
+    });
+    if (!skills.length) {
+      showToast('Vui lòng chọn ít nhất một kỹ năng!', 'error');
+      return;
+    }
+
+    const wordCount = parseInt(document.getElementById('qsWordCount')?.value || '20', 10);
+
+    closeQuizSettingsModal();
+    document.body.style.overflow = 'hidden';
+    document.getElementById('quizFullscreen').style.display = 'block';
+    
+    initQuiz({ skills, wordCount });
+  }
+
+  // ===== QUIZ LOGIC =====
+  const VOCABULARY = (() => {
+    const w = (id, en, vi, emoji, pos, diff, pool) => ({ id, english: en, vietnamese: vi, emoji, pos, difficulty: diff, distractorPool: pool });
+    return [
+      // EASY (20)
+      w(1,'Apple','Quả táo','🍎','noun','easy',['food']), w(2,'Cat','Con mèo','🐱','noun','easy',['animal']),
+      w(3,'Dog','Con chó','🐶','noun','easy',['animal']), w(4,'Book','Quyển sách','📚','noun','easy',['object']),
+      w(5,'Water','Nước','💧','noun','easy',['food']), w(6,'Sun','Mặt trời','☀️','noun','easy',['nature']),
+      w(7,'Moon','Mặt trăng','🌙','noun','easy',['nature']), w(8,'House','Ngôi nhà','🏠','noun','easy',['object']),
+      w(9,'Car','Xe hơi','🚗','noun','easy',['object']), w(10,'Tree','Cái cây','🌳','noun','easy',['nature']),
+      w(11,'Fish','Con cá','🐟','noun','easy',['animal']), w(12,'Bird','Con chim','🐦','noun','easy',['animal']),
+      w(13,'Flower','Bông hoa','🌸','noun','easy',['nature']), w(14,'Star','Ngôi sao','⭐','noun','easy',['nature']),
+      w(15,'Bread','Bánh mì','🍞','noun','easy',['food']), w(16,'Milk','Sữa','🥛','noun','easy',['food']),
+      w(17,'Eye','Con mắt','👁️','noun','easy',['body']), w(18,'Hand','Bàn tay','✋','noun','easy',['body']),
+      w(19,'Happy','Vui vẻ','😊','adjective','easy',['emotion']), w(20,'Run','Chạy','🏃','verb','easy',['action']),
+      // MEDIUM (20)
+      w(21,'Elephant','Con voi','🐘','noun','medium',['animal']), w(22,'Mountain','Ngọn núi','⛰️','noun','medium',['nature']),
+      w(23,'Computer','Máy tính','💻','noun','medium',['tech']), w(24,'Rainbow','Cầu vồng','🌈','noun','medium',['nature']),
+      w(25,'Butterfly','Con bướm','🦋','noun','medium',['animal']), w(26,'Diamond','Kim cương','💎','noun','medium',['object']),
+      w(27,'Library','Thư viện','📚','noun','medium',['place']), w(28,'Adventure','Cuộc phiêu lưu','🗺️','noun','medium',['action']),
+      w(29,'Delicious','Ngon','😋','adjective','medium',['emotion']), w(30,'Brave','Dũng cảm','🦁','adjective','medium',['emotion']),
+      w(31,'Whisper','Thì thầm','🤫','verb','medium',['action']), w(32,'Explore','Khám phá','🔍','verb','medium',['action']),
+      w(33,'Mysterious','Bí ẩn','🔮','adjective','medium',['emotion']), w(34,'Fragile','Mỏng manh','🫧','adjective','medium',['emotion']),
+      w(35,'Biscuit','Bánh quy','🍪','noun','medium',['food']), w(36,'Umbrella','Ô dù','☂️','noun','medium',['object']),
+      w(37,'Pancake','Bánh kếp','🥞','noun','medium',['food']), w(38,'Volcano','Núi lửa','🌋','noun','medium',['nature']),
+      w(39,'Treasure','Kho báu','💎','noun','medium',['object']), w(40,'Festival','Lễ hội','🎉','noun','medium',['event']),
+      // HARD (15)
+      w(41,'Catastrophe','Thảm họa','💥','noun','hard',['event']), w(42,'Serendipity','Sự tình cờ may mắn','🍀','noun','hard',['emotion']),
+      w(43,'Ubiquitous','Phổ biến khắp nơi','🌍','adjective','hard',['emotion']), w(44,'Ephemeral','Phù du, chóng tàn','🕊️','adjective','hard',['emotion']),
+      w(45,'Eloquent','Hùng biện','🎙️','adjective','hard',['emotion']), w(46,'Resilient','Kiên cường','💪','adjective','hard',['emotion']),
+      w(47,'Effervescent','Sủi bọt, sôi nổi','🥤','adjective','hard',['emotion']), w(48,'Enigma','Điều bí ẩn','❓','noun','hard',['object']),
+      w(49,'Petrichor','Mùi đất sau mưa','🌧️','noun','hard',['nature']), w(50,'Solitude','Sự cô đơn','🌙','noun','hard',['emotion']),
+      w(51,'Resplendent','Lộng lẫy','✨','adjective','hard',['emotion']), w(52,'Ineffable','Không thể diễn tả','😶','adjective','hard',['emotion']),
+      w(53,'Melancholy','U sầu','🌧️','noun','hard',['emotion']), w(54,'Luminous','Phát sáng','💡','adjective','hard',['emotion']),
+      w(55,'Cacophony','Âm thanh hỗn loạn','📢','noun','hard',['event']),
+    ];
+  })();
+
+  const qfState = { questions: [], currentIndex: 0, answers: [], settings: null, currentListeningAnswer: null };
+  let qfRecognition = null, qfIsRecording = false;
+
+  function qf(id) { return document.getElementById(id); }
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  function generateListeningOptions(vocab) {
+    const pool = [...new Set(VOCABULARY.filter(v => v.distractorPool.some(p => vocab.distractorPool.includes(p)) && v.id !== vocab.id).map(v => v.vietnamese))];
+    const distractors = shuffleArray(pool).slice(0, 3);
+    return shuffleArray([vocab.vietnamese, ...distractors]);
+  }
+
+  function buildQuestions(settings) {
+    const { skills, wordCount } = settings;
+    const pool = [...VOCABULARY];
+    const total = Math.min(wordCount, pool.length);
+    const picked = shuffleArray(pool).slice(0, total);
+    return picked.map((vocab, i) => ({
+      vocab,
+      skill: skills[i % skills.length],
+      listeningOptions: generateListeningOptions(vocab),
+    }));
+  }
+
+  function speakWord(text) {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function initQuiz(settings) {
+    qfState.settings = settings;
+    qfState.questions = buildQuestions(settings);
+    qfState.currentIndex = 0;
+    qfState.answers = [];
+    qfState.currentListeningAnswer = null;
+
+    qf('qfResults').style.display = 'none';
+    qf('qfQuestionArea').style.display = 'block';
+    qf('qfBackBtn').style.display = '';
+    qf('qfSubmitBtn').style.display = '';
+    qf('qfNextBtn').style.display = '';
+
+    loadQuestion();
+  }
+
+  function updateProgress() {
+    const total = qfState.questions.length;
+    const current = qfState.currentIndex + 1;
+    const pct = total > 0 ? (qfState.answers.length / total) * 100 : 0;
+    const fill = qf('qfProgressFill');
+    if (fill) fill.style.width = Math.min(pct, 100) + '%';
+    const txt = qf('qfProgressText');
+    if (txt) txt.textContent = `${Math.min(qfState.answers.length + 1, total)} / ${total}`;
+  }
+
+  function loadQuestion() {
+    const q = qfState.questions[qfState.currentIndex];
+    if (!q) return;
+    const v = q.vocab;
+
+    const skillLabel = { listening: 'NGHE', speaking: 'NÓI', writing: 'VIẾT' };
+    const skillTag = qf('qfSkillTag');
+    if (skillTag) skillTag.textContent = skillLabel[q.skill] || 'LISTENING';
+
+    const emoji = qf('qfEmoji');
+    if (emoji) emoji.textContent = v.emoji;
+
+    const wordEl = qf('qfWord');
+    if (wordEl) wordEl.textContent = v.english;
+
+    const posEl = qf('qfPos');
+    if (posEl) posEl.textContent = v.pos;
+
+    const prompt = qf('qfPrompt');
+    if (prompt) {
+      const prompts = { listening: 'Chọn nghĩa đúng:', speaking: 'Đọc to từ này:', writing: 'Gõ nghĩa tiếng Việt:' };
+      prompt.textContent = prompts[q.skill] || '';
+    }
+
+    qf('qfPaneListening').style.display = q.skill === 'listening' ? 'block' : 'none';
+    qf('qfPaneSpeaking').style.display = q.skill === 'speaking' ? 'block' : 'none';
+    qf('qfPaneWriting').style.display = q.skill === 'writing' ? 'block' : 'none';
+
+    if (q.skill === 'listening') renderListeningOptions(q);
+    if (q.skill === 'speaking') resetSpeakingUI();
+    if (q.skill === 'writing') resetWritingUI();
+
+    const fb = qf('qfFeedbackLine');
+    if (fb) fb.style.display = 'none';
+
+    qf('qfSubmitBtn').disabled = q.skill === 'listening';
+    qf('qfNextBtn').disabled = true;
+    qfState.currentListeningAnswer = null;
+
+    // Speech button
+    const speakBtn = qf('qfSpeakBtn');
+    if (speakBtn) {
+      speakBtn.onclick = () => speakWord(v.english);
+    }
+
+    updateProgress();
+  }
+
+  function renderListeningOptions(q) {
+    const grid = qf('qfOptionsGrid');
+    if (!grid) return;
+    const labels = ['A', 'B', 'C', 'D'];
+    grid.innerHTML = q.listeningOptions.map((opt, i) => `
+      <button class="qf-option-btn" data-value="${opt}" ${qfState.answers.length > qfState.currentIndex ? 'disabled' : ''}>
+        <span class="opt-label">${labels[i]}</span>
+        <span>${opt}</span>
+        <span class="opt-icon"></span>
+      </button>
+    `).join('');
+    grid.querySelectorAll('.qf-option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (qfState.answers.length > qfState.currentIndex) return;
+        grid.querySelectorAll('.qf-option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        qfState.currentListeningAnswer = btn.dataset.value;
+        qf('qfSubmitBtn').disabled = false;
+      });
+    });
+  }
+
+  function resetSpeakingUI() {
+    const status = qf('qfSpeakingStatus');
+    if (status) status.textContent = 'Nhấn micro để nói';
+    const recog = qf('qfSpeakingRecognized');
+    if (recog) recog.textContent = '';
+    qf('qfRecordBtn')?.classList.remove('recording');
+    if (qfRecognition) { try { qfRecognition.abort(); } catch(e) {} }
+    qfIsRecording = false;
+  }
+
+  function resetWritingUI() {
+    const input = qf('qfWritingInput');
+    if (input) { input.value = ''; input.disabled = false; input.focus(); }
+  }
+
+  function submitAnswer() {
+    if (qfState.answers.length > qfState.currentIndex) return;
+    const q = qfState.questions[qfState.currentIndex];
+    if (!q) return;
+    const v = q.vocab;
+    let userAnswer = '', correct = false;
+
+    if (q.skill === 'listening') {
+      userAnswer = qfState.currentListeningAnswer || '';
+      correct = userAnswer === v.vietnamese;
+      const btns = qf('qfOptionsGrid')?.querySelectorAll('.qf-option-btn');
+      if (btns) btns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.value === v.vietnamese) b.classList.add('correct');
+        else if (b.dataset.value === userAnswer && !correct) b.classList.add('wrong');
+        const icon = b.querySelector('.opt-icon');
+        if (icon) icon.textContent = b.dataset.value === v.vietnamese ? '✓' : (b.dataset.value === userAnswer && !correct ? '✗' : '');
+      });
+    } else if (q.skill === 'speaking') {
+      userAnswer = qf('qfSpeakingRecognized')?.textContent || '';
+      const norm = s => s.toLowerCase().replace(/[^a-z\s]/g, '').trim();
+      correct = norm(userAnswer).includes(norm(v.english)) || norm(v.english).includes(norm(userAnswer));
+    } else if (q.skill === 'writing') {
+      userAnswer = qf('qfWritingInput')?.value || '';
+      const norm = s => s.toLowerCase().replace(/[\u0300-\u036f]/g, '').normalize('NFD').replace(/[^a-z0-9\s]/g, '').trim();
+      correct = norm(userAnswer) === norm(v.vietnamese);
+      qf('qfWritingInput').disabled = true;
+    }
+
+    qfState.answers.push({ vocabId: v.id, english: v.english, vietnamese: v.vietnamese, emoji: v.emoji, skill: q.skill, userAnswer, correct, skipped: false });
+    qf('qfSubmitBtn').disabled = true;
+    qf('qfNextBtn').disabled = false;
+
+    const fb = qf('qfFeedbackLine');
+    if (fb) {
+      fb.style.display = 'flex';
+      fb.className = 'qf-feedback-line ' + (correct ? 'is-correct' : 'is-wrong');
+      const icon = fb.querySelector('i');
+      if (icon) icon.className = 'ph ph-' + (correct ? 'check-circle' : 'x-circle');
+      const txt = fb.querySelector('span');
+      if (txt) txt.textContent = correct ? 'Chính xác!' : `Sai! Đáp án: ${v.vietnamese}`;
+    }
+  }
+
+  function nextQuestion() {
+    qfState.currentIndex++;
+    if (qfState.currentIndex >= qfState.questions.length) {
+      showResultsScreen();
+      return;
+    }
+    loadQuestion();
+  }
+
+  function showResultsScreen() {
+    qf('qfQuestionArea').style.display = 'none';
+    qf('qfResults').style.display = 'block';
+    qf('qfBackBtn').style.display = 'none';
+    qf('qfSubmitBtn').style.display = 'none';
+    qf('qfNextBtn').style.display = 'none';
+
+    const total = qfState.questions.length;
+    const correct = qfState.answers.filter(a => a.correct && !a.skipped).length;
+    const wrong = qfState.answers.filter(a => !a.correct && !a.skipped).length;
+    const skipped = qfState.answers.filter(a => a.skipped).length + (total - qfState.answers.length);
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    // Fill unanswered as skipped
+    for (let i = qfState.answers.length; i < total; i++) {
+      const q = qfState.questions[i];
+      qfState.answers.push({ vocabId: q.vocab.id, english: q.vocab.english, vietnamese: q.vocab.vietnamese, emoji: q.vocab.emoji, skill: q.skill, userAnswer: '', correct: false, skipped: true });
+    }
+
+    const progressFill = qf('qfProgressFill');
+    if (progressFill) progressFill.style.width = '100%';
+
+    const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪';
+    qf('qfResultsEmoji').textContent = emoji;
+    qf('qfResultsSub').textContent = pct >= 80 ? 'Tuyệt vời!' : pct >= 50 ? 'Cố gắng thêm!' : 'Hãy ôn tập lại!';
+    qf('qfScorePct').textContent = pct + '%';
+    qf('qfScoreFraction').textContent = `${correct}/${total}`;
+    const circle = qf('qfScoreCircle');
+    if (circle) circle.style.setProperty('--p', pct + '%');
+    qf('qfStatCorrect').textContent = correct;
+    qf('qfStatWrong').textContent = wrong;
+    qf('qfStatSkipped').textContent = skipped;
+
+    const listBody = qf('qfResultsListBody');
+    if (listBody) {
+      const badges = { correct: 'Đúng', wrong: 'Sai', skipped: 'Bỏ qua' };
+      listBody.innerHTML = qfState.answers.map(a => {
+        const cls = a.skipped ? 'is-skipped' : (a.correct ? 'is-correct' : 'is-wrong');
+        const iconName = a.skipped ? 'minus-circle' : (a.correct ? 'check-circle' : 'x-circle');
+        return `<div class="qf-result-row ${cls}">
+          <span class="qf-row-icon"><i class="ph ph-${iconName}"></i></span>
+          <span class="qf-row-english">${a.english}</span>
+          <span class="qf-row-answer">${a.userAnswer || '—'}</span>
+          <span class="qf-row-badge ${cls}">${badges[cls.replace('is-','')] || ''}</span>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  function closeQuiz() {
+    if (qfRecognition) { try { qfRecognition.abort(); } catch(e) {} }
+    qfIsRecording = false;
+    document.getElementById('quizFullscreen').style.display = 'none';
+    document.body.style.overflow = '';
+    window.speechSynthesis?.cancel();
+  }
+
+  function retakeQuiz() {
+    if (qfState.settings) initQuiz(qfState.settings);
+  }
+
+  // Init speech recognition
+  function initRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+    qfRecognition = new SpeechRecognition();
+    qfRecognition.lang = 'en-US';
+    qfRecognition.interimResults = true;
+    qfRecognition.continuous = false;
+    qfRecognition.onresult = (e) => {
+      const t = e.results[e.results.length - 1][0].transcript;
+      qf('qfSpeakingRecognized').textContent = t;
+      if (e.results[0].isFinal) {
+        qfIsRecording = false;
+        qf('qfRecordBtn')?.classList.remove('recording');
+        qf('qfSpeakingStatus').textContent = 'Đã nhận diện!';
+        qf('qfSubmitBtn').disabled = false;
+      } else {
+        qf('qfSpeakingStatus').textContent = 'Đang nghe...';
+      }
+    };
+    qfRecognition.onerror = () => {
+      qfIsRecording = false;
+      qf('qfRecordBtn')?.classList.remove('recording');
+      qf('qfSpeakingStatus').textContent = 'Lỗi! Nhấn micro để thử lại';
+    };
+    qfRecognition.onend = () => {
+      qfIsRecording = false;
+      qf('qfRecordBtn')?.classList.remove('recording');
+    };
+  }
+
+  // Event listeners for quiz
+  initRecognition();
+  qf('qfSpeakBtn')?.addEventListener('click', () => {
+    const q = qfState.questions[qfState.currentIndex];
+    if (q) speakWord(q.vocab.english);
+  });
+  qf('qfSubmitBtn')?.addEventListener('click', submitAnswer);
+  qf('qfNextBtn')?.addEventListener('click', nextQuestion);
+  qf('qfCloseBtn')?.addEventListener('click', closeQuiz);
+  qf('qfBackBtn')?.addEventListener('click', closeQuiz);
+  qf('qfRetakeBtn')?.addEventListener('click', retakeQuiz);
+  qf('qfChangeSettingsBtn')?.addEventListener('click', closeQuiz);
+  qf('qfRecordBtn')?.addEventListener('click', () => {
+    if (!qfRecognition) { initRecognition(); }
+    if (!qfRecognition) { showToast('Trình duyệt không hỗ trợ nhận diện giọng nói', 'error'); return; }
+    if (qfIsRecording) {
+      qfRecognition.stop();
+      qfIsRecording = false;
+      qf('qfRecordBtn')?.classList.remove('recording');
+      qf('qfSpeakingStatus').textContent = 'Đã dừng';
+      return;
+    }
+    try {
+      qfRecognition.start();
+      qfIsRecording = true;
+      qf('qfRecordBtn')?.classList.add('recording');
+      qf('qfSpeakingStatus').textContent = 'Đang nghe...';
+      qf('qfSpeakingRecognized').textContent = '';
+    } catch(e) {
+      showToast('Lỗi micro', 'error');
+    }
+  });
+  qf('qfWritingInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !qf('qfSubmitBtn').disabled) submitAnswer();
+  });
 
   function showToast(msg,type='success'){
     const t=document.createElement('div');

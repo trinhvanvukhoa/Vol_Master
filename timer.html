@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+
+  .digit-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .digit-card {
+    width: 80px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    font-size: 48px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+  }
+
+  .colon {
+    font-size: 40px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin: 0 4px;
+    line-height: 1;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="timer">
+    <div class="digit-group" id="minutes">
+      <div class="digit-card" id="m1">0</div>
+      <div class="digit-card" id="m2">0</div>
+    </div>
+    <span class="colon">:</span>
+    <div class="digit-group" id="seconds">
+      <div class="digit-card" id="s1">0</div>
+      <div class="digit-card" id="s2">0</div>
+    </div>
+  </div>
+</body>
+</html>

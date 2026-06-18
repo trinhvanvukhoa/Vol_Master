@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viết từ - VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  .wq-wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .wq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .wq-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wq-back-btn {
+    flex-shrink: 0;
+    border-radius: 99px;
+    padding: 8px 16px;
+    font-size: .85rem;
+    text-decoration: none;
+  }
+
+  .wq-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wq-card {
+    background: #E2F2FB;
+    border-radius: 28px;
+    padding: 28px 36px 32px;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    min-height: 65vh;
+    transition: background .3s ease, border-color .3s ease;
+  }
+  .wq-card.is-correct { background: #D1FAE5; border-color: #34D399; }
+  .wq-card.is-wrong   { background: #FECACA; border-color: #DC2626; }
+
+  .wq-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .wq-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .wq-timer-wrap { display: flex; align-items: center; }
+  .wq-flip-clock { display: flex; align-items: center; gap: 5px; }
+  .wq-flip-card {
+    width: 48px; height: 58px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 34px; font-weight: 700;
+    color: #0f172a; line-height: 1;
+    transition: background .3s, border-color .3s, color .3s;
+  }
+  .wq-flip-sep {
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: #94a3b8; margin: 0 2px;
+    line-height: 1; padding-top: 6px;
+  }
+  .wq-timer-wrap.warning .wq-flip-card {
+    color: #b45309; border-color: #fcd34d;
+    background: #fffbeb; box-shadow: 0 0 0 1px #fcd34d;
+  }
+  .wq-timer-wrap.danger .wq-flip-card {
+    color: #dc2626; border-color: #fca5a5;
+    background: #fef2f2; box-shadow: 0 0 0 1px #fca5a5;
+  }
+  .wq-timer-wrap.danger .wq-flip-sep { color: #dc2626; }
+  .wq-timer-wrap.danger { animation: wq-pulse 1.2s ease-in-out infinite; }
+  @keyframes wq-pulse { 0%{opacity:1} 50%{opacity:.7} 100%{opacity:1} }
+
+  .wq-progress-wrap { display: flex; align-items: center; gap: 12px; }
+  .wq-progress-bar { width: 160px; height: 8px; background: #cbd5e1; border-radius: 99px; }
+  .wq-progress-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 99px; transition: width .4s ease; width: 0; }
+  .wq-progress-text { font-size: 12px; font-weight: 700; color: #64748b; min-width: 40px; text-align: right; white-space: nowrap; }
+
+
+  #wqQuestionArea {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; width: 100%; gap: 20px;
+    padding: 16px 0 20px;
+  }
+
+  .wq-word-frame {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 24px 24px;
+    background: #fff; border-radius: 18px;
+    border: 1px solid rgba(148,163,184,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    width: 100%; max-width: 480px;
+    transition: background .3s, border-color .3s;
+  }
+  .wq-word-frame-inner {
+    display: grid; grid-template-columns: 90px 1fr; gap: 16px;
+    width: 100%; align-items: start;
+  }
+  .wq-media {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wq-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+  .wq-word-body {
+    display: flex; flex-direction: column; gap: 6px;
+    text-align: left;
+  }
+  .wq-en-word {
+    font-size: 1.8rem; font-weight: 800;
+    color: #0f172a; line-height: 1.2;
+  }
+  .wq-vi-word { font-size: 14px; font-weight: 600; color: #475569; }
+  .wq-type {
+    display: inline-block;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 10px; border-radius: 99px;
+    background: #EEF2FF; color: #6366F1;
+    width: fit-content;
+  }
+  .wq-ipa {
+    font-family: 'Courier New', monospace;
+    font-size: 13px; color: #94a3b8;
+  }
+  .wq-example-box {
+    font-size: 13px; color: #64748b; font-style: italic;
+    padding: 8px 12px; background: #f8fafc;
+    border-radius: 8px; border-left: 3px solid #6366F1;
+    margin-top: 4px;
+  }
+
+  .wq-prompt {
+    font-size: 13px; font-weight: 700; color: #64748b;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .wq-writing-actions {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; max-width: 480px;
+  }
+  .wq-input {
+    flex: 1; height: 52px; padding: 0 18px;
+    border: 1.5px solid #e2e8f0; border-radius: 14px;
+    font-size: 18px; font-weight: 600;
+    background: #fff;
+    outline: none; transition: border-color .2s, box-shadow .2s;
+    font-family: inherit; color: #0f172a;
+  }
+  .wq-input:focus { border-color: #cbd5e1; box-shadow: 0 0 0 3px rgba(148,163,184,0.12); }
+  .wq-input:disabled { background: #f8fafc; border-color: #e2e8f0; color: #94a3b8; }
+  .wq-btn-check {
+    height: 52px; padding: 0 28px;
+    border: 1.5px solid #e2e8f0; border-radius: 14px;
+    background: #fff; color: #64748b;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: border-color .2s, color .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .wq-btn-check:hover:not(:disabled) { border-color: #cbd5e1; color: #0f172a; box-shadow: 0 0 0 3px rgba(148,163,184,0.12); }
+  .wq-btn-check:disabled { opacity: .4; cursor: default; }
+
+  #wqResults {
+    flex: 1; display: none; flex-direction: column; align-items: center;
+    justify-content: center; width: 100%; gap: 16px;
+  }
+
+  @media (max-width: 639px) {
+    .wq-card { padding: 24px 18px; }
+    .wq-en-word { font-size: 1.6rem; }
+    .wq-writing-actions { flex-direction: column; }
+    .wq-input { width: 100%; }
+    .wq-btn-check { width: 100%; }
+    .wq-word-frame-inner { grid-template-columns: 1fr; }
+    .wq-media { max-width: 100px; }
+    .wq-word-body { grid-column: 1; }
+    .wq-flip-card { width: 40px; height: 48px; font-size: 26px; }
+    .wq-flip-sep { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<main style="margin-top:var(--nav-h)">
+<div class="wq-wrap">
+  <header class="wq-header">
+    <div class="wq-header-left">
+      <a href="topics.html" class="btn btn-outline btn-sm wq-back-btn"><i class="ph ph-arrow-left"></i> Quay lại</a>
+
+    </div>
+  </header>
+
+  <div class="wq-card" id="wqCard">
+    <div class="wq-card-header">
+      <div class="wq-timer-wrap">
+        <div class="wq-flip-clock" id="wqTimer">
+          <div class="wq-flip-card" id="wqFlipM1">0</div>
+          <div class="wq-flip-card" id="wqFlipM2">0</div>
+          <span class="wq-flip-sep">:</span>
+          <div class="wq-flip-card" id="wqFlipS1">0</div>
+          <div class="wq-flip-card" id="wqFlipS2">0</div>
+        </div>
+      </div>
+      <div class="wq-header-right">
+        <div class="wq-progress-wrap">
+          <div class="wq-progress-bar"><div class="wq-progress-fill" id="wqProgressFill"></div></div>
+          <span class="wq-progress-text" id="wqProgressText">0 / 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="wqQuestionArea">
+      <div class="wq-word-frame" id="wqWordFrame">
+        <div class="wq-word-frame-inner">
+          <div class="wq-media">
+            <img class="wq-img" id="wqWordImage" src="" alt="" style="display:none">
+          </div>
+          <div class="wq-word-body">
+            <div class="wq-en-word" id="wqWord">Apple</div>
+            <div class="wq-vi-word" id="wqInfoVi"></div>
+            <span class="wq-type" id="wqInfoPos"></span>
+            <div class="wq-ipa" id="wqInfoIpa"></div>
+            <div class="wq-example-box" id="wqInfoExample"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wq-prompt" id="wqPrompt">Gõ từ tiếng Anh:</div>
+      <div class="wq-writing-actions">
+        <input class="wq-input" id="wqWritingInput" type="text" placeholder="Gõ từ tiếng Anh..." autocomplete="off">
+        <button class="wq-btn-check" id="wqWritingCheckBtn" disabled>Kiểm tra ↵</button>
+      </div>
+    </div>
+
+    <div id="wqResults">
+      <h2 style="font-size:24px;color:#0f172a;">Hoàn thành!</h2>
+      <p id="wqResultsSub" style="color:#64748b;font-size:14px;">Tuyệt vời!</p>
+      <div style="margin:8px 0;text-align:center;">
+        <div style="font-size:48px;font-weight:800;color:#6366F1;" id="wqScorePct">0%</div>
+        <div style="font-size:14px;color:#64748b;" id="wqScoreFraction">0/0</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:13px;">
+        <span>Đúng: <strong id="wqStatCorrect" style="color:#10B981;">0</strong></span>
+        <span>Sai: <strong id="wqStatWrong" style="color:#EF4444;">0</strong></span>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a href="writing-quiz.html" class="btn btn-primary" style="border-radius:99px;padding:10px 28px;"><i class="ph ph-arrows-clockwise"></i> Làm lại</a>
+        <a href="topics.html" class="btn btn-outline" style="border-radius:99px;padding:10px 28px;">Chủ đề khác</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div data-include="footer"></div>
+<script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/api.js"></script>
+<script src="js/speak.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+
+  const wqState = {
+    questions: [],
+    currentIndex: 0,
+    answers: [],
+    timeLeft: 0,
+    totalTime: 0,
+    timeLimit: 600,
+    timerInterval: null,
+    _nextTimer: null,
+  };
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function setDigit(id, digit) {
+    const el = document.getElementById(id);
+    if (!el || el.textContent === String(digit)) return;
+    el.textContent = digit;
+  }
+
+  function updateTimer() {
+    const wrap = document.querySelector('.wq-timer-wrap');
+    if (!wrap) return;
+    const min = Math.floor(wqState.timeLeft / 60);
+    const sec = wqState.timeLeft % 60;
+    const s = `${String(min).padStart(2,'0')}${String(sec).padStart(2,'0')}`;
+    setDigit('wqFlipM1', s[0]);
+    setDigit('wqFlipM2', s[1]);
+    setDigit('wqFlipS1', s[2]);
+    setDigit('wqFlipS2', s[3]);
+    wrap.classList.remove('warning','danger');
+    if (wqState.timeLeft <= 10) wrap.classList.add('danger');
+    else if (wqState.timeLeft <= 30) wrap.classList.add('warning');
+  }
+
+  function startTimer(seconds) {
+    if (wqState.timerInterval) clearInterval(wqState.timerInterval);
+    wqState.timeLeft = seconds;
+    wqState.totalTime = seconds;
+    updateTimer();
+    wqState.timerInterval = setInterval(() => {
+      wqState.timeLeft--;
+      updateTimer();
+      if (wqState.timeLeft <= 0) {
+        clearInterval(wqState.timerInterval);
+        wqState.timerInterval = null;
+        showResults();
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (wqState.timerInterval) {
+      clearInterval(wqState.timerInterval);
+      wqState.timerInterval = null;
+    }
+  }
+
+  function updateProgress() {
+    const total = wqState.questions.length;
+    const pct = total > 0 ? (wqState.answers.length / total) * 100 : 0;
+    const fill = $('wqProgressFill');
+    if (fill) fill.style.width = Math.min(pct, 100) + '%';
+    const txt = $('wqProgressText');
+    if (txt) txt.textContent = `${Math.min(wqState.answers.length + 1, total)} / ${total}`;
+  }
+
+  function loadQuestion() {
+    const q = wqState.questions[wqState.currentIndex];
+    if (!q) return;
+
+    const img = $('wqWordImage');
+    const media = document.querySelector('.wq-media');
+    if (img && media) {
+      if (q.image) { img.src = q.image; img.style.display = 'block'; }
+      else { img.style.display = 'none'; }
+    }
+
+    const wordEl = $('wqWord');
+    if (wordEl) wordEl.textContent = q.vi;
+
+    ['wqInfoVi','wqInfoIpa','wqInfoPos','wqInfoExample'].forEach(id => {
+      const el = $(id); if (el) el.textContent = '';
+    });
+
+    const input = $('wqWritingInput');
+    if (input) { input.value = ''; input.disabled = false; input.focus(); }
+    const btn = $('wqWritingCheckBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Kiểm tra ↵'; }
+
+    const card = $('wqCard');
+    if (card) card.classList.remove('is-correct','is-wrong');
+
+    updateProgress();
+  }
+
+  function submitAnswer() {
+    if (wqState.answers.length > wqState.currentIndex) return;
+    const v = wqState.questions[wqState.currentIndex];
+    if (!v) return;
+
+    const userAnswer = $('wqWritingInput')?.value || '';
+    const norm = s => s.toLowerCase().replace(/[^a-z\s]/g, '').trim();
+    const correct = norm(userAnswer) === norm(v.en);
+
+    $('wqWritingInput').disabled = true;
+    const btn = $('wqWritingCheckBtn');
+    if (btn) btn.disabled = true;
+
+    wqState.answers.push({
+      vocabId: v.id, en: v.en, vi: v.vi,
+      userAnswer, correct, skipped: false
+    });
+
+    const card = $('wqCard');
+    if (card) {
+      card.classList.remove('is-correct','is-wrong');
+      card.classList.add(correct ? 'is-correct' : 'is-wrong');
+    }
+
+    const wordEl = $('wqWord');
+    if (wordEl) wordEl.textContent = v.en;
+    $('wqInfoVi').textContent = v.vi;
+    $('wqInfoIpa').textContent = v.ipa || '—';
+    $('wqInfoPos').textContent = v.type || '';
+    $('wqInfoExample').textContent = v.example || '—';
+
+    let count = 3;
+    if (btn) btn.textContent = `Chuyển ${count}s`;
+    wqState._nextTimer = setInterval(() => {
+      count--;
+      if (count <= 0) {
+        clearInterval(wqState._nextTimer);
+        wqState._nextTimer = null;
+        if (btn) btn.textContent = 'Kiểm tra ↵';
+        nextQuestion();
+      } else {
+        if (btn) btn.textContent = `Chuyển ${count}s`;
+      }
+    }, 1000);
+  }
+
+  function nextQuestion() {
+    if (wqState._nextTimer) { clearInterval(wqState._nextTimer); wqState._nextTimer = null; }
+    wqState.currentIndex++;
+    if (wqState.currentIndex >= wqState.questions.length) {
+      showResults();
+      return;
+    }
+    loadQuestion();
+  }
+
+  function showResults() {
+    stopTimer();
+    $('wqQuestionArea').style.display = 'none';
+    $('wqResults').style.display = 'flex';
+
+    const total = wqState.questions.length;
+    const correct = wqState.answers.filter(a => a.correct).length;
+    const wrong = wqState.answers.filter(a => !a.correct).length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    $('wqResultsSub').textContent = pct >= 80 ? 'Tuyệt vời!' : pct >= 50 ? 'Cố gắng thêm!' : 'Hãy ôn tập lại!';
+    $('wqScorePct').textContent = pct + '%';
+    $('wqScoreFraction').textContent = `${correct}/${total}`;
+    $('wqStatCorrect').textContent = correct;
+    $('wqStatWrong').textContent = wrong;
+
+    const fill = $('wqProgressFill');
+    if (fill) fill.style.width = '100%';
+  }
+
+  function startQuiz(words, wordCount) {
+    const total = Math.min(wordCount || 20, words.length);
+    wqState.questions = shuffleArray(words).slice(0, total);
+    wqState.currentIndex = 0;
+    wqState.answers = [];
+
+    $('wqResults').style.display = 'none';
+    $('wqQuestionArea').style.display = 'flex';
+
+    updateProgress();
+    startTimer(wqState.timeLimit || 600);
+    loadQuestion();
+  }
+
+  $('wqWritingInput')?.addEventListener('input', () => {
+    const btn = $('wqWritingCheckBtn');
+    if (btn) btn.disabled = !$('wqWritingInput')?.value.trim();
+  });
+
+  $('wqWritingInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !$('wqWritingCheckBtn').disabled) submitAnswer();
+  });
+
+  $('wqWritingCheckBtn')?.addEventListener('click', submitAnswer);
+
+  // ─── Init: load user + words from API ───
+  (async () => {
+    const ok = await VM.init();
+    if (!ok) { window.location.href = 'index.html'; return; }
+
+    const params = new URLSearchParams(window.location.search);
+    const topicIds = params.get('topicIds');
+    const wordCount = parseInt(params.get('wordCount'), 10) || 20;
+    wqState.timeLimit = parseInt(params.get('timeLimit'), 10) || 600;
+
+    let words = [];
+
+    if (topicIds) {
+      const ids = topicIds.split(',');
+      for (const id of ids) {
+        try {
+          const topicWords = await Api.words.getByTopic(parseInt(id));
+          words = words.concat(topicWords);
+        } catch(e) {
+          words = words.concat(VM.getTopicWords(parseInt(id)));
+        }
+      }
+    } else {
+      words = VM.words || [];
+    }
+
+    if (!words.length) {
+      $('wqQuestionArea').innerHTML = `
+        <div style="text-align:center;padding:40px;color:#64748b;">
+          <p style="font-size:18px;font-weight:600;">Không có từ vựng</p>
+          <p style="font-size:14px;margin-top:8px;">Vui lòng chọn chủ đề có từ vựng.</p>
+          <a href="topics.html" class="btn btn-outline" style="margin-top:20px;border-radius:99px;">Quay lại</a>
+        </div>`;
+      return;
+    }
+
+    startQuiz(words, wordCount);
+  })();
+</script>
+</body>
+</html>

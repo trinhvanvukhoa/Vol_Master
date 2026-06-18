@@ -426,16 +426,27 @@
     display: flex;
     flex-direction: column;
   }
-  body.dark .qs-modal-card { background: #1e293b; }
+  body.dark .qs-modal-card { background: #fff; }
+  body.dark .qs-modal-card .qs-field-label { color: #0f172a; }
+  body.dark .qs-modal-card .qs-form-select { background-color: #fff; color: #0f172a; border-color: #E2E8F0; }
+  body.dark .qs-modal-card .qs-modal-topic-btn { background: #fff; border-color: #E2E8F0; color: #0f172a; }
+  body.dark .qs-modal-card .qs-skill-check { background: #fff; border-color: #E2E8F0; }
+  body.dark .qs-modal-card .qs-skill-check span { color: #475569; }
+  body.dark .qs-modal-card .qs-skill-check i { color: #94a3b8; }
+  body.dark .qs-modal-header { background: #fff; color: #0f172a; border-bottom-color: #E2E8F0; }
+  body.dark .qs-modal-header h3 i { color: #F59E0B; }
+  body.dark .qs-modal-close { background: #FEE2E2; color: #DC2626; }
+  body.dark .qs-modal-close:hover { background: #FECACA; }
 
   .qs-modal-header {
     padding: 22px 26px;
-    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
-    color: #fff;
+    background: #fff;
+    color: #0f172a;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
+    border-bottom: 1px solid #E2E8F0;
   }
   .qs-modal-header h3 {
     margin: 0;
@@ -446,13 +457,14 @@
     gap: 10px;
     letter-spacing: -0.3px;
   }
+  .qs-modal-header h3 i { color: #F59E0B; }
   .qs-modal-close {
     width: 34px;
     height: 34px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: #FEE2E2;
+    color: #DC2626;
     font-size: 16px;
     display: flex;
     align-items: center;
@@ -460,7 +472,7 @@
     cursor: pointer;
     transition: all .2s ease;
   }
-  .qs-modal-close:hover { background: rgba(255, 255, 255, 0.35); transform: rotate(90deg); }
+  .qs-modal-close:hover { background: #FECACA; transform: rotate(90deg); }
 
   .qs-modal-body {
     padding: 24px 26px;
@@ -491,27 +503,201 @@
     padding: 16px 8px;
     border: 2px solid #E2E8F0;
     border-radius: 14px;
-    background: #F8FAFC;
+    background: #fff;
     cursor: pointer;
     text-align: center;
     transition: all .2s ease;
   }
-  body.dark .qs-skill-check { background: #0f172a; border-color: #334155; }
+  body.dark .qs-skill-check { background: #fff; border-color: #E2E8F0; }
   .qs-skill-check input { position: absolute; opacity: 0; pointer-events: none; }
   .qs-skill-check i { font-size: 26px; color: #94a3b8; display: block; margin-bottom: 4px; transition: color .2s ease; }
   .qs-skill-check span { font-size: 13px; font-weight: 600; color: #475569; }
   body.dark .qs-skill-check span { color: #cbd5e1; }
   .qs-skill-check:hover { border-color: #8B5CF6; transform: translateY(-2px); }
   .qs-skill-check.is-checked {
-    border-color: #6366F1;
-    background: linear-gradient(135deg, #EEF2FF 0%, #FAF5FF 100%);
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.2);
+    border-color: #F59E0B;
+    background: #FEF3C7;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.2);
   }
-  body.dark .qs-skill-check.is-checked { background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); }
+  body.dark .qs-skill-check.is-checked { background: #451A03; }
   .qs-skill-check.is-checked i,
-  .qs-skill-check.is-checked span { color: #6366F1; font-weight: 800; }
+  .qs-skill-check.is-checked span { color: #B45309; font-weight: 800; }
   body.dark .qs-skill-check.is-checked i,
-  body.dark .qs-skill-check.is-checked span { color: #A5B4FC; }
+  body.dark .qs-skill-check.is-checked span { color: #FBBF24; }
+
+  .qs-topic-dropdown {
+    position: relative;
+    width: 100%;
+  }
+  .qs-topic-trigger {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all .2s ease;
+  }
+  body.dark .qs-topic-trigger { background: #fff; border-color: #E2E8F0; color: #0f172a; }
+  .qs-topic-trigger.has-error { border-color: #EF4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15); }
+  .qs-topic-trigger:focus { outline: none; border-color: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15); }
+  .qs-topic-trigger i { font-size: 18px; color: #F59E0B; transition: transform .2s ease; }
+  .qs-topic-trigger.open i { transform: rotate(180deg); }
+
+  .qs-topic-list {
+    position: fixed;
+    background: #fff;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+    display: none;
+    z-index: 9999;
+    max-height: 260px;
+    overflow-y: auto;
+    min-width: 200px;
+  }
+  body.dark .qs-topic-list { background: #fff; border-color: #E2E8F0; }
+  .qs-topic-list.open { display: block; }
+  .qs-topic-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all .15s ease;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .qs-topic-option:last-child { border-bottom: none; }
+  .qs-topic-option:hover { background: #FFFBEB; }
+  .qs-topic-option input { display: none; }
+  .qs-topic-option i { font-size: 16px; color: #94a3b8; transition: color .15s ease; }
+  .qs-topic-option.is-checked { background: #FEF3C7; }
+  .qs-topic-option.is-checked i { color: #F59E0B; }
+  .qs-topic-option.is-checked span { color: #B45309; }
+
+  .qs-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    width: 160px;
+  }
+  body.dark .qs-stepper { background: #fff; border-color: #E2E8F0; }
+  .qs-stepper-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+  .qs-stepper-btn:hover { background: #F1F5F9; color: #0f172a; }
+  body.dark .qs-stepper-btn:hover { background: #E2E8F0; }
+  .qs-stepper-btn.disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+  .qs-word-note { font-size: 12px; font-weight: 600; color: #EF4444; margin-top: 0; min-height: 0; }
+  .qs-word-note.visible { margin-top: 8px; }
+
+  .qs-max-btn {
+    height: 44px;
+    padding: 0 18px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+    white-space: nowrap;
+  }
+  .qs-max-btn:hover { border-color: #F59E0B; color: #B45309; background: #FEF3C7; }
+  .qs-max-btn:disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+
+  .qs-time-picker {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    width: 180px;
+  }
+  body.dark .qs-time-picker { background: #fff; border-color: #E2E8F0; }
+  .qs-time-btn {
+    width: 40px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+  .qs-time-btn:hover { background: #F1F5F9; color: #0f172a; }
+  .qs-time-display {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 44px;
+    border-left: 2px solid #E2E8F0;
+    border-right: 2px solid #E2E8F0;
+    background: #fff;
+  }
+  body.dark .qs-time-display { background: #fff; border-color: #E2E8F0; }
+  .qs-time-unit {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    min-width: 28px;
+    text-align: center;
+  }
+  .qs-time-colon { font-size: 18px; font-weight: 800; color: #94a3b8; }
+  .qs-stepper-input {
+    width: 72px;
+    height: 44px;
+    border: none;
+    border-left: 2px solid #E2E8F0;
+    border-right: 2px solid #E2E8F0;
+    background: #fff;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .qs-stepper-input::-webkit-inner-spin-button,
+  .qs-stepper-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  body.dark .qs-stepper-input { background: #fff; color: #0f172a; border-color: #E2E8F0; }
 
   .qs-form-select {
     width: 100%;
@@ -565,32 +751,33 @@
     color: #e2e8f0;
   }
   .qs-modal-topic-btn:hover {
-    border-color: #10B981;
+    border-color: #F59E0B;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
   }
-  .qs-modal-topic-btn i { font-size: 16px; color: #10B981; }
+  .qs-modal-topic-btn i { font-size: 16px; color: #F59E0B; }
   .qs-modal-topic-btn.is-selected {
-    border-color: #10B981;
-    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    border-color: #F59E0B;
+    background: #FEF3C7;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
   }
   body.dark .qs-modal-topic-btn.is-selected {
-    background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
+    background: #451A03;
   }
 
   .qs-modal-footer {
     padding: 18px 26px;
     border-top: 1px solid #E2E8F0;
-    background: #F8FAFC;
+    background: #fff;
     display: flex;
     gap: 10px;
   }
-  body.dark .qs-modal-footer { background: #0f172a; border-color: #334155; }
+  body.dark .qs-modal-footer { background: #fff; border-color: #E2E8F0; }
   .qs-modal-footer button { flex: 1; }
 
   /* ===== FULLSCREEN QUIZ OVERLAY ===== */
   #quizFullscreen {
+    display: flex; align-items: center; justify-content: center;
     --qf-primary: #6366F1;
     --qf-primary-light: #EEF2FF;
     --qf-green: #10B981;
@@ -609,16 +796,18 @@
     background: #0f172a !important;
   }
 
-  .qf-header {
-    position: sticky; top: 0;
+  .qf-card-header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 24px;
-    background: var(--qf-card);
-    border-bottom: 1px solid var(--qf-border);
-    z-index: 10;
+    width: 100%; flex-shrink: 0;
   }
-  body.dark .qf-header { background: #1e293b; }
-  .qf-header-left { display: flex; align-items: center; gap: 18px; flex: 1; }
+  .qf-header-right {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .qf-progress-wrap { display: flex; align-items: center; gap: 12px; }
+  .qf-progress-bar { width: 100px; height: 6px; background: var(--qf-border); border-radius: 99px; }
+  body.dark .qf-progress-bar { background: #334155; }
+  .qf-progress-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 99px; transition: width .4s ease; width: 0; }
+  .qf-progress-text { font-size: 12px; font-weight: 700; color: var(--qf-text-secondary); min-width: 40px; text-align: right; white-space: nowrap; }
   .qf-skill-tag {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 5px 14px; border-radius: 99px;
@@ -626,11 +815,74 @@
     background: var(--qf-primary-light); color: var(--qf-primary);
   }
   body.dark .qf-skill-tag { background: rgba(99,102,241,0.15); color: #A5B4FC; }
-  .qf-progress-wrap { display: flex; align-items: center; gap: 12px; flex: 1; }
-  .qf-progress-bar { flex: 1; height: 6px; background: var(--qf-border); border-radius: 99px; }
-  body.dark .qf-progress-bar { background: #334155; }
-  .qf-progress-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 99px; transition: width .4s ease; width: 0; }
-  .qf-progress-text { font-size: 12px; font-weight: 700; color: var(--qf-text-secondary); min-width: 60px; text-align: right; }
+  /* === 3D Neon Flip Timer === */
+  .qf-timer-wrap {
+    display: flex; align-items: center; justify-content: flex-start;
+  }
+  .qf-flip-clock {
+    display: flex; align-items: center; gap: 5px;
+  }
+  .qf-flip-card {
+    width: 48px; height: 58px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 34px; font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    transition: background .3s, border-color .3s, color .3s, box-shadow .3s;
+  }
+  body.dark .qf-flip-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .qf-flip-sep {
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: #94a3b8;
+    margin: 0 2px;
+    line-height: 1;
+    padding-top: 6px;
+    transition: color .3s;
+  }
+  .qf-timer-wrap.warning .qf-flip-card {
+    color: #b45309;
+    border-color: #fcd34d;
+    background: #fffbeb;
+    box-shadow: 0 0 0 1px #fcd34d;
+  }
+  body.dark .qf-timer-wrap.warning .qf-flip-card {
+    background: #1a1508;
+    border-color: #b45309;
+    color: #fbbf24;
+  }
+  .qf-timer-wrap.warning .qf-flip-sep { color: #b45309; }
+  .qf-timer-wrap.danger .qf-flip-card {
+    color: #dc2626;
+    border-color: #fca5a5;
+    background: #fef2f2;
+    box-shadow: 0 0 0 1px #fca5a5;
+  }
+  body.dark .qf-timer-wrap.danger .qf-flip-card {
+    background: #1a0808;
+    border-color: #dc2626;
+    color: #ef4444;
+  }
+  .qf-timer-wrap.danger .qf-flip-sep { color: #dc2626; }
+  .qf-timer-wrap.danger {
+    animation: qf-danger-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes qf-danger-pulse { 0%{opacity:1} 50%{opacity:.7} 100%{opacity:1} }
+  #qfQuestionArea {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; width: 100%; gap: 20px;
+    padding: 16px 0 20px;
+  }
   .qf-close-btn {
     width: 36px; height: 36px; border-radius: 50%; border: none;
     background: transparent; color: var(--qf-text-secondary); font-size: 20px;
@@ -641,38 +893,80 @@
 
   .qf-body { max-width: 700px; margin: 0 auto; padding: 32px 24px 100px; }
   .qf-question-card {
-    background: var(--qf-card);
-    border-radius: 22px;
-    padding: 40px 36px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
-    text-align: center;
+    width: 72vw; max-width: 900px;
+    min-height: 70vh;
+    background: #E2F2FB;
+    border-radius: 28px;
+    padding: 28px 36px 32px;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column;
+    transition: background .3s ease, border-color .3s ease;
+    position: relative;
   }
-  body.dark .qf-question-card { box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
-  .qf-emoji { font-size: 80px; margin-bottom: 12px; display: inline-block; animation: float 3s ease-in-out infinite; }
-  .qf-word-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 4px; }
-  .qf-word { font-size: 32px; font-weight: 800; color: var(--qf-text); margin: 0; }
-  body.dark .qf-word { color: #f1f5f9; }
-  .qf-speak-btn {
-    width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--qf-border);
-    background: var(--qf-card); color: var(--qf-text-secondary); font-size: 18px;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all .2s ease;
+  body.dark .qf-question-card { background: #0f2030; box-shadow: 0 8px 40px rgba(0,0,0,0.4); }
+  .qf-word-frame {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 24px 24px;
+    border-radius: 24px; background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    transition: all .3s ease; margin-bottom: 24px; position: relative;
   }
-  .qf-speak-btn:hover { border-color: var(--qf-primary); color: var(--qf-primary); transform: scale(1.1); }
-  .qf-pos {
-    display: inline-block;
-    padding: 3px 12px; border-radius: 99px;
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-    background: #F1F5F9; color: #475569; margin-bottom: 12px;
+  body.dark .qf-word-frame { background: #1e293b; border-color: #334155; }
+  .qf-word-frame-inner {
+    display: grid; grid-template-columns: minmax(100px, 25%) minmax(0, 1fr);
+    align-items: center; column-gap: 20px; width: 100%;
   }
-  body.dark .qf-pos { background: #334155; color: #cbd5e1; }
+  .qf-media {
+    width: 100%; max-width: 140px; aspect-ratio: 1 / 1; margin: 0 auto;
+  }
+  .qf-img {
+    width: 100%; height: 100%; border-radius: 12px; object-fit: cover;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.45);
+  }
+  .qf-word-body {
+    min-width: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 2px; padding: 0; align-items: flex-start; text-align: left;
+  }
+  .qf-en-word {
+    font-size: 2.2rem; font-weight: 900;
+    color: #0f172a; line-height: 1.1; letter-spacing: 0; margin: 0; overflow-wrap: anywhere;
+  }
+  body.dark .qf-en-word { color: #f1f5f9; }
+  .qf-vi-word {
+    font-size: 1.22rem; font-weight: 750;
+    color: #475569; line-height: 1.35; margin: 0;
+  }
+  body.dark .qf-vi-word { color: #94a3b8; }
+  .qf-type {
+    font-size: 0.68rem; font-weight: 600;
+    color: #64748b; text-transform: uppercase; letter-spacing: 0.08em;
+    background: none; border: none; padding: 0; display: block; line-height: 1.2; margin-top: 1px;
+  }
+  body.dark .qf-type { color: #94a3b8; }
+  .qf-ipa {
+    font-size: 0.95rem; font-weight: 400; color: #64748b;
+    letter-spacing: 0.02em; line-height: 1.35; margin-top: 1px;
+  }
+  body.dark .qf-ipa { color: #94a3b8; }
+  .qf-example-box {
+    font-size: 0.84rem; font-weight: 400;
+    font-style: italic; color: #475569; line-height: 1.5;
+    margin: 6px 0 0; padding: 0; background: transparent; border: none;
+    text-align: left; width: 100%; letter-spacing: -0.01em;
+  }
+  body.dark .qf-example-box { color: #94a3b8; }
+
   .qf-prompt { font-size: 15px; font-weight: 600; color: var(--qf-text-secondary); margin-bottom: 20px; }
 
   .qf-pane { margin-top: 20px; }
   .qf-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .qf-option-btn {
-    padding: 16px 18px; border: 2px solid var(--qf-border); border-radius: 14px;
-    background: var(--qf-card); color: var(--qf-text);
+    padding: 16px 18px; border: 2px solid #CBD5E1; border-radius: 14px;
+    background: #fff; color: var(--qf-text);
     font-size: 15px; font-weight: 600; cursor: pointer;
     transition: all .2s ease; text-align: left;
     display: flex; align-items: center; gap: 12px;
@@ -719,28 +1013,40 @@
   body.dark .qf-speaking-recognized { background: #0f172a; color: #e2e8f0; }
 
   /* Writing */
+  .qf-writing-actions { display: flex; gap: 10px; justify-content: center; align-items: center; }
   .qf-writing-input {
-    width: 100%; padding: 14px 18px; border: 2px solid var(--qf-border); border-radius: 14px;
+    width: 280px; max-width: 100%; padding: 14px 18px; border: 2px solid #CBD5E1; border-radius: 14px;
     font-size: 16px; font-weight: 600; font-family: inherit;
-    background: #F8FAFC; color: var(--qf-text); outline: none;
+    background: #fff; color: var(--qf-text); outline: none;
     transition: all .2s ease; text-align: center;
   }
-  body.dark .qf-writing-input { background: #0f172a; border-color: #334155; color: #e2e8f0; }
-  .qf-writing-input:focus { border-color: var(--qf-primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
-  .qf-writing-hint { font-size: 12px; color: var(--qf-text-secondary); margin-top: 6px; }
-  .qf-feedback-line {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 18px; border-radius: 12px; margin-top: 20px;
-    font-size: 14px; font-weight: 700;
+  .qf-btn-check {
+    padding: 14px 36px; border-radius: 14px; font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer; border: none;
+    background: var(--qf-primary); color: #fff; white-space: nowrap;
+    transition: all .2s ease;
   }
-  .qf-feedback-line.is-correct { background: #ECFDF5; color: #065F46; }
-  body.dark .qf-feedback-line.is-correct { background: rgba(16,185,129,0.1); color: #6EE7B7; }
-  .qf-feedback-line.is-wrong { background: #FEF2F2; color: #991B1B; }
-  body.dark .qf-feedback-line.is-wrong { background: rgba(239,68,68,0.1); color: #FCA5A5; }
-  .qf-feedback-line i { font-size: 20px; }
+  .qf-btn-check:disabled { cursor: not-allowed; opacity: .4; }
+  .qf-btn-check:hover:not(:disabled) { opacity: .85; transform: translateY(-1px); }
+  body.dark .qf-btn-check { background: #6366f1; color: #fff; }
 
-  /* Actions */
-  .qf-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+  body.dark .qf-writing-input { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+  .qf-writing-input:focus { border-color: var(--qf-primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+  .qf-question-card.is-correct { background: #D1FAE5; border-color: #34D399; }
+  body.dark .qf-question-card.is-correct { background: rgba(16,185,129,0.15); border-color: #34D399; }
+  .qf-question-card.is-wrong { background: #FECACA; border-color: #DC2626; }
+  body.dark .qf-question-card.is-wrong { background: rgba(220,38,38,0.2); border-color: #DC2626; }
+  #quizFullscreen.is-correct { background: #ECFDF5 !important; }
+  body.dark #quizFullscreen.is-correct { background: #0a1a12 !important; }
+  #quizFullscreen.is-wrong { background: #FFF0F0 !important; }
+  body.dark #quizFullscreen.is-wrong { background: #1a0a0a !important; }
+  .qf-word-info { margin-top: 16px; width: 100%; padding: 16px; border-radius: 14px; background: rgba(0,0,0,0.03); text-align: left; }
+  body.dark .qf-word-info { background: rgba(255,255,255,0.04); }
+  .qf-info-row { display: flex; gap: 8px; padding: 6px 0; font-size: 14px; }
+  .qf-info-label { font-weight: 700; color: var(--qf-text-secondary); white-space: nowrap; min-width: 60px; }
+  .qf-info-value { color: var(--qf-text); }
+
   .qf-btn {
     padding: 14px 24px; border-radius: 14px; font-size: 14px; font-weight: 700;
     font-family: inherit; cursor: pointer; transition: all .2s ease;
@@ -750,20 +1056,17 @@
   .qf-btn-ghost { background: var(--qf-card); border: 2px solid var(--qf-border); color: var(--qf-text-secondary); }
   body.dark .qf-btn-ghost { border-color: #334155; }
   .qf-btn-ghost:hover:not(:disabled) { border-color: var(--qf-primary); color: var(--qf-primary); }
-  .qf-btn-submit { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #fff; box-shadow: 0 8px 22px rgba(16,185,129,0.35); flex: 1; }
-  .qf-btn-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(16,185,129,0.45); }
-  .qf-btn-next { background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%); color: #fff; box-shadow: 0 8px 22px rgba(59,130,246,0.35); flex: 1; }
-  .qf-btn-next:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(59,130,246,0.45); }
   .qf-btn-coral { background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%); color: #fff; box-shadow: 0 8px 22px rgba(244,63,94,0.35); }
   .qf-btn-coral:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(244,63,94,0.45); }
 
+  #qfResults {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; width: 100%;
+  }
   /* Results */
   .qf-results-card {
-    max-width: 600px; margin: 0 auto; padding: 40px 36px;
-    background: var(--qf-card); border-radius: 22px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.18); text-align: center;
+    width: 100%; text-align: center;
   }
-  body.dark .qf-results-card { box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
   .qf-results-emoji { font-size: 90px; margin-bottom: 16px; display: inline-block; animation: float 3s ease-in-out infinite; }
   .qf-results-card h2 { font-size: 32px; font-weight: 800; margin: 0 0 8px; color: var(--qf-text); }
   .qf-results-sub { color: var(--qf-text-secondary); font-size: 16px; margin: 0 0 28px; }
@@ -811,22 +1114,29 @@
   .qf-row-badge.is-correct { background: #ECFDF5; color: #065F46; }
   .qf-row-badge.is-wrong { background: #FEF2F2; color: #991B1B; }
   .qf-row-badge.is-skipped { background: #F1F5F9; color: #475569; }
-  .qf-results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-  .qf-results-actions .qf-btn { min-width: 180px; }
+  #qfSkillTag { display: none; }
+  .qf-card-footer { display: none; }
 
   @keyframes qf-pulse-ring { 0%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)} 50%{box-shadow:0 0 0 16px rgba(239,68,68,0)} 100%{box-shadow:0 0 0 0 rgba(239,68,68,0)} }
 
   @media (max-width: 639px) {
     .qf-body { padding: 20px 14px 80px; }
     .qf-question-card { padding: 24px 18px; }
-    .qf-word { font-size: 24px; }
-    .qf-emoji { font-size: 60px; }
+    .qf-en-word { font-size: 1.6rem; }
+    .qf-writing-input { width: 100%; }
+    .qf-writing-actions { flex-direction: column; }
+    .qf-btn-check { width: 100%; }
+    .qf-word-frame-inner { grid-template-columns: 1fr; }
+    .qf-media { max-width: 100px; }
+    .qf-word-body { grid-column: 1; }
     .qf-options-grid { grid-template-columns: 1fr; }
     .qf-results-breakdown { grid-template-columns: 1fr; }
     .qf-score-circle { width: 150px; height: 150px; }
     .qf-score-inner { width: 120px; height: 120px; }
     .qf-score-pct { font-size: 34px; }
-    .qf-results-actions .qf-btn { width: 100%; }
+
+    .qf-flip-card { width: 40px; height: 48px; font-size: 26px; }
+    .qf-flip-sep { font-size: 22px; }
   }
 
 </style>
@@ -834,71 +1144,73 @@
 <body class="text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen topics-page">
 
 <!-- Fullscreen Quiz Overlay -->
-<div id="quizFullscreen" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--bg,#f8fafc);overflow-y:auto;">
-  <div class="qf-header">
-    <div class="qf-header-left">
-      <span class="qf-skill-tag" id="qfSkillTag">LISTENING</span>
-      <div class="qf-progress-wrap">
-        <div class="qf-progress-bar"><div class="qf-progress-fill" id="qfProgressFill"></div></div>
-        <span class="qf-progress-text" id="qfProgressText">0 / 0</span>
+<div id="quizFullscreen" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--bg,#f8fafc);">
+  <div class="qf-question-card">
+    <div class="qf-card-header">
+      <div class="qf-timer-wrap">
+        <div class="qf-flip-clock" id="qfTimer">
+          <div class="qf-flip-card" id="qfFlipM1">0</div>
+          <div class="qf-flip-card" id="qfFlipM2">0</div>
+          <span class="qf-flip-sep">:</span>
+          <div class="qf-flip-card" id="qfFlipS1">0</div>
+          <div class="qf-flip-card" id="qfFlipS2">0</div>
+        </div>
+      </div>
+      <div class="qf-header-right">
+        <div class="qf-progress-wrap">
+          <div class="qf-progress-bar"><div class="qf-progress-fill" id="qfProgressFill"></div></div>
+          <span class="qf-progress-text" id="qfProgressText">0 / 0</span>
+        </div>
+        <button class="qf-close-btn" id="qfCloseBtn" title="Thoát"><i class="ph ph-x"></i></button>
       </div>
     </div>
-    <button class="qf-close-btn" id="qfCloseBtn" title="Thoát"><i class="ph ph-x"></i></button>
-  </div>
 
-  <div class="qf-body">
-    <!-- Question area -->
     <div id="qfQuestionArea">
-      <div class="qf-question-card">
-        <div class="qf-emoji" id="qfEmoji">🍎</div>
-        <div class="qf-word-row">
-          <h2 class="qf-word" id="qfWord">Apple</h2>
-          <button class="qf-speak-btn" id="qfSpeakBtn"><i class="ph ph-speaker-high"></i></button>
-        </div>
-        <div class="qf-pos" id="qfPos">noun</div>
-        <div class="qf-prompt" id="qfPrompt">Chọn nghĩa đúng:</div>
-
-        <!-- Listening pane -->
-        <div class="qf-pane" id="qfPaneListening">
-          <div class="qf-options-grid" id="qfOptionsGrid"></div>
-        </div>
-
-        <!-- Speaking pane -->
-        <div class="qf-pane" id="qfPaneSpeaking" style="display:none">
-          <div class="qf-speaking-area">
-            <button class="qf-record-btn" id="qfRecordBtn"><i class="ph ph-microphone"></i></button>
-            <div class="qf-speaking-status" id="qfSpeakingStatus">Nhấn micro để nói</div>
-            <div class="qf-speaking-recognized" id="qfSpeakingRecognized"></div>
+      <div class="qf-word-frame" id="qfWordFrame">
+        <div class="qf-word-frame-inner">
+          <div class="qf-media">
+            <img class="qf-img" id="qfWordImage" src="" alt="" style="display:none">
+          </div>
+          <div class="qf-word-body">
+            <div class="qf-en-word" id="qfWord">Apple</div>
+            <div class="qf-vi-word" id="qfInfoVi"></div>
+            <span class="qf-type" id="qfInfoPos"></span>
+            <div class="qf-ipa" id="qfInfoIpa"></div>
+            <div class="qf-example-box" id="qfInfoExample"></div>
           </div>
         </div>
+      </div>
+      <div class="qf-prompt" id="qfPrompt">Chọn nghĩa đúng:</div>
 
-        <!-- Writing pane -->
-        <div class="qf-pane" id="qfPaneWriting" style="display:none">
-          <input class="qf-writing-input" id="qfWritingInput" type="text" placeholder="Gõ nghĩa tiếng Việt..." autocomplete="off">
-          <div class="qf-writing-hint">Nhấn Enter để gửi</div>
+      <!-- Listening pane -->
+      <div class="qf-pane" id="qfPaneListening">
+        <div class="qf-options-grid" id="qfOptionsGrid"></div>
+      </div>
+
+      <!-- Speaking pane -->
+      <div class="qf-pane" id="qfPaneSpeaking" style="display:none">
+        <div class="qf-speaking-area">
+          <button class="qf-record-btn" id="qfRecordBtn"><i class="ph ph-microphone"></i></button>
+          <div class="qf-speaking-status" id="qfSpeakingStatus">Nhấn micro để nói</div>
+          <div class="qf-speaking-recognized" id="qfSpeakingRecognized"></div>
         </div>
+      </div>
 
-        <div class="qf-feedback-line" id="qfFeedbackLine" style="display:none">
-          <i class="ph ph-check-circle"></i>
-          <span id="qfFeedbackText"></span>
+      <!-- Writing pane -->
+      <div class="qf-pane" id="qfPaneWriting" style="display:none">
+        <div class="qf-writing-actions">
+          <input class="qf-writing-input" id="qfWritingInput" type="text" placeholder="Gõ từ tiếng Anh..." autocomplete="off">
+          <button class="qf-btn qf-btn-check" id="qfWritingCheckBtn">Kiểm tra ↵</button>
         </div>
       </div>
     </div>
 
-    <!-- Actions -->
-    <div class="qf-actions">
-      <button class="qf-btn qf-btn-ghost" id="qfBackBtn"><i class="ph ph-arrow-left"></i> Thoát</button>
-      <button class="qf-btn qf-btn-submit" id="qfSubmitBtn" disabled>Kiểm tra</button>
-      <button class="qf-btn qf-btn-next" id="qfNextBtn" disabled>Tiếp theo <i class="ph ph-arrow-right"></i></button>
-    </div>
-  </div>
-
-  <!-- Results screen -->
-  <div id="qfResults" style="display:none">
-    <div class="qf-results-card">
-      <div class="qf-results-emoji" id="qfResultsEmoji">🎉</div>
-      <h2>Hoàn thành!</h2>
-      <p class="qf-results-sub" id="qfResultsSub">Tuyệt vời!</p>
+    <!-- Results screen (inside card) -->
+    <div id="qfResults" style="display:none">
+      <div class="qf-results-card">
+        <div class="qf-results-emoji" id="qfResultsEmoji">🎉</div>
+        <h2>Hoàn thành!</h2>
+        <p class="qf-results-sub" id="qfResultsSub">Tuyệt vời!</p>
 
       <div class="qf-score-circle" id="qfScoreCircle">
         <div class="qf-score-inner">
@@ -927,15 +1239,14 @@
         <div id="qfResultsListBody"></div>
       </div>
 
-      <div class="qf-results-actions">
-        <button class="qf-btn qf-btn-ghost" id="qfChangeSettingsBtn"><i class="ph ph-gear"></i> Đổi cấu hình</button>
-        <button class="qf-btn qf-btn-coral" id="qfRetakeBtn"><i class="ph ph-arrow-counter-clockwise"></i> Làm lại</button>
-      </div>
     </div>
   </div>
+  <div class="qf-card-footer">
+    <button class="qf-btn qf-btn-ghost" id="qfChangeSettingsBtn"><i class="ph ph-gear"></i> Đổi cấu hình</button>
+    <button class="qf-btn qf-btn-coral" id="qfRetakeBtn"><i class="ph ph-arrow-counter-clockwise"></i> Làm lại</button>
+  </div>
 </div>
-
-
+</div>
 
 <!-- Shared header -->
 <div data-include="header"></div>
@@ -958,10 +1269,10 @@
       <button id="filterToggleBtn" onclick="toggleFilters()" class="h-12 rounded-3xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50">
         <i class="ph ph-funnel text-base"></i> Lọc
       </button>
-      <button class="btn-primary h-12 rounded-3xl px-5 text-sm font-semibold" onclick="openCreateTopicModal()">
+      <button class="h-12 rounded-3xl px-5 text-sm font-semibold bg-[var(--primary)] text-white border-none shadow-[var(--shadow-primary)] hover:bg-amber-500 hover:shadow-lg hover:shadow-amber-500/30 transition-all" onclick="openCreateTopicModal()">
         <i class="ph ph-plus text-xs"></i> Tạo chủ đề mới
       </button>
-      <button class="h-12 rounded-3xl px-5 text-sm font-semibold border border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-white dark:bg-transparent hover:bg-emerald-50 dark:hover:bg-emerald-950/20 transition-colors" onclick="openQuizSettingsModal()">
+      <button class="h-12 rounded-3xl px-5 text-sm font-semibold bg-[var(--primary)] text-white border-none shadow-[var(--shadow-primary)] hover:bg-amber-500 hover:shadow-lg hover:shadow-amber-500/30 transition-all" style="min-width:172px" onclick="openQuizSettingsModal()">
         <i class="ph ph-pencil-line text-xs"></i> Kiểm tra
       </button>
     </div>
@@ -985,10 +1296,10 @@
 </main>
 
 <!-- Quiz Settings Modal -->
-<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="quizSettingsModal" onclick="if(event.target===this)closeQuizSettingsModal()">
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[1300] flex items-center justify-center p-4" style="display:none" id="quizSettingsModal" onclick="if(event.target===this)closeQuizSettingsModal()">
   <div class="qs-modal-card">
     <div class="qs-modal-header">
-      <h3><i class="ph ph-pencil-line"></i> Kiểm tra từ vựng</h3>
+      <h3> Kiểm tra từ vựng</h3>
       <button class="qs-modal-close" onclick="closeQuizSettingsModal()" aria-label="Đóng"><i class="ph ph-x"></i></button>
     </div>
 
@@ -997,57 +1308,86 @@
         <!-- Skills -->
         <div class="qs-field-group">
           <label class="qs-field-label">
-            <i class="ph ph-headset"></i>
             <span>Kỹ năng</span>
           </label>
           <div class="qs-skill-check-group" id="qsSkills">
-            <label class="qs-skill-check is-checked" data-skill="listening">
-              <input type="checkbox" value="listening" checked>
+            <label class="qs-skill-check" data-skill="listening">
+              <input type="radio" name="qsSkill" value="listening">
               <i class="ph ph-ear"></i>
               <span>Nghe</span>
             </label>
             <label class="qs-skill-check" data-skill="speaking">
-              <input type="checkbox" value="speaking">
+              <input type="radio" name="qsSkill" value="speaking">
               <i class="ph ph-microphone"></i>
               <span>Nói</span>
             </label>
             <label class="qs-skill-check" data-skill="writing">
-              <input type="checkbox" value="writing">
+              <input type="radio" name="qsSkill" value="writing">
               <i class="ph ph-pencil-line"></i>
               <span>Viết</span>
             </label>
           </div>
         </div>
 
-        <!-- Word count -->
-        <div class="qs-field-group">
-          <label class="qs-field-label" for="qsWordCount">
-            <i class="ph ph-list-numbers"></i>
-            <span>Số lượng từ</span>
-          </label>
-          <select class="qs-form-select" id="qsWordCount" name="wordCount">
-            <option value="10">10 từ</option>
-            <option value="20" selected>20 từ</option>
-            <option value="50">50 từ</option>
-          </select>
-        </div>
-
         <!-- Topics -->
         <div class="qs-field-group">
           <label class="qs-field-label">
-            <i class="ph ph-book-open"></i>
             <span>Chọn chủ đề</span>
           </label>
-          <div class="qs-modal-topic-grid" id="qsTopicGrid"></div>
+          <div class="qs-topic-dropdown" id="qsTopicDropdown">
+            <button type="button" class="qs-topic-trigger" id="qsTopicTrigger" onclick="toggleTopicDropdown()">
+              <span id="qsTopicSelected">Tất cả chủ đề</span>
+              <i class="ph ph-caret-down"></i>
+            </button>
+            <div class="qs-topic-list" id="qsTopicList">
+              <label class="qs-topic-option" data-value="all">
+                <input type="checkbox" value="all" checked>
+                <i class="ph ph-squares-four"></i>
+                <span>Tất cả chủ đề</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Word count -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <span>Số lượng từ</span>
+          </label>
+          <div class="flex items-center gap-3">
+            <div class="qs-stepper">
+              <button type="button" class="qs-stepper-btn" onclick="adjustWordCount(-5)">−</button>
+              <input type="number" class="qs-stepper-input" id="qsWordCount" value="20" min="5" max="100" readonly>
+              <button type="button" class="qs-stepper-btn" onclick="adjustWordCount(5)">+</button>
+            </div>
+            <button type="button" class="qs-max-btn" id="qsMaxBtn" onclick="setMaxWords()">Tất cả</button>
+          </div>
+          <div class="qs-word-note" id="qsWordNote"></div>
+        </div>
+
+        <!-- Time per question -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <span>Thời gian mỗi câu</span>
+          </label>
+          <div class="qs-time-picker">
+            <button type="button" class="qs-time-btn" onclick="adjustTime(-30)">−</button>
+            <div class="qs-time-display">
+              <span class="qs-time-unit" id="qsTimeMinutes">10</span>
+              <span class="qs-time-colon">:</span>
+              <span class="qs-time-unit" id="qsTimeSeconds">00</span>
+            </div>
+            <button type="button" class="qs-time-btn" onclick="adjustTime(30)">+</button>
+          </div>
         </div>
       </form>
     </div>
 
     <div class="qs-modal-footer">
-      <button type="button" class="h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer" onclick="closeQuizSettingsModal()">
+      <button type="button" class="h-11 rounded-xl border-none bg-slate-200 text-slate-500 font-semibold text-sm hover:bg-slate-300 transition-colors cursor-pointer" onclick="closeQuizSettingsModal()">
         <i class="ph ph-x-circle"></i> Đóng
       </button>
-      <button type="button" class="h-11 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all cursor-pointer" id="qsStartBtn" onclick="startQuizFromTopics()">
+      <button type="button" class="h-11 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all cursor-pointer" id="qsStartBtn" onclick="startQuizFromTopics()">
         <i class="ph ph-play"></i> Bắt đầu kiểm tra
       </button>
     </div>
@@ -1055,11 +1395,11 @@
 </div>
 
 <!-- Create/Edit Topic Modal -->
-<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[1300] flex items-center justify-center p-4" style="display:none" id="topicFormModal" onclick="if(event.target===this)closeTopicFormModal()">
   <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-lg w-full p-8 shadow-2xl shadow-slate-950/20">
     <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
       <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2" id="topicFormTitle">
-        <i class="ph ph-folder-plus text-slate-400"></i> Tạo chủ đề mới
+      Tạo chủ đề mới
       </div>
       <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 transition-colors" onclick="closeTopicFormModal()">
         <i class="ph ph-x text-base"></i>
@@ -1069,19 +1409,19 @@
     <div class="space-y-5">
       <div>
         <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Tên chủ đề <span class="text-red-500">*</span></label>
-        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicName" placeholder="Ví dụ: Động vật, Công việc...">
+        <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicName" placeholder="Nhập chủ đề...">
       </div>
       <div>
         <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Mô tả ngắn</label>
         <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicDesc" placeholder="Nhập một mô tả ngắn gọn...">
       </div>
       <div>
-        <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">URL Hình ảnh (Tùy chọn)</label>
+        <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Đường dẫn hình ảnh minh hoạ</label>
         <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicImage" placeholder="https://...">
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Biểu tượng (Tùy chọn)</label>
+          <label class="block text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">Biểu tượng</label>
           <input type="text" class="w-full bg-[#F9FAFB] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-slate-400 dark:focus:border-slate-600 transition-colors" id="newTopicIcon" placeholder="Ví dụ: ph-books">
         </div>
         <div>
@@ -1103,7 +1443,7 @@
 </div>
 
 <!-- Topic Progress Detail Modal -->
-<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="progressDetailModal" onclick="if(event.target===this)closeProgressDetailModal()">
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[1300] flex items-center justify-center p-4" style="display:none" id="progressDetailModal" onclick="if(event.target===this)closeProgressDetailModal()">
   <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-md w-full p-8 shadow-2xl shadow-slate-950/20">
     <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
       <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
@@ -1141,7 +1481,7 @@
 </div>
 
 <!-- JSON Import Modal -->
-<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display:none" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
+<div class="modal-overlay fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[1300] flex items-center justify-center p-4" style="display:none" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
   <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-xl max-w-2xl w-full p-8 shadow-2xl shadow-slate-950/20">
     <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/30 pb-4 mb-6">
       <div class="font-display font-semibold text-lg text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
@@ -1570,33 +1910,218 @@
 
   // ===== QUIZ SETTINGS MODAL =====
   function renderQSTopics() {
-    const grid = document.getElementById('qsTopicGrid');
-    if (!grid) return;
-    grid.innerHTML = '';
-    (VM.topics || []).forEach(t => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'qs-modal-topic-btn is-selected';
-      btn.dataset.topicId = t.id;
-      btn.innerHTML = `<i class="${t.icon || 'ph ph-book-open'}"></i> ${t.name}`;
-      btn.addEventListener('click', () => {
-        btn.classList.toggle('is-selected');
+    const list = document.getElementById('qsTopicList');
+    if (!list) return;
+    const topics = VM.topics || [];
+    list.innerHTML = '';
+    const allLabel = document.createElement('label');
+    allLabel.className = 'qs-topic-option';
+    allLabel.dataset.value = 'all';
+    allLabel.innerHTML = '<input type="checkbox" value="all"><i class="ph ph-squares-four"></i><span>Tất cả chủ đề</span>';
+    allLabel.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cb = allLabel.querySelector('input');
+      const isChecked = !cb.checked;
+      cb.checked = isChecked;
+      allLabel.classList.toggle('is-checked', isChecked);
+      list.querySelectorAll('.qs-topic-option[data-value]:not([data-value="all"])').forEach(l => {
+        const c = l.querySelector('input');
+        if (c) c.checked = isChecked;
+        l.classList.toggle('is-checked', isChecked);
       });
-      grid.appendChild(btn);
+      updateTopicTrigger();
+      clearTopicError();
+    });
+    list.appendChild(allLabel);
+
+    topics.forEach(t => {
+      const label = document.createElement('label');
+      label.className = 'qs-topic-option';
+      label.dataset.value = t.id;
+      label.innerHTML = `<input type="checkbox" value="${t.id}"><i class="${t.icon || 'ph ph-book-open'}"></i><span>${t.name}</span>`;
+      label.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cb = label.querySelector('input');
+        cb.checked = !cb.checked;
+        label.classList.toggle('is-checked', cb.checked);
+        const allCb = allLabel.querySelector('input');
+        const allChecked = list.querySelectorAll('.qs-topic-option[data-value]:not([data-value="all"])');
+        const someUnchecked = [...allChecked].some(l => !l.querySelector('input').checked);
+        allCb.checked = !someUnchecked;
+        allLabel.classList.toggle('is-checked', !someUnchecked);
+        updateTopicTrigger();
+        clearTopicError();
+      });
+      list.appendChild(label);
     });
   }
 
+  function toggleTopicDropdown() {
+    const list = document.getElementById('qsTopicList');
+    const trigger = document.getElementById('qsTopicTrigger');
+    const isOpen = list.classList.contains('open');
+    if (!isOpen) {
+      const rect = trigger.getBoundingClientRect();
+      list.style.top = (rect.bottom + 6) + 'px';
+      list.style.left = rect.left + 'px';
+      list.style.width = rect.width + 'px';
+    }
+    list.classList.toggle('open', !isOpen);
+    trigger.classList.toggle('open', !isOpen);
+  }
+
+  function setMaxWords() {
+    const input = document.getElementById('qsWordCount');
+    const available = getAvailableWords();
+    if (!input || available <= 0) return;
+    input.value = available;
+    updateStepperState();
+  }
+
+  function setWordNote(text) {
+    const note = document.getElementById('qsWordNote');
+    if (!note) return;
+    note.textContent = text;
+    note.classList.toggle('visible', !!text);
+  }
+
+  function getAvailableWords() {
+    let total = 0;
+    document.querySelectorAll('#qsTopicList .qs-topic-option[data-value]:not([data-value="all"])').forEach(l => {
+      const cb = l.querySelector('input');
+      if (cb && cb.checked) {
+        const topic = VM.topics.find(t => String(t.id) === l.dataset.value);
+        if (topic) total += parseInt(topic.words) || 0;
+      }
+    });
+    return total;
+  }
+
+  function updateStepperState() {
+    const input = document.getElementById('qsWordCount');
+    const plusBtn = document.querySelector('.qs-stepper-btn:last-child');
+    const available = getAvailableWords();
+    const maxVal = Math.max(available, 5);
+    if (input) {
+      input.max = maxVal;
+      if (parseInt(input.value) > maxVal) input.value = maxVal;
+    }
+    if (plusBtn) {
+      const atMax = parseInt(input?.value || 0) >= maxVal;
+      plusBtn.classList.toggle('disabled', atMax);
+      plusBtn.disabled = atMax;
+    }
+    const maxBtn = document.getElementById('qsMaxBtn');
+    if (maxBtn) { maxBtn.disabled = available <= 0; }
+    if (available === 0) {
+      setWordNote('Vui lòng chọn chủ đề trước');
+    } else {
+      setWordNote('');
+    }
+  }
+
+  function updateTopicTrigger() {
+    const allLabels = document.querySelectorAll('#qsTopicList .qs-topic-option[data-value]:not([data-value="all"])');
+    const checked = [...allLabels].filter(l => l.querySelector('input').checked);
+    const span = document.getElementById('qsTopicSelected');
+    if (!span) return;
+    if (checked.length === 0) span.textContent = 'Chưa chọn chủ đề';
+    else if (checked.length === allLabels.length) span.textContent = 'Tất cả chủ đề';
+    else span.textContent = `${checked.length} chủ đề`;
+    updateStepperState();
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('qsTopicDropdown');
+    const list = document.getElementById('qsTopicList');
+    if (dd && list && !dd.contains(e.target)) {
+      list.classList.remove('open');
+      document.getElementById('qsTopicTrigger')?.classList.remove('open');
+    }
+  });
+
+  function adjustTime(delta) {
+    const minEl = document.getElementById('qsTimeMinutes');
+    const secEl = document.getElementById('qsTimeSeconds');
+    if (!minEl || !secEl) return;
+    let total = parseInt(minEl.textContent) * 60 + parseInt(secEl.textContent);
+    total = Math.max(0, total + delta);
+    const min = Math.floor(total / 60);
+    const sec = total % 60;
+    minEl.textContent = String(min).padStart(2, '0');
+    secEl.textContent = String(sec).padStart(2, '0');
+  }
+
+  function getTimeLimit() {
+    const min = parseInt(document.getElementById('qsTimeMinutes')?.textContent || '0');
+    const sec = parseInt(document.getElementById('qsTimeSeconds')?.textContent || '30');
+    return min * 60 + sec;
+  }
+
+  function adjustWordCount(delta) {
+    const input = document.getElementById('qsWordCount');
+    if (!input) return;
+    const hasTopics = getAvailableWords() > 0;
+    if (!hasTopics && delta > 0) {
+      input.value = 0;
+      setTopicError();
+      setWordNote('Vui lòng chọn chủ đề trước');
+      return;
+    }
+    clearTopicError();
+    const min = parseInt(input.min) || 5;
+    const max = parseInt(input.max) || 100;
+    let val = parseInt(input.value) || 20;
+    val = Math.max(min, Math.min(max, val + delta));
+    input.value = val;
+    updateStepperState();
+  }
+
   function openQuizSettingsModal() {
-    const sel = document.getElementById('qsWordCount');
-    if (sel) sel.value = '20';
+    const input = document.getElementById('qsWordCount');
+    if (input) input.value = '20';
     document.querySelectorAll('.qs-skill-check').forEach(el => {
       const cb = el.querySelector('input');
-      if (cb) { cb.checked = el.dataset.skill === 'listening'; }
-      el.classList.toggle('is-checked', cb && cb.checked);
+      if (cb) cb.checked = false;
+      el.classList.remove('is-checked');
     });
+    resetTopicSelection();
     document.getElementById('quizSettingsModal').style.display = 'flex';
-    document.querySelectorAll('.qs-modal-topic-btn').forEach(b => b.classList.add('is-selected'));
     setTimeout(() => document.getElementById('qsStartBtn')?.focus(), 50);
+  }
+
+  function resetTopicSelection() {
+    const allLabels = document.querySelectorAll('#qsTopicList .qs-topic-option');
+    allLabels.forEach(l => {
+      const cb = l.querySelector('input');
+      if (cb) cb.checked = false;
+      l.classList.remove('is-checked');
+    });
+    const input = document.getElementById('qsWordCount');
+    if (input) { input.value = '20'; input.max = '100'; }
+    const plusBtn = document.querySelector('.qs-stepper-btn:last-child');
+    if (plusBtn) { plusBtn.classList.remove('disabled'); plusBtn.disabled = false; }
+    const maxBtn = document.getElementById('qsMaxBtn');
+    if (maxBtn) maxBtn.disabled = true;
+    const minEl = document.getElementById('qsTimeMinutes');
+    const secEl = document.getElementById('qsTimeSeconds');
+    if (minEl) minEl.textContent = '10';
+    if (secEl) secEl.textContent = '00';
+    setWordNote('');
+    const span = document.getElementById('qsTopicSelected');
+    if (span) span.textContent = 'Chưa chọn chủ đề';
+    clearTopicError();
+  }
+
+  function setTopicError() {
+    const trigger = document.getElementById('qsTopicTrigger');
+    if (trigger) trigger.classList.add('has-error');
+  }
+
+  function clearTopicError() {
+    const trigger = document.getElementById('qsTopicTrigger');
+    if (trigger) trigger.classList.remove('has-error');
   }
 
   document.getElementById('qsSkills')?.addEventListener('click', (e) => {
@@ -1604,9 +2129,10 @@
     if (!label) return;
     const cb = label.querySelector('input');
     if (!cb) return;
-    const wasChecked = cb.checked;
-    cb.checked = !wasChecked;
-    label.classList.toggle('is-checked', !wasChecked);
+    cb.checked = true;
+    document.querySelectorAll('#qsSkills .qs-skill-check').forEach(l => {
+      l.classList.toggle('is-checked', l === label);
+    });
   });
 
   function closeQuizSettingsModal() {
@@ -1626,52 +2152,41 @@
 
     const wordCount = parseInt(document.getElementById('qsWordCount')?.value || '20', 10);
 
+    const topicIds = [];
+    document.querySelectorAll('#qsTopicList .qs-topic-option[data-value]:not([data-value="all"])').forEach(l => {
+      const cb = l.querySelector('input');
+      if (cb && cb.checked) topicIds.push(l.dataset.value);
+    });
+
+    if (!topicIds.length) {
+      showToast('Vui lòng chọn ít nhất một chủ đề!', 'error');
+      setTopicError();
+      return;
+    }
+
     closeQuizSettingsModal();
-    document.body.style.overflow = 'hidden';
-    document.getElementById('quizFullscreen').style.display = 'block';
-    
-    initQuiz({ skills, wordCount });
+    const ids = topicIds.join(',');
+    window.location.href = `writing-quiz.html?topicIds=${ids}&wordCount=${wordCount}&timeLimit=${getTimeLimit()}`;
   }
 
   // ===== QUIZ LOGIC =====
-  const VOCABULARY = (() => {
-    const w = (id, en, vi, emoji, pos, diff, pool) => ({ id, english: en, vietnamese: vi, emoji, pos, difficulty: diff, distractorPool: pool });
-    return [
-      // EASY (20)
-      w(1,'Apple','Quả táo','🍎','noun','easy',['food']), w(2,'Cat','Con mèo','🐱','noun','easy',['animal']),
-      w(3,'Dog','Con chó','🐶','noun','easy',['animal']), w(4,'Book','Quyển sách','📚','noun','easy',['object']),
-      w(5,'Water','Nước','💧','noun','easy',['food']), w(6,'Sun','Mặt trời','☀️','noun','easy',['nature']),
-      w(7,'Moon','Mặt trăng','🌙','noun','easy',['nature']), w(8,'House','Ngôi nhà','🏠','noun','easy',['object']),
-      w(9,'Car','Xe hơi','🚗','noun','easy',['object']), w(10,'Tree','Cái cây','🌳','noun','easy',['nature']),
-      w(11,'Fish','Con cá','🐟','noun','easy',['animal']), w(12,'Bird','Con chim','🐦','noun','easy',['animal']),
-      w(13,'Flower','Bông hoa','🌸','noun','easy',['nature']), w(14,'Star','Ngôi sao','⭐','noun','easy',['nature']),
-      w(15,'Bread','Bánh mì','🍞','noun','easy',['food']), w(16,'Milk','Sữa','🥛','noun','easy',['food']),
-      w(17,'Eye','Con mắt','👁️','noun','easy',['body']), w(18,'Hand','Bàn tay','✋','noun','easy',['body']),
-      w(19,'Happy','Vui vẻ','😊','adjective','easy',['emotion']), w(20,'Run','Chạy','🏃','verb','easy',['action']),
-      // MEDIUM (20)
-      w(21,'Elephant','Con voi','🐘','noun','medium',['animal']), w(22,'Mountain','Ngọn núi','⛰️','noun','medium',['nature']),
-      w(23,'Computer','Máy tính','💻','noun','medium',['tech']), w(24,'Rainbow','Cầu vồng','🌈','noun','medium',['nature']),
-      w(25,'Butterfly','Con bướm','🦋','noun','medium',['animal']), w(26,'Diamond','Kim cương','💎','noun','medium',['object']),
-      w(27,'Library','Thư viện','📚','noun','medium',['place']), w(28,'Adventure','Cuộc phiêu lưu','🗺️','noun','medium',['action']),
-      w(29,'Delicious','Ngon','😋','adjective','medium',['emotion']), w(30,'Brave','Dũng cảm','🦁','adjective','medium',['emotion']),
-      w(31,'Whisper','Thì thầm','🤫','verb','medium',['action']), w(32,'Explore','Khám phá','🔍','verb','medium',['action']),
-      w(33,'Mysterious','Bí ẩn','🔮','adjective','medium',['emotion']), w(34,'Fragile','Mỏng manh','🫧','adjective','medium',['emotion']),
-      w(35,'Biscuit','Bánh quy','🍪','noun','medium',['food']), w(36,'Umbrella','Ô dù','☂️','noun','medium',['object']),
-      w(37,'Pancake','Bánh kếp','🥞','noun','medium',['food']), w(38,'Volcano','Núi lửa','🌋','noun','medium',['nature']),
-      w(39,'Treasure','Kho báu','💎','noun','medium',['object']), w(40,'Festival','Lễ hội','🎉','noun','medium',['event']),
-      // HARD (15)
-      w(41,'Catastrophe','Thảm họa','💥','noun','hard',['event']), w(42,'Serendipity','Sự tình cờ may mắn','🍀','noun','hard',['emotion']),
-      w(43,'Ubiquitous','Phổ biến khắp nơi','🌍','adjective','hard',['emotion']), w(44,'Ephemeral','Phù du, chóng tàn','🕊️','adjective','hard',['emotion']),
-      w(45,'Eloquent','Hùng biện','🎙️','adjective','hard',['emotion']), w(46,'Resilient','Kiên cường','💪','adjective','hard',['emotion']),
-      w(47,'Effervescent','Sủi bọt, sôi nổi','🥤','adjective','hard',['emotion']), w(48,'Enigma','Điều bí ẩn','❓','noun','hard',['object']),
-      w(49,'Petrichor','Mùi đất sau mưa','🌧️','noun','hard',['nature']), w(50,'Solitude','Sự cô đơn','🌙','noun','hard',['emotion']),
-      w(51,'Resplendent','Lộng lẫy','✨','adjective','hard',['emotion']), w(52,'Ineffable','Không thể diễn tả','😶','adjective','hard',['emotion']),
-      w(53,'Melancholy','U sầu','🌧️','noun','hard',['emotion']), w(54,'Luminous','Phát sáng','💡','adjective','hard',['emotion']),
-      w(55,'Cacophony','Âm thanh hỗn loạn','📢','noun','hard',['event']),
-    ];
-  })();
+  function getQuizWords(topicIds) {
+    let words = VM.words || [];
+    if (topicIds && topicIds.length) {
+      words = words.filter(w => topicIds.includes(String(w.topic_id)));
+    }
+    return words.map(w => ({
+      id: w.id,
+      english: w.en,
+      vietnamese: w.vi,
+      pos: w.type || 'noun',
+      image: w.image || null,
+      ipa: w.ipa || '',
+      example: w.example || '',
+    }));
+  }
 
-  const qfState = { questions: [], currentIndex: 0, answers: [], settings: null, currentListeningAnswer: null };
+  const qfState = { questions: [], currentIndex: 0, answers: [], settings: null, currentListeningAnswer: null, timerInterval: null, timeLeft: 0, totalTime: 0 };
   let qfRecognition = null, qfIsRecording = false;
 
   function qf(id) { return document.getElementById(id); }
@@ -1682,22 +2197,57 @@
     return a;
   }
 
-  function generateListeningOptions(vocab) {
-    const pool = [...new Set(VOCABULARY.filter(v => v.distractorPool.some(p => vocab.distractorPool.includes(p)) && v.id !== vocab.id).map(v => v.vietnamese))];
-    const distractors = shuffleArray(pool).slice(0, 3);
+  function generateListeningOptions(vocab, allWords) {
+    const others = allWords.filter(v => v.id !== vocab.id && v.vietnamese !== vocab.vietnamese);
+    const distractors = shuffleArray(others).slice(0, 3).map(v => v.vietnamese);
     return shuffleArray([vocab.vietnamese, ...distractors]);
   }
 
-  function buildQuestions(settings) {
-    const { skills, wordCount } = settings;
-    const pool = [...VOCABULARY];
-    const total = Math.min(wordCount, pool.length);
-    const picked = shuffleArray(pool).slice(0, total);
-    return picked.map((vocab, i) => ({
-      vocab,
-      skill: skills[i % skills.length],
-      listeningOptions: generateListeningOptions(vocab),
-    }));
+  function startTimer(seconds) {
+    if (qfState.timerInterval) clearInterval(qfState.timerInterval);
+    qfState.timeLeft = seconds;
+    qfState.totalTime = seconds;
+    updateTimerDisplay();
+    qfState.timerInterval = setInterval(() => {
+      qfState.timeLeft--;
+      updateTimerDisplay();
+      if (qfState.timeLeft <= 0) {
+        clearInterval(qfState.timerInterval);
+        qfState.timerInterval = null;
+        showResultsScreen();
+      }
+    }, 1000);
+  }
+
+  function setFlipCard(id, digit) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    if (card.textContent === String(digit)) return;
+    card.textContent = digit;
+  }
+
+  function stopTimer() {
+    if (qfState.timerInterval) {
+      clearInterval(qfState.timerInterval);
+      qfState.timerInterval = null;
+    }
+  }
+
+  function updateTimerDisplay() {
+    const wrap = document.querySelector('.qf-timer-wrap');
+    if (!wrap) return;
+    const min = Math.floor(qfState.timeLeft / 60);
+    const sec = qfState.timeLeft % 60;
+    const str = `${String(min).padStart(2, '0')}${String(sec).padStart(2, '0')}`;
+
+    setFlipCard('qfFlipM1', str[0]);
+    setFlipCard('qfFlipM2', str[1]);
+    setFlipCard('qfFlipS1', str[2]);
+    setFlipCard('qfFlipS2', str[3]);
+
+    wrap.classList.remove('warning', 'danger');
+    if (qfState.timeLeft <= 10) wrap.classList.add('danger');
+    else if (qfState.timeLeft <= 30) wrap.classList.add('warning');
   }
 
   function speakWord(text) {
@@ -1710,17 +2260,27 @@
   }
 
   function initQuiz(settings) {
+    const { skills, wordCount, topicIds } = settings;
+    const pool = getQuizWords(topicIds);
+    if (!pool.length) { showToast('Không có từ vựng trong chủ đề đã chọn!', 'error'); return; }
+
+    const total = Math.min(wordCount, pool.length);
+    const picked = shuffleArray(pool).slice(0, total);
+    qfState.questions = picked.map((vocab, i) => ({
+      vocab,
+      skill: skills[i % skills.length],
+      listeningOptions: generateListeningOptions(vocab, pool),
+    }));
+
     qfState.settings = settings;
-    qfState.questions = buildQuestions(settings);
     qfState.currentIndex = 0;
     qfState.answers = [];
     qfState.currentListeningAnswer = null;
 
     qf('qfResults').style.display = 'none';
     qf('qfQuestionArea').style.display = 'block';
-    qf('qfBackBtn').style.display = '';
-    qf('qfSubmitBtn').style.display = '';
-    qf('qfNextBtn').style.display = '';
+
+    startTimer(settings.timeLimit || 600);
 
     loadQuestion();
   }
@@ -1744,20 +2304,30 @@
     const skillTag = qf('qfSkillTag');
     if (skillTag) skillTag.textContent = skillLabel[q.skill] || 'LISTENING';
 
-    const emoji = qf('qfEmoji');
-    if (emoji) emoji.textContent = v.emoji;
+    const img = qf('qfWordImage');
+    const media = qf('qfWordFrame')?.querySelector('.qf-media');
+    if (img && media) {
+      if (v.image) {
+        img.src = v.image;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
 
     const wordEl = qf('qfWord');
-    if (wordEl) wordEl.textContent = v.english;
-
-    const posEl = qf('qfPos');
-    if (posEl) posEl.textContent = v.pos;
+    if (wordEl) wordEl.textContent = q.skill === 'writing' ? v.vietnamese : v.english;
 
     const prompt = qf('qfPrompt');
     if (prompt) {
-      const prompts = { listening: 'Chọn nghĩa đúng:', speaking: 'Đọc to từ này:', writing: 'Gõ nghĩa tiếng Việt:' };
+      const prompts = { listening: 'Chọn nghĩa đúng:', speaking: 'Đọc to từ này:', writing: 'Gõ từ tiếng Anh:' };
       prompt.textContent = prompts[q.skill] || '';
     }
+
+    // Hide extra word info (shown only after submit)
+    ['qfInfoVi', 'qfInfoIpa', 'qfInfoPos', 'qfInfoExample'].forEach(id => {
+      const el = qf(id); if (el) el.textContent = '';
+    });
 
     qf('qfPaneListening').style.display = q.skill === 'listening' ? 'block' : 'none';
     qf('qfPaneSpeaking').style.display = q.skill === 'speaking' ? 'block' : 'none';
@@ -1767,18 +2337,14 @@
     if (q.skill === 'speaking') resetSpeakingUI();
     if (q.skill === 'writing') resetWritingUI();
 
-    const fb = qf('qfFeedbackLine');
-    if (fb) fb.style.display = 'none';
+    const card = qf('qfQuestionArea')?.querySelector('.qf-question-card');
+    if (card) card.classList.remove('is-correct', 'is-wrong');
+    document.getElementById('quizFullscreen')?.classList.remove('is-correct', 'is-wrong');
 
-    qf('qfSubmitBtn').disabled = q.skill === 'listening';
-    qf('qfNextBtn').disabled = true;
+    const checkBtn = qf('qfWritingCheckBtn');
+    if (checkBtn) checkBtn.textContent = 'Kiểm tra ↵';
+
     qfState.currentListeningAnswer = null;
-
-    // Speech button
-    const speakBtn = qf('qfSpeakBtn');
-    if (speakBtn) {
-      speakBtn.onclick = () => speakWord(v.english);
-    }
 
     updateProgress();
   }
@@ -1800,7 +2366,7 @@
         grid.querySelectorAll('.qf-option-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         qfState.currentListeningAnswer = btn.dataset.value;
-        qf('qfSubmitBtn').disabled = false;
+        submitAnswer();
       });
     });
   }
@@ -1818,6 +2384,8 @@
   function resetWritingUI() {
     const input = qf('qfWritingInput');
     if (input) { input.value = ''; input.disabled = false; input.focus(); }
+    const checkBtn = qf('qfWritingCheckBtn');
+    if (checkBtn) { checkBtn.disabled = true; checkBtn.textContent = 'Kiểm tra ↵'; }
   }
 
   function submitAnswer() {
@@ -1844,27 +2412,50 @@
       correct = norm(userAnswer).includes(norm(v.english)) || norm(v.english).includes(norm(userAnswer));
     } else if (q.skill === 'writing') {
       userAnswer = qf('qfWritingInput')?.value || '';
-      const norm = s => s.toLowerCase().replace(/[\u0300-\u036f]/g, '').normalize('NFD').replace(/[^a-z0-9\s]/g, '').trim();
-      correct = norm(userAnswer) === norm(v.vietnamese);
+      const norm = s => s.toLowerCase().replace(/[^a-z\s]/g, '').trim();
+      correct = norm(userAnswer) === norm(v.english);
       qf('qfWritingInput').disabled = true;
+      if (qf('qfWritingCheckBtn')) qf('qfWritingCheckBtn').disabled = true;
     }
 
-    qfState.answers.push({ vocabId: v.id, english: v.english, vietnamese: v.vietnamese, emoji: v.emoji, skill: q.skill, userAnswer, correct, skipped: false });
-    qf('qfSubmitBtn').disabled = true;
-    qf('qfNextBtn').disabled = false;
+    qfState.answers.push({ vocabId: v.id, english: v.english, vietnamese: v.vietnamese, skill: q.skill, userAnswer, correct, skipped: false });
 
-    const fb = qf('qfFeedbackLine');
-    if (fb) {
-      fb.style.display = 'flex';
-      fb.className = 'qf-feedback-line ' + (correct ? 'is-correct' : 'is-wrong');
-      const icon = fb.querySelector('i');
-      if (icon) icon.className = 'ph ph-' + (correct ? 'check-circle' : 'x-circle');
-      const txt = fb.querySelector('span');
-      if (txt) txt.textContent = correct ? 'Chính xác!' : `Sai! Đáp án: ${v.vietnamese}`;
+    const card = qf('qfQuestionArea')?.querySelector('.qf-question-card');
+    const fullscreen = document.getElementById('quizFullscreen');
+    if (card) {
+      card.classList.remove('is-correct', 'is-wrong');
+      card.classList.add(correct ? 'is-correct' : 'is-wrong');
+      fullscreen?.classList.remove('is-correct', 'is-wrong');
+      fullscreen?.classList.add(correct ? 'is-correct' : 'is-wrong');
     }
+
+    // Show English word after submit (for writing it was showing Vietnamese)
+    const wordEl = qf('qfWord');
+    if (wordEl) wordEl.textContent = v.english;
+    qf('qfInfoVi').textContent = v.vietnamese;
+    qf('qfInfoIpa').textContent = v.ipa || '—';
+    qf('qfInfoPos').textContent = v.pos;
+    qf('qfInfoExample').textContent = v.example || '—';
+
+    let count = 3;
+    const checkBtn = qf('qfWritingCheckBtn');
+    if (checkBtn) checkBtn.textContent = `Chuyển ${count}s`;
+    qfState._nextTimer = setInterval(() => {
+      count--;
+      if (count <= 0) {
+        clearInterval(qfState._nextTimer);
+        qfState._nextTimer = null;
+        if (document.getElementById('quizFullscreen').style.display === 'none') return;
+        if (checkBtn) checkBtn.textContent = 'Kiểm tra ↵';
+        nextQuestion();
+      } else {
+        if (checkBtn) checkBtn.textContent = `Chuyển ${count}s`;
+      }
+    }, 1000);
   }
 
   function nextQuestion() {
+    if (qfState._nextTimer) { clearInterval(qfState._nextTimer); qfState._nextTimer = null; }
     qfState.currentIndex++;
     if (qfState.currentIndex >= qfState.questions.length) {
       showResultsScreen();
@@ -1876,9 +2467,6 @@
   function showResultsScreen() {
     qf('qfQuestionArea').style.display = 'none';
     qf('qfResults').style.display = 'block';
-    qf('qfBackBtn').style.display = 'none';
-    qf('qfSubmitBtn').style.display = 'none';
-    qf('qfNextBtn').style.display = 'none';
 
     const total = qfState.questions.length;
     const correct = qfState.answers.filter(a => a.correct && !a.skipped).length;
@@ -1889,7 +2477,7 @@
     // Fill unanswered as skipped
     for (let i = qfState.answers.length; i < total; i++) {
       const q = qfState.questions[i];
-      qfState.answers.push({ vocabId: q.vocab.id, english: q.vocab.english, vietnamese: q.vocab.vietnamese, emoji: q.vocab.emoji, skill: q.skill, userAnswer: '', correct: false, skipped: true });
+      qfState.answers.push({ vocabId: q.vocab.id, english: q.vocab.english, vietnamese: q.vocab.vietnamese, skill: q.skill, userAnswer: '', correct: false, skipped: true });
     }
 
     const progressFill = qf('qfProgressFill');
@@ -1923,6 +2511,10 @@
   }
 
   function closeQuiz() {
+    stopTimer();
+    if (qfState._nextTimer) { clearInterval(qfState._nextTimer); qfState._nextTimer = null; }
+    const checkBtn = qf('qfWritingCheckBtn');
+    if (checkBtn) checkBtn.textContent = 'Kiểm tra ↵';
     if (qfRecognition) { try { qfRecognition.abort(); } catch(e) {} }
     qfIsRecording = false;
     document.getElementById('quizFullscreen').style.display = 'none';
@@ -1949,7 +2541,7 @@
         qfIsRecording = false;
         qf('qfRecordBtn')?.classList.remove('recording');
         qf('qfSpeakingStatus').textContent = 'Đã nhận diện!';
-        qf('qfSubmitBtn').disabled = false;
+        submitAnswer();
       } else {
         qf('qfSpeakingStatus').textContent = 'Đang nghe...';
       }
@@ -1967,14 +2559,7 @@
 
   // Event listeners for quiz
   initRecognition();
-  qf('qfSpeakBtn')?.addEventListener('click', () => {
-    const q = qfState.questions[qfState.currentIndex];
-    if (q) speakWord(q.vocab.english);
-  });
-  qf('qfSubmitBtn')?.addEventListener('click', submitAnswer);
-  qf('qfNextBtn')?.addEventListener('click', nextQuestion);
   qf('qfCloseBtn')?.addEventListener('click', closeQuiz);
-  qf('qfBackBtn')?.addEventListener('click', closeQuiz);
   qf('qfRetakeBtn')?.addEventListener('click', retakeQuiz);
   qf('qfChangeSettingsBtn')?.addEventListener('click', closeQuiz);
   qf('qfRecordBtn')?.addEventListener('click', () => {
@@ -1997,9 +2582,14 @@
       showToast('Lỗi micro', 'error');
     }
   });
-  qf('qfWritingInput')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !qf('qfSubmitBtn').disabled) submitAnswer();
+  qf('qfWritingInput')?.addEventListener('input', () => {
+    const btn = qf('qfWritingCheckBtn');
+    if (btn) btn.disabled = !qf('qfWritingInput')?.value.trim();
   });
+  qf('qfWritingInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !qf('qfWritingCheckBtn').disabled) submitAnswer();
+  });
+  qf('qfWritingCheckBtn')?.addEventListener('click', submitAnswer);
 
   function showToast(msg,type='success'){
     const t=document.createElement('div');

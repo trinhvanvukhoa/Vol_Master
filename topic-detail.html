@@ -2106,6 +2106,232 @@
     #wordList .wc-vi-word { font-size: 1.08rem !important; }
     #wordList .wc-audio-row { top: 10px !important; right: 52px !important; }
   }
+  /* ===== QUIZ SETTINGS MODAL (from topics.html) ===== */
+  .qs-modal-card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    animation: pop-in .3s cubic-bezier(.2, .8, .2, 1);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body.dark .qs-modal-card { background: #fff; }
+  body.dark .qs-modal-card .qs-field-label { color: #0f172a; }
+  body.dark .qs-modal-card .qs-form-select { background-color: #fff; color: #0f172a; border-color: #E2E8F0; }
+  body.dark .qs-modal-card .qs-modal-topic-btn { background: #fff; border-color: #E2E8F0; color: #0f172a; }
+  body.dark .qs-modal-card .qs-skill-check { background: #fff; border-color: #E2E8F0; }
+  body.dark .qs-modal-card .qs-skill-check span { color: #475569; }
+  body.dark .qs-modal-card .qs-skill-check i { color: #94a3b8; }
+  body.dark .qs-modal-header { background: #fff; color: #0f172a; border-bottom-color: #E2E8F0; }
+  body.dark .qs-modal-header h3 i { color: #F59E0B; }
+  body.dark .qs-modal-close { background: #FEE2E2; color: #DC2626; }
+  body.dark .qs-modal-close:hover { background: #FECACA; }
+
+  .qs-modal-header {
+    padding: 22px 26px;
+    background: #fff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .qs-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.3px;
+  }
+  .qs-modal-header h3 i { color: #F59E0B; }
+  .qs-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #FEE2E2;
+    color: #DC2626;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .qs-modal-close:hover { background: #FECACA; transform: rotate(90deg); }
+
+  .qs-modal-body {
+    padding: 24px 26px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .qs-field-group { margin-bottom: 22px; }
+  .qs-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  body.dark .qs-field-label { color: #f1f5f9; }
+  .qs-field-label i { color: #6366F1; font-size: 18px; }
+
+  .qs-skill-check-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .qs-skill-check {
+    position: relative;
+    padding: 16px 8px;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s ease;
+  }
+  body.dark .qs-skill-check { background: #fff; border-color: #E2E8F0; }
+  .qs-skill-check input { position: absolute; opacity: 0; pointer-events: none; }
+  .qs-skill-check i { font-size: 26px; color: #94a3b8; display: block; margin-bottom: 4px; transition: color .2s ease; }
+  .qs-skill-check span { font-size: 13px; font-weight: 600; color: #475569; }
+  body.dark .qs-skill-check span { color: #cbd5e1; }
+  .qs-skill-check:hover { border-color: #8B5CF6; transform: translateY(-2px); }
+  .qs-skill-check.is-checked {
+    border-color: #F59E0B;
+    background: #FEF3C7;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.2);
+  }
+  body.dark .qs-skill-check.is-checked { background: #451A03; }
+  .qs-skill-check.is-checked i,
+  .qs-skill-check.is-checked span { color: #B45309; font-weight: 800; }
+  body.dark .qs-skill-check.is-checked i,
+  body.dark .qs-skill-check.is-checked span { color: #FBBF24; }
+
+  .qs-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    width: 160px;
+  }
+  body.dark .qs-stepper { background: #fff; border-color: #E2E8F0; }
+  .qs-stepper-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+  .qs-stepper-btn:hover { background: #F1F5F9; color: #0f172a; }
+  body.dark .qs-stepper-btn:hover { background: #E2E8F0; }
+  .qs-stepper-btn.disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+  .qs-word-note { font-size: 12px; font-weight: 600; color: #EF4444; margin-top: 0; min-height: 0; }
+  .qs-word-note.visible { margin-top: 8px; }
+
+  .qs-max-btn {
+    height: 44px;
+    padding: 0 18px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+    white-space: nowrap;
+  }
+  .qs-max-btn:hover { border-color: #F59E0B; color: #B45309; background: #FEF3C7; }
+  .qs-max-btn:disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+
+  .qs-time-picker {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    width: 180px;
+  }
+  body.dark .qs-time-picker { background: #fff; border-color: #E2E8F0; }
+  .qs-time-btn {
+    width: 40px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+  .qs-time-btn:hover { background: #F1F5F9; color: #0f172a; }
+  .qs-time-display {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 44px;
+    border-left: 2px solid #E2E8F0;
+    border-right: 2px solid #E2E8F0;
+    background: #fff;
+  }
+  body.dark .qs-time-display { background: #fff; border-color: #E2E8F0; }
+  .qs-time-unit {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    min-width: 28px;
+    text-align: center;
+  }
+  .qs-time-colon { font-size: 18px; font-weight: 800; color: #94a3b8; }
+  .qs-modal-footer {
+    padding: 18px 26px;
+    border-top: 1px solid #E2E8F0;
+    background: #fff;
+    display: flex;
+    gap: 10px;
+  }
+  body.dark .qs-modal-footer { background: #fff; border-color: #E2E8F0; }
+  .qs-modal-footer button { flex: 1; }
+
+  .qs-topic-info {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    border: 2px solid #F59E0B;
+    border-radius: 12px;
+    background: #FEF3C7;
+    font-size: 13px; font-weight: 700; color: #B45309;
+  }
+  .qs-topic-info i { font-size: 18px; color: #F59E0B; }
 </style>
 </head>
 <body class="topic-detail-page">
@@ -2419,6 +2645,98 @@
   </div>
 </div>
 
+
+<!-- Quiz Settings Modal (giống topics.html) -->
+<div class="modal-overlay" id="quizSettingsModal" onclick="if(event.target===this)closeQuizSettingsModal()">
+  <div class="qs-modal-card">
+    <div class="qs-modal-header">
+      <h3> Kiểm tra từ vựng</h3>
+      <button class="qs-modal-close" onclick="closeQuizSettingsModal()" aria-label="Đóng"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="qs-modal-body">
+      <form id="qsForm" novalidate>
+        <!-- Skills -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-lightning"></i>
+            <span>Kỹ năng</span>
+          </label>
+          <div class="qs-skill-check-group" id="qsSkills">
+            <label class="qs-skill-check is-checked" data-skill="listening">
+              <input type="radio" name="qsSkill" value="listening" checked>
+              <i class="ph ph-ear"></i>
+              <span>Nghe</span>
+            </label>
+            <label class="qs-skill-check" data-skill="speaking">
+              <input type="radio" name="qsSkill" value="speaking">
+              <span style="font-size:45px;line-height:1;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;"><span style="font-size:56px;">🇬🇧</span><span style="color:#94a3b8;font-size:22px;font-weight:700;">→</span><span style="font-size:56px;">🇻🇳</span></span>
+            </label>
+            <label class="qs-skill-check" data-skill="writing">
+              <input type="radio" name="qsSkill" value="writing">
+              <span style="font-size:45px;line-height:1;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;"><span style="font-size:56px;">🇻🇳</span><span style="color:#94a3b8;font-size:22px;font-weight:700;">→</span><span style="font-size:56px;">🇬🇧</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Current Topic -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-books"></i>
+            <span>Chủ đề</span>
+          </label>
+          <div class="qs-topic-info" id="qsTopicInfo">
+            <i class="ph ph-book-open"></i>
+            <span id="qsTopicName">Đang tải...</span>
+          </div>
+        </div>
+
+        <!-- Word count -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-cards"></i>
+            <span>Số lượng từ</span>
+          </label>
+          <div class="flex items-center gap-3" style="display:flex;align-items:center;gap:12px;">
+            <div class="qs-stepper">
+              <button type="button" class="qs-stepper-btn" onclick="adjustWordCount(-5)">−</button>
+              <input type="number" class="qs-stepper-input" id="qsWordCount" value="20" min="5" max="100" readonly style="width:72px;height:44px;border:none;border-left:2px solid #E2E8F0;border-right:2px solid #E2E8F0;background:#fff;color:#0f172a;font-size:16px;font-weight:800;text-align:center;outline:none;-moz-appearance:textfield;">
+              <button type="button" class="qs-stepper-btn" onclick="adjustWordCount(5)">+</button>
+            </div>
+            <button type="button" class="qs-max-btn" id="qsMaxBtn" onclick="setMaxWords()">Tất cả</button>
+          </div>
+          <div class="qs-word-note" id="qsWordNote"></div>
+        </div>
+
+        <!-- Time per question -->
+        <div class="qs-field-group">
+          <label class="qs-field-label">
+            <i class="ph ph-clock"></i>
+            <span>Thời gian mỗi câu</span>
+          </label>
+          <div class="qs-time-picker">
+            <button type="button" class="qs-time-btn" onclick="adjustTime(-30)">−</button>
+            <div class="qs-time-display">
+              <span class="qs-time-unit" id="qsTimeMinutes">10</span>
+              <span class="qs-time-colon">:</span>
+              <span class="qs-time-unit" id="qsTimeSeconds">00</span>
+            </div>
+            <button type="button" class="qs-time-btn" onclick="adjustTime(30)">+</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="qs-modal-footer">
+      <button type="button" style="flex:1;height:44px;border-radius:12px;border:none;background:#F1F5F9;color:#64748b;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit;" onclick="closeQuizSettingsModal()">
+        <i class="ph ph-x-circle"></i> Đóng
+      </button>
+      <button type="button" style="flex:1;height:44px;border-radius:12px;border:none;background:#2563EB;color:white;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(37,99,235,0.3);font-family:inherit;" id="qsStartBtn" onclick="startQuizFromDetail()">
+        <i class="ph ph-play"></i> Bắt đầu kiểm tra
+      </button>
+    </div>
+  </div>
+</div>
 
 <div class="toast-container" id="toastContainer"></div>
 
@@ -3231,7 +3549,134 @@
   }
 
   function startStudy() { window.location.href = `study.html?topicId=${topicId}`; }
-  function startQuiz() { window.location.href = `quiz.html?topicId=${topicId}`; }
+
+  // ===== QUIZ SETTINGS MODAL (giống topics.html) =====
+  function startQuiz() {
+    if (!topicWords || topicWords.length < 4) {
+      showToast('Cần ít nhất 4 từ vựng để làm bài kiểm tra!', 'warning');
+      return;
+    }
+    // Reset settings
+    document.querySelectorAll('.qs-skill-check').forEach(el => {
+      const cb = el.querySelector('input');
+      if (cb) cb.checked = false;
+      el.classList.remove('is-checked');
+    });
+    // Default: listening
+    const defaultSkill = document.querySelector('.qs-skill-check[data-skill="listening"]');
+    if (defaultSkill) {
+      const cb = defaultSkill.querySelector('input');
+      if (cb) cb.checked = true;
+      defaultSkill.classList.add('is-checked');
+    }
+
+    const input = document.getElementById('qsWordCount');
+    if (input) { input.value = String(Math.min(topicWords.length, 20)); input.max = String(topicWords.length); }
+
+    // Show current topic name
+    const nameEl = document.getElementById('qsTopicName');
+    if (nameEl && currentTopic) nameEl.textContent = currentTopic.name;
+
+    // Update max button
+    const maxBtn = document.getElementById('qsMaxBtn');
+    if (maxBtn) maxBtn.disabled = false;
+
+    setWordNote('');
+    document.getElementById('quizSettingsModal').style.display = 'flex';
+  }
+
+  function closeQuizSettingsModal() {
+    document.getElementById('quizSettingsModal').style.display = 'none';
+  }
+
+  function startQuizFromDetail() {
+    const skills = [];
+    document.querySelectorAll('.qs-skill-check').forEach(el => {
+      const cb = el.querySelector('input');
+      if (cb && cb.checked) skills.push(cb.value);
+    });
+    if (!skills.length) {
+      showToast('Vui lòng chọn ít nhất một kỹ năng!', 'error');
+      return;
+    }
+
+    const wordCount = parseInt(document.getElementById('qsWordCount')?.value || '20', 10);
+    if (!wordCount || wordCount < 4) {
+      showToast('Số lượng từ phải ít nhất 4!', 'error');
+      return;
+    }
+
+    closeQuizSettingsModal();
+    const skill = skills[0];
+    const pageMap = { speaking: 'learn-en-vi.html', listening: 'listen.html', writing: 'writing-quiz.html' };
+    const page = pageMap[skill] || 'writing-quiz.html';
+    window.location.href = `${page}?topicIds=${topicId}&wordCount=${wordCount}&timeLimit=${getTimeLimit()}`;
+  }
+
+  function adjustWordCount(delta) {
+    const input = document.getElementById('qsWordCount');
+    if (!input) return;
+    const min = parseInt(input.min) || 5;
+    const max = parseInt(input.max) || topicWords.length;
+    let val = parseInt(input.value) || 20;
+    val = Math.max(min, Math.min(max, val + delta));
+    input.value = val;
+    updateStepperState();
+  }
+
+  function setMaxWords() {
+    const input = document.getElementById('qsWordCount');
+    if (!input) return;
+    input.value = input.max || topicWords.length;
+    updateStepperState();
+  }
+
+  function setWordNote(text) {
+    const note = document.getElementById('qsWordNote');
+    if (!note) return;
+    note.textContent = text;
+    note.classList.toggle('visible', !!text);
+  }
+
+  function updateStepperState() {
+    const input = document.getElementById('qsWordCount');
+    const plusBtn = document.querySelector('.qs-stepper-btn:last-child');
+    const maxVal = parseInt(input?.max) || topicWords.length;
+    if (plusBtn) {
+      const atMax = parseInt(input?.value || 0) >= maxVal;
+      plusBtn.classList.toggle('disabled', atMax);
+      plusBtn.disabled = atMax;
+    }
+  }
+
+  function adjustTime(delta) {
+    const minEl = document.getElementById('qsTimeMinutes');
+    const secEl = document.getElementById('qsTimeSeconds');
+    if (!minEl || !secEl) return;
+    let total = parseInt(minEl.textContent) * 60 + parseInt(secEl.textContent);
+    total = Math.max(0, total + delta);
+    const min = Math.floor(total / 60);
+    const sec = total % 60;
+    minEl.textContent = String(min).padStart(2, '0');
+    secEl.textContent = String(sec).padStart(2, '0');
+  }
+
+  function getTimeLimit() {
+    const min = parseInt(document.getElementById('qsTimeMinutes')?.textContent || '0');
+    const sec = parseInt(document.getElementById('qsTimeSeconds')?.textContent || '30');
+    return min * 60 + sec;
+  }
+
+  document.getElementById('qsSkills')?.addEventListener('click', (e) => {
+    const label = e.target.closest('.qs-skill-check');
+    if (!label) return;
+    const cb = label.querySelector('input');
+    if (!cb) return;
+    cb.checked = true;
+    document.querySelectorAll('#qsSkills .qs-skill-check').forEach(l => {
+      l.classList.toggle('is-checked', l === label);
+    });
+  });
 
   // ==== Topic Edit ====
   function openEditTopic() {
@@ -3578,9 +4023,13 @@ Danh sách từ vựng của tôi:
     renderProgressModal();
   }
 
-  // Close modal on Escape key
+  // Close modals on Escape key
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeProgressModal();
+    if (e.key === 'Escape') {
+      const qs = document.getElementById('quizSettingsModal');
+      if (qs && qs.style.display === 'flex') { closeQuizSettingsModal(); return; }
+      closeProgressModal();
+    }
   });
 
   // ===== TOGGLE PROGRESS CARD =====

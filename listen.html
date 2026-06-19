@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nghe từ - VocabMaster</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  .wq-wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .wq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .wq-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wq-back-btn {
+    flex-shrink: 0;
+    border-radius: 99px;
+    padding: 8px 16px;
+    font-size: .85rem;
+    text-decoration: none;
+  }
+
+  .wq-card {
+    background: #E2F2FB;
+    border-radius: 28px;
+    padding: 16px 36px 24px;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    min-height: 65vh;
+  }
+
+  .wq-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .wq-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .wq-timer-wrap { display: flex; align-items: center; }
+  .wq-flip-clock { display: flex; align-items: center; gap: 5px; }
+  .wq-flip-card {
+    width: 48px; height: 58px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 34px; font-weight: 700;
+    color: #0f172a; line-height: 1;
+    transition: background .3s, border-color .3s, color .3s;
+  }
+  .wq-flip-sep {
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: #94a3b8; margin: 0 2px;
+    line-height: 1; padding-top: 6px;
+  }
+  .wq-timer-wrap.warning .wq-flip-card {
+    color: #b45309; border-color: #fcd34d;
+    background: #fffbeb; box-shadow: 0 0 0 1px #fcd34d;
+  }
+  .wq-timer-wrap.danger .wq-flip-card {
+    color: #dc2626; border-color: #fca5a5;
+    background: #fef2f2; box-shadow: 0 0 0 1px #fca5a5;
+  }
+  .wq-timer-wrap.danger .wq-flip-sep { color: #dc2626; }
+  .wq-timer-wrap.danger { animation: wq-pulse 1.2s ease-in-out infinite; }
+  @keyframes wq-pulse { 0%{opacity:1} 50%{opacity:.7} 100%{opacity:1} }
+
+  .wq-progress-wrap { display: flex; align-items: center; gap: 12px; }
+  .wq-progress-bar { width: 160px; height: 8px; background: #cbd5e1; border-radius: 99px; }
+  .wq-progress-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 99px; transition: width .4s ease; width: 0; }
+  .wq-progress-text { font-size: 12px; font-weight: 700; color: #64748b; min-width: 40px; text-align: right; white-space: nowrap; }
+
+  #wqQuestionArea {
+    flex: 1; display: flex; flex-direction: column;
+    width: 100%; gap: 16px;
+    padding: 8px 0;
+  }
+
+  .wq-word-frame {
+    display: flex; flex-direction: column;
+    padding: 28px 32px;
+    background: #fff; border-radius: 18px;
+    border: 1px solid rgba(148,163,184,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    width: 100%; max-width: 600px;
+    height: 200px;
+    margin: 40px auto 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .wq-word-frame-inner {
+    display: grid; grid-template-columns: 100px 1fr; gap: 16px;
+    width: 100%;
+    height: 100%;
+  }
+  .wq-media {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wq-speaker-btn {
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    background: #EEF2FF; border: 2px solid #E2E8F0;
+    border-radius: 50%;
+    font-size: 36px; color: #6366F1;
+    cursor: pointer; transition: all .2s ease;
+  }
+  .wq-speaker-btn:hover { background: #6366F1; color: #fff; border-color: #6366F1; transform: scale(1.05); }
+  .wq-speaker-btn.playing { background: #6366F1; color: #fff; border-color: #6366F1; animation: wq-speaker-pulse .6s ease-in-out infinite; }
+  @keyframes wq-speaker-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+
+  .wq-word-body {
+    display: flex; flex-direction: column; gap: 6px;
+    text-align: left;
+    overflow: hidden;
+  }
+  .sk {
+    position: relative; overflow: hidden;
+  }
+  .sk::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: sk-shimmer 1.2s infinite;
+  }
+  @keyframes sk-shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+  .sk-vi { display:block; width:65%; height:32px; border-radius:8px; background:#e2e8f0; margin-top:4px; }
+  .sk-type { display:inline-block; width:70px; height:24px; border-radius:99px; background:#e2e8f0; margin-top:4px; }
+  .sk-ipa { display:inline-block; width:120px; height:20px; border-radius:6px; background:#e2e8f0; vertical-align:middle; }
+
+
+  .wq-word-body {
+    min-height: 120px;
+  }
+  .wq-en-word {
+    font-size: 2.2rem; font-weight: 800;
+    color: #0f172a; line-height: 1.2;
+    min-height: 44px;
+  }
+  .wq-vi-word {
+    font-size: 1.6rem; font-weight: 700;
+    color: #059669; margin-top: 4px;
+    min-height: 32px;
+  }
+  .wq-type {
+    display: inline-block;
+    font-size: 12px; font-weight: 800; text-transform: uppercase;
+    padding: 3px 12px; border-radius: 99px;
+    background: #EEF2FF; color: #6366F1;
+    width: fit-content;
+    min-height: 24px;
+  }
+  .wq-ipa {
+    font-family: 'Courier New', monospace;
+    font-size: 16px; color: #94a3b8;
+    min-height: 24px;
+  }
+
+  .wq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    min-height: 100px;
+    margin: 0 auto;
+  }
+  .wq-option-btn {
+    padding: 14px 18px;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    text-align: left;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+  }
+  .wq-option-btn.selected { border-color: #6366F1; background: #EEF2FF; box-shadow: 0 4px 12px rgba(99,102,241,0.15); }
+  .wq-option-btn:hover:not(:disabled) { border-color: #8B5CF6; }
+  .wq-option-btn.correct { border-color: #34D399; background: #ECFDF5; color: #065F46; }
+  .wq-option-btn.wrong { border-color: #FCA5A5; background: #FEF2F2; color: #991B1B; }
+  .wq-option-btn:disabled { cursor: not-allowed; opacity: .85; }
+
+  .wq-next-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 99px;
+    background: #6366F1;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .wq-next-btn:hover:not(:disabled) { background: #4F46E5; transform: translateY(-1px); }
+  .wq-next-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .wq-empty {
+    text-align: center; padding: 40px; color: #64748b;
+  }
+  .wq-empty p { font-size: 18px; font-weight: 600; }
+  .wq-empty a { margin-top: 20px; border-radius: 99px; }
+
+  .sk-en { display:block; width:55%; height:44px; border-radius:8px; background:#e2e8f0; }
+
+  @media (max-width: 639px) {
+    .wq-card { padding: 24px 18px; }
+    .wq-en-word { font-size: 1.6rem; }
+    .wq-word-frame-inner { grid-template-columns: 1fr; }
+    .wq-media { max-width: 100px; }
+    .wq-word-body { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<main style="margin-top:var(--nav-h)">
+<div class="wq-wrap">
+  <header class="wq-header">
+    <div class="wq-header-left">
+      <a href="topics.html" class="btn btn-outline btn-sm wq-back-btn"><i class="ph ph-arrow-left"></i> Quay lại</a>
+    </div>
+  </header>
+
+  <div class="wq-card" id="wqCard">
+    <div class="wq-card-header">
+      <div class="wq-timer-wrap">
+        <div class="wq-flip-clock" id="wqTimer">
+          <div class="wq-flip-card" id="wqFlipM1">0</div>
+          <div class="wq-flip-card" id="wqFlipM2">0</div>
+          <span class="wq-flip-sep">:</span>
+          <div class="wq-flip-card" id="wqFlipS1">0</div>
+          <div class="wq-flip-card" id="wqFlipS2">0</div>
+        </div>
+      </div>
+      <div class="wq-header-right">
+        <div class="wq-progress-wrap">
+          <div class="wq-progress-bar"><div class="wq-progress-fill" id="wqProgressFill"></div></div>
+          <span class="wq-progress-text" id="wqProgressText">0 / 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="wqQuestionArea">
+      <div class="wq-word-frame" id="wqWordFrame">
+        <div class="wq-word-frame-inner">
+          <div class="wq-media">
+            <button class="wq-speaker-btn" id="wqSpeakerBtn"><i class="ph ph-speaker-high"></i></button>
+          </div>
+          <div class="wq-word-body">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <div class="wq-en-word" id="wqWord">Apple</div>
+              <div class="wq-ipa" id="wqInfoIpa"></div>
+            </div>
+            <div id="wqInfoContainer">
+              <div class="wq-vi-word" id="wqInfoVi"><div class="sk sk-vi"></div></div>
+              <span class="wq-type" id="wqInfoPos"><div class="sk sk-type"></div></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="wq-options" id="wqOptions"></div>
+      <button class="wq-next-btn" id="wqNextBtn"><i class="ph ph-arrow-right"></i> Tiếp theo</button>
+    </div>
+
+    <div id="wqResults" style="display:none;flex-direction:column;gap:0;max-width:100%;">
+      <div style="margin:20px 0;text-align:center;">
+        <div style="font-size:90px;font-weight:800;" id="wqScorePct">0%</div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a id="wqRedoBtn" href="listen.html" style="display:inline-flex;align-items:center;gap:8px;border:none;border-radius:99px;padding:12px 36px;font-size:15px;font-weight:700;background:#2563EB;color:#fff;text-decoration:none;cursor:pointer;"><i class="ph ph-arrows-clockwise"></i> Làm lại</a>
+      </div>
+      <div style="margin-top:16px;width:100%;">
+        <div style="margin-bottom:12px;">
+          <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0;display:flex;align-items:center;gap:10px;">
+            <span>Chi tiết các thẻ</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#ECFDF5;color:#065F46;padding:3px 10px;border-radius:99px;"><i class="ph ph-check-circle" style="font-size:14px;"></i> <strong id="wqStatCorrect">0</strong></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#FEF2F2;color:#991B1B;padding:3px 10px;border-radius:99px;"><i class="ph ph-x-circle" style="font-size:14px;"></i> <strong id="wqStatWrong">0</strong></span>
+          </h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="wqDetailList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div data-include="footer"></div>
+<script src="js/include-layout.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/api.js"></script>
+<script src="js/speak.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+
+  const state = {
+    words: [],
+    currentIndex: 0,
+    answers: [],
+    hasInteracted: false,
+    autoAdvanceTimeout: null,
+    timeLeft: 0,
+    totalTime: 0,
+    timeLimit: 600,
+    timerInterval: null,
+  };
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function setDigit(id, digit) {
+    const el = document.getElementById(id);
+    if (!el || el.textContent === String(digit)) return;
+    el.textContent = digit;
+  }
+
+  function updateTimer() {
+    const wrap = document.querySelector('.wq-timer-wrap');
+    if (!wrap) return;
+    const min = Math.floor(state.timeLeft / 60);
+    const sec = state.timeLeft % 60;
+    const s = `${String(min).padStart(2,'0')}${String(sec).padStart(2,'0')}`;
+    setDigit('wqFlipM1', s[0]);
+    setDigit('wqFlipM2', s[1]);
+    setDigit('wqFlipS1', s[2]);
+    setDigit('wqFlipS2', s[3]);
+    wrap.classList.remove('warning','danger');
+    if (state.timeLeft <= 10) wrap.classList.add('danger');
+    else if (state.timeLeft <= 30) wrap.classList.add('warning');
+  }
+
+  function startTimer(seconds) {
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    state.timeLeft = seconds;
+    state.totalTime = seconds;
+    updateTimer();
+    state.timerInterval = setInterval(() => {
+      state.timeLeft--;
+      updateTimer();
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+  }
+
+  function updateProgress() {
+    const total = state.words.length;
+    const current = state.currentIndex + 1;
+    const pct = total > 0 ? (current / total) * 100 : 0;
+    const fill = $('wqProgressFill');
+    if (fill) fill.style.width = Math.min(pct, 100) + '%';
+    const txt = $('wqProgressText');
+    if (txt) txt.textContent = `${current} / ${total}`;
+    const label = $('wqNavLabel');
+    if (label) label.textContent = `${current} / ${total}`;
+  }
+
+  function loadWord() {
+    const q = state.words[state.currentIndex];
+    if (!q) return;
+
+    $('wqSpeakerBtn').classList.remove('playing');
+
+    $('wqWord').innerHTML = '<div class="sk sk-en"></div>';
+    $('wqInfoIpa').innerHTML = '<div class="sk sk-ipa"></div>';
+
+    $('wqInfoVi').innerHTML = '<div class="sk sk-vi"></div>';
+    $('wqInfoPos').innerHTML = '<div class="sk sk-type"></div>';
+
+    const nBtn = $('wqNextBtn');
+    if (nBtn) { nBtn.disabled = true; nBtn.innerHTML = `<i class="ph ph-arrow-right"></i> Tiếp theo`; }
+
+    updateProgress();
+    renderOptions(q);
+
+    if (state.hasInteracted) {
+      setTimeout(() => {
+        const btn = $('wqSpeakerBtn');
+        if (btn) btn.click();
+      }, 800);
+    }
+  }
+
+  function generateOptions(vocab) {
+    const others = state.words.filter(v => v.id !== vocab.id && v.vi !== vocab.vi);
+    const distractors = shuffleArray(others).slice(0, 3).map(v => v.vi);
+    return shuffleArray([vocab.vi, ...distractors]);
+  }
+
+  function renderOptions(vocab) {
+    const container = $('wqOptions');
+    if (!container) return;
+    const options = generateOptions(vocab);
+    container.innerHTML = '';
+    const labels = ['A', 'B', 'C', 'D'];
+    options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'wq-option-btn';
+      btn.dataset.value = opt;
+      btn.innerHTML = `<span style="font-weight:800;color:#6366F1;margin-right:12px;flex-shrink:0;">${labels[i]}.</span><span style="text-align:left;">${opt}</span>`;
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        state.hasInteracted = true;
+        const correct = opt === vocab.vi;
+        state.answers[state.currentIndex] = { correct, chosen: opt, word: vocab };
+        container.querySelectorAll('.wq-option-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.value === vocab.vi) b.classList.add('correct');
+          else if (b === btn && !correct) b.classList.add('wrong');
+        });
+        btn.classList.add(correct ? 'correct' : 'wrong');
+        if (!correct) btn.classList.add('selected');
+        const correctBtn = [...container.querySelectorAll('.wq-option-btn')].find(b => b.dataset.value === vocab.vi);
+        if (correctBtn) correctBtn.classList.add('correct');
+        $('wqWord').innerHTML = vocab.en;
+        $('wqInfoVi').innerHTML = vocab.vi;
+        $('wqInfoPos').innerHTML = vocab.type || '';
+        $('wqInfoIpa').innerHTML = vocab.ipa || '';
+        const nBtn = $('wqNextBtn');
+        if (nBtn) nBtn.disabled = false;
+        let countdown = 1;
+        nBtn.innerHTML = `<i class="ph ph-arrow-right"></i> Tiếp theo (${countdown}s)`;
+        const countdownInterval = setInterval(() => {
+          countdown--;
+          if (countdown > 0) nBtn.innerHTML = `<i class="ph ph-arrow-right"></i> Tiếp theo (${countdown}s)`;
+        }, 1000);
+        state.autoAdvanceTimeout = setTimeout(() => {
+          clearInterval(countdownInterval);
+          nBtn.innerHTML = `<i class="ph ph-arrow-right"></i> Tiếp theo`;
+          if (state.currentIndex >= state.words.length - 1) {
+            showResults();
+          } else {
+            state.currentIndex++;
+            loadWord();
+          }
+        }, 1000);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+
+  function showResults() {
+    stopTimer();
+    const total = state.words.length;
+    const correct = state.answers.filter(a => a && a.correct).length;
+    const wrong = total - correct;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    $('wqQuestionArea').style.display = 'none';
+    $('wqResults').style.display = 'flex';
+
+    const pctEl = $('wqScorePct');
+    pctEl.textContent = pct + '%';
+    pctEl.style.color = pct >= 80 ? '#10B981' : pct >= 50 ? '#F59E0B' : '#EF4444';
+    $('wqStatCorrect').textContent = correct;
+    $('wqStatWrong').textContent = wrong;
+
+    const list = $('wqDetailList');
+    list.innerHTML = '';
+    state.words.forEach((w, i) => {
+      const ans = state.answers[i];
+      const c = ans ? ans.correct : false;
+      const chosen = ans ? ans.chosen : '';
+      const bgColor = c ? '#ECFDF5' : '#FEF2F2';
+      const borderColor = c ? '#A7F3D0' : '#FECACA';
+      const card = document.createElement('div');
+      card.style.cssText = `background:${bgColor};border-radius:18px;border:1.5px solid ${borderColor};box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:16px 20px;width:80%;margin:0 auto;display:flex;gap:16px;`;
+      card.innerHTML = `
+        <div style="flex:3;min-width:0;display:flex;align-items:flex-start;gap:14px;">
+          ${w.image ? `<div style="flex-shrink:0;"><img src="${w.image}" style="width:64px;height:64px;object-fit:cover;border-radius:12px;"></div>` : ''}
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:1.3rem;font-weight:800;color:#065F46;line-height:1.2;">${w.en}</span>
+              <span style="font-family:'Courier New',monospace;font-size:13px;color:#6B7280;">${w.ipa || ''}</span>
+            </div>
+            <div style="font-size:16px;font-weight:600;color:#374151;margin-top:4px;">${w.vi}</div>
+            ${w.type ? `<span style="display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;padding:2px 10px;border-radius:99px;background:${c ? '#D1FAE5' : '#FEE2E2'};color:${c ? '#065F46' : '#991B1B'};margin-top:4px;">${w.type}</span>` : ''}
+          </div>
+        </div>
+        <div style="width:1px;background:${c ? '#A7F3D0' : '#FECACA'};flex-shrink:0;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#9CA3AF;letter-spacing:0.5px;">Bạn chọn</div>
+          <div style="font-size:1.1rem;font-weight:800;color:#1F2937;line-height:1.2;margin-top:4px;">${chosen}</div>
+          <div style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;color:${c ? '#065F46' : '#991B1B'};margin-top:6px;">
+            ${c ? '✓ Đúng' : '✗ Sai'}
+          </div>
+        </div>`;
+      list.appendChild(card);
+    });
+
+    const redo = $('wqRedoBtn');
+    if (redo) redo.href = 'listen.html' + (window.location.search || '');
+  }
+
+  // ─── Init ───
+  (async () => {
+    const ok = await VM.init();
+    if (!ok) { window.location.href = 'index.html'; return; }
+
+    const params = new URLSearchParams(window.location.search);
+    const topicIds = params.get('topicIds');
+    const wordCount = parseInt(params.get('wordCount'), 10) || 20;
+
+    let words = [];
+
+    if (topicIds) {
+      const ids = topicIds.split(',').map(id => parseInt(id));
+      for (const id of ids) {
+        try {
+          const topicWords = await Api.words.getByTopic(id);
+          words = words.concat(topicWords);
+        } catch(e) {
+          words = words.concat(VM.getTopicWords(id));
+        }
+      }
+      words = words.filter(w => ids.includes(w.topic_id));
+    } else {
+      words = VM.words || [];
+    }
+
+    if (!words.length) {
+      $('wqQuestionArea').innerHTML = `<div class="wq-empty"><p>Không có từ vựng</p><p style="font-size:14px;margin-top:8px;">Vui lòng chọn chủ đề có từ vựng.</p><a href="topics.html" class="btn btn-outline">Quay lại</a></div>`;
+      return;
+    }
+
+    const total = Math.min(wordCount, words.length);
+    state.words = shuffleArray(words).slice(0, total);
+    state.currentIndex = 0;
+    startTimer(state.timeLimit);
+    loadWord();
+  })();
+
+  $('wqNextBtn').addEventListener('click', () => {
+    clearTimeout(state.autoAdvanceTimeout);
+    $('wqNextBtn').innerHTML = `<i class="ph ph-arrow-right"></i> Tiếp theo`;
+    if (state.currentIndex >= state.words.length - 1) {
+      showResults();
+    } else {
+      state.currentIndex++;
+      loadWord();
+    }
+  });
+
+  $('wqSpeakerBtn').addEventListener('click', () => {
+    const q = state.words[state.currentIndex];
+    if (!q) return;
+    $('wqSpeakerBtn').classList.add('playing');
+    const result = SpeakTTS.speak(q.en, q.audio);
+    if (result && result.then) {
+      result.then(() => $('wqSpeakerBtn').classList.remove('playing'))
+        .catch(() => $('wqSpeakerBtn').classList.remove('playing'));
+    }
+  });
+</script>
+</body>
+</html>

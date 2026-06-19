@@ -56,8 +56,6 @@
     min-height: 65vh;
     transition: background .3s ease, border-color .3s ease;
   }
-  .wq-card.is-correct { background: #D1FAE5; border-color: #34D399; }
-  .wq-card.is-wrong   { background: #FECACA; border-color: #DC2626; }
 
   .wq-card-header {
     display: flex;
@@ -118,7 +116,7 @@
 
   .wq-word-frame {
     display: flex; flex-direction: column; align-items: center;
-    padding: 20px 24px 24px;
+    padding: 28px 32px 32px;
     background: #fff; border-radius: 18px;
     border: 1px solid rgba(148,163,184,0.2);
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -135,30 +133,44 @@
   .wq-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
   .wq-word-body {
     display: flex; flex-direction: column; gap: 6px;
-    text-align: left;
+    text-align: left; min-height: 200px;
   }
   .wq-en-word {
     font-size: 1.8rem; font-weight: 800;
     color: #0f172a; line-height: 1.2;
   }
-  .wq-vi-word { font-size: 14px; font-weight: 600; color: #475569; }
+  .wq-vi-word { font-size: 18px; font-weight: 700; color: #475569; min-height: 24px; }
   .wq-type {
     display: inline-block;
     font-size: 11px; font-weight: 800; text-transform: uppercase;
     padding: 2px 10px; border-radius: 99px;
     background: #EEF2FF; color: #6366F1;
-    width: fit-content;
+    width: fit-content; min-height: 20px; min-width: 40px;
   }
   .wq-ipa {
     font-family: 'Courier New', monospace;
-    font-size: 13px; color: #94a3b8;
+    font-size: 15px; color: #94a3b8; min-height: 20px;
   }
   .wq-example-box {
     font-size: 13px; color: #64748b; font-style: italic;
     padding: 8px 12px; background: #f8fafc;
     border-radius: 8px; border-left: 3px solid #6366F1;
-    margin-top: 4px;
+    margin-top: 4px; min-height: 40px;
   }
+
+  .sk {
+    position: relative; overflow: hidden;
+  }
+  .sk::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: sk-shimmer 1.2s infinite;
+  }
+  @keyframes sk-shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+  .sk-en { display:block; width:80%; height:34px; border-radius:8px; background:#e2e8f0; }
+  .sk-type { display:inline-block; width:60px; height:20px; border-radius:99px; background:#e2e8f0; }
+  .sk-ipa { display:inline-block; width:100px; height:20px; border-radius:6px; background:#e2e8f0; vertical-align:middle; }
+  .sk-example { display:block; width:100%; height:52px; border-radius:8px; background:#e2e8f0; }
 
   .wq-prompt {
     font-size: 13px; font-weight: 700; color: #64748b;
@@ -179,6 +191,8 @@
   }
   .wq-input:focus { border-color: #cbd5e1; box-shadow: 0 0 0 3px rgba(148,163,184,0.12); }
   .wq-input:disabled { background: #f8fafc; border-color: #e2e8f0; color: #94a3b8; }
+  .wq-input.is-correct { background: #065F46; border-color: #34D399; color: #fff !important; }
+  .wq-input.is-wrong { background: #991B1B; border-color: #FCA5A5; color: #fff !important; }
   .wq-btn-check {
     height: 52px; padding: 0 28px;
     border: 1.5px solid #e2e8f0; border-radius: 14px;
@@ -248,10 +262,12 @@
             <img class="wq-img" id="wqWordImage" src="" alt="" style="display:none">
           </div>
           <div class="wq-word-body">
-            <div class="wq-en-word" id="wqWord">Apple</div>
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <div class="wq-en-word" id="wqWord">Apple</div>
+              <div class="wq-ipa" id="wqInfoIpa"></div>
+            </div>
             <div class="wq-vi-word" id="wqInfoVi"></div>
             <span class="wq-type" id="wqInfoPos"></span>
-            <div class="wq-ipa" id="wqInfoIpa"></div>
             <div class="wq-example-box" id="wqInfoExample"></div>
           </div>
         </div>
@@ -264,19 +280,21 @@
     </div>
 
     <div id="wqResults">
-      <h2 style="font-size:24px;color:#0f172a;">Hoàn thành!</h2>
-      <p id="wqResultsSub" style="color:#64748b;font-size:14px;">Tuyệt vời!</p>
-      <div style="margin:8px 0;text-align:center;">
-        <div style="font-size:48px;font-weight:800;color:#6366F1;" id="wqScorePct">0%</div>
-        <div style="font-size:14px;color:#64748b;" id="wqScoreFraction">0/0</div>
+      <div style="margin:0px 0;text-align:center;">
+        <div style="font-size:90px;font-weight:800;" id="wqScorePct">0%</div>
       </div>
-      <div style="display:flex;gap:24px;font-size:13px;">
-        <span>Đúng: <strong id="wqStatCorrect" style="color:#10B981;">0</strong></span>
-        <span>Sai: <strong id="wqStatWrong" style="color:#EF4444;">0</strong></span>
+      <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a id="wqRedoBtn" href="writing-quiz.html" style="display:inline-flex;align-items:center;gap:8px;border:none;border-radius:99px;padding:12px 36px;font-size:15px;font-weight:700;background:#2563EB;color:#fff;text-decoration:none;cursor:pointer;"><i class="ph ph-arrows-clockwise"></i> Làm lại</a>
       </div>
-      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-        <a href="writing-quiz.html" class="btn btn-primary" style="border-radius:99px;padding:10px 28px;"><i class="ph ph-arrows-clockwise"></i> Làm lại</a>
-        <a href="topics.html" class="btn btn-outline" style="border-radius:99px;padding:10px 28px;">Chủ đề khác</a>
+      <div style="margin-top:16px;width:100%;" id="wqDetailWrap">
+        <div style="margin-bottom:12px;">
+          <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0;display:flex;align-items:center;gap:10px;">
+            <span>Chi tiết các thẻ</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#ECFDF5;color:#065F46;padding:3px 10px;border-radius:99px;"><i class="ph ph-check-circle" style="font-size:14px;"></i> <strong id="wqStatCorrect">0</strong></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#FEF2F2;color:#991B1B;padding:3px 10px;border-radius:99px;"><i class="ph ph-x-circle" style="font-size:14px;"></i> <strong id="wqStatWrong">0</strong></span>
+          </h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="wqDetailList"></div>
       </div>
     </div>
   </div>
@@ -375,19 +393,20 @@
     }
 
     const wordEl = $('wqWord');
-    if (wordEl) wordEl.textContent = q.vi;
+    if (wordEl) { wordEl.textContent = ''; wordEl.innerHTML = '<div class="sk sk-en"></div>'; }
 
-    ['wqInfoVi','wqInfoIpa','wqInfoPos','wqInfoExample'].forEach(id => {
-      const el = $(id); if (el) el.textContent = '';
-    });
+    $('wqInfoVi').textContent = q.vi;
+    $('wqInfoIpa').textContent = '';
+    $('wqInfoIpa').innerHTML = '<div class="sk sk-ipa"></div>';
+    $('wqInfoPos').textContent = '';
+    $('wqInfoPos').innerHTML = '<div class="sk sk-type"></div>';
+    $('wqInfoExample').textContent = '';
+    $('wqInfoExample').innerHTML = '<div class="sk sk-example"></div>';
 
     const input = $('wqWritingInput');
-    if (input) { input.value = ''; input.disabled = false; input.focus(); }
+    if (input) { input.value = ''; input.disabled = false; input.focus(); input.className = 'wq-input'; }
     const btn = $('wqWritingCheckBtn');
     if (btn) { btn.disabled = true; btn.textContent = 'Kiểm tra ↵'; }
-
-    const card = $('wqCard');
-    if (card) card.classList.remove('is-correct','is-wrong');
 
     updateProgress();
   }
@@ -401,7 +420,8 @@
     const norm = s => s.toLowerCase().replace(/[^a-z\s]/g, '').trim();
     const correct = norm(userAnswer) === norm(v.en);
 
-    $('wqWritingInput').disabled = true;
+    const inp = $('wqWritingInput');
+    if (inp) { inp.classList.add(correct ? 'is-correct' : 'is-wrong'); inp.disabled = true; }
     const btn = $('wqWritingCheckBtn');
     if (btn) btn.disabled = true;
 
@@ -410,20 +430,17 @@
       userAnswer, correct, skipped: false
     });
 
-    const card = $('wqCard');
-    if (card) {
-      card.classList.remove('is-correct','is-wrong');
-      card.classList.add(correct ? 'is-correct' : 'is-wrong');
-    }
-
     const wordEl = $('wqWord');
-    if (wordEl) wordEl.textContent = v.en;
+    if (wordEl) { wordEl.innerHTML = ''; wordEl.textContent = v.en; }
     $('wqInfoVi').textContent = v.vi;
+    $('wqInfoIpa').innerHTML = '';
     $('wqInfoIpa').textContent = v.ipa || '—';
+    $('wqInfoPos').innerHTML = '';
     $('wqInfoPos').textContent = v.type || '';
+    $('wqInfoExample').innerHTML = '';
     $('wqInfoExample').textContent = v.example || '—';
 
-    let count = 3;
+    let count = 1;
     if (btn) btn.textContent = `Chuyển ${count}s`;
     wqState._nextTimer = setInterval(() => {
       count--;
@@ -458,14 +475,50 @@
     const wrong = wqState.answers.filter(a => !a.correct).length;
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-    $('wqResultsSub').textContent = pct >= 80 ? 'Tuyệt vời!' : pct >= 50 ? 'Cố gắng thêm!' : 'Hãy ôn tập lại!';
-    $('wqScorePct').textContent = pct + '%';
-    $('wqScoreFraction').textContent = `${correct}/${total}`;
+    const pctEl = $('wqScorePct');
+    pctEl.textContent = pct + '%';
+    pctEl.style.color = pct >= 80 ? '#10B981' : pct >= 50 ? '#F59E0B' : '#EF4444';
     $('wqStatCorrect').textContent = correct;
     $('wqStatWrong').textContent = wrong;
 
     const fill = $('wqProgressFill');
     if (fill) fill.style.width = '100%';
+
+    const list = $('wqDetailList');
+    if (!list) return;
+    list.innerHTML = '';
+    wqState.questions.forEach((q, i) => {
+      const ans = wqState.answers[i];
+      const correct = ans ? ans.correct : false;
+      const userAns = ans ? ans.userAnswer : '';
+      const card = document.createElement('div');
+      const bgColor = correct ? '#ECFDF5' : '#FEF2F2';
+      const borderColor = correct ? '#A7F3D0' : '#FECACA';
+      card.style.cssText = `background:${bgColor};border-radius:18px;border:1.5px solid ${borderColor};box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:16px 20px;width:80%;margin:0 auto;display:flex;gap:16px;`;
+      card.innerHTML = `
+        <div style="flex:3;min-width:0;display:flex;align-items:flex-start;gap:14px;">
+          ${q.image ? `<div style="flex-shrink:0;"><img src="${q.image}" style="width:64px;height:64px;object-fit:cover;border-radius:12px;"></div>` : ''}
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:1.3rem;font-weight:800;color:#065F46;line-height:1.2;">${q.en}</span>
+              <span style="font-family:'Courier New',monospace;font-size:13px;color:#6B7280;">${q.ipa || ''}</span>
+            </div>
+            <div style="font-size:16px;font-weight:600;color:#374151;margin-top:4px;">${q.vi}</div>
+            ${q.type ? `<span style="display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;padding:2px 10px;border-radius:99px;background:${correct ? '#D1FAE5' : '#FEE2E2'};color:${correct ? '#065F46' : '#991B1B'};margin-top:4px;">${q.type}</span>` : ''}
+          </div>
+        </div>
+        <div style="width:1px;background:${correct ? '#A7F3D0' : '#FECACA'};flex-shrink:0;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#9CA3AF;letter-spacing:0.5px;">Bạn nhập</div>
+          <div style="font-size:1.1rem;font-weight:800;color:#1F2937;line-height:1.2;margin-top:4px;">${userAns || '<span style="color:#9CA3AF;">(bỏ qua)</span>'}</div>
+          <div style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;color:${correct ? '#065F46' : '#991B1B'};margin-top:6px;">
+            ${correct ? '✓ Đúng' : '✗ Sai'}
+          </div>
+          ${!correct ? `<div style="font-size:12px;color:#6B7280;margin-top:4px;font-style:italic;">${q.en}</div>` : ''}
+        </div>
+      `;
+      list.appendChild(card);
+    });
   }
 
   function startQuiz(words, wordCount) {
@@ -506,15 +559,16 @@
     let words = [];
 
     if (topicIds) {
-      const ids = topicIds.split(',');
+      const ids = topicIds.split(',').map(id => parseInt(id));
       for (const id of ids) {
         try {
-          const topicWords = await Api.words.getByTopic(parseInt(id));
+          const topicWords = await Api.words.getByTopic(id);
           words = words.concat(topicWords);
         } catch(e) {
-          words = words.concat(VM.getTopicWords(parseInt(id)));
+          words = words.concat(VM.getTopicWords(id));
         }
       }
+      words = words.filter(w => ids.includes(w.topic_id));
     } else {
       words = VM.words || [];
     }
@@ -528,6 +582,9 @@
         </div>`;
       return;
     }
+
+    const redo = $('wqRedoBtn');
+    if (redo && window.location.search) redo.href = 'writing-quiz.html' + window.location.search;
 
     startQuiz(words, wordCount);
   })();

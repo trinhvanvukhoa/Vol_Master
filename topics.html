@@ -1318,13 +1318,11 @@
             </label>
             <label class="qs-skill-check" data-skill="speaking">
               <input type="radio" name="qsSkill" value="speaking">
-              <i class="ph ph-microphone"></i>
-              <span>Nói</span>
+              <span style="font-size:45px;line-height:1;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;"><span style="font-size:56px;">🇬🇧</span><span style="color:#94a3b8;font-size:22px;font-weight:700;">→</span><span style="font-size:56px;">🇻🇳</span></span>
             </label>
             <label class="qs-skill-check" data-skill="writing">
               <input type="radio" name="qsSkill" value="writing">
-              <i class="ph ph-pencil-line"></i>
-              <span>Viết</span>
+              <span style="font-size:45px;line-height:1;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;"><span style="font-size:56px;">🇻🇳</span><span style="color:#94a3b8;font-size:22px;font-weight:700;">→</span><span style="font-size:56px;">🇬🇧</span></span>
             </label>
           </div>
         </div>
@@ -1571,6 +1569,7 @@
   let editingTopicId = null;
   let jsonTopicId = null;
   let progressSummary = {};
+  let qsDropdownAutoClosed = false;
 
   (async () => {
     const ok = await VM.init();
@@ -1931,6 +1930,7 @@
       });
       updateTopicTrigger();
       clearTopicError();
+      if (!qsDropdownAutoClosed) { closeTopicDropdown(); qsDropdownAutoClosed = true; }
     });
     list.appendChild(allLabel);
 
@@ -1951,6 +1951,7 @@
         allLabel.classList.toggle('is-checked', !someUnchecked);
         updateTopicTrigger();
         clearTopicError();
+        if (!qsDropdownAutoClosed) { closeTopicDropdown(); qsDropdownAutoClosed = true; }
       });
       list.appendChild(label);
     });
@@ -1968,6 +1969,13 @@
     }
     list.classList.toggle('open', !isOpen);
     trigger.classList.toggle('open', !isOpen);
+  }
+
+  function closeTopicDropdown() {
+    const list = document.getElementById('qsTopicList');
+    const trigger = document.getElementById('qsTopicTrigger');
+    list.classList.remove('open');
+    trigger.classList.remove('open');
   }
 
   function setMaxWords() {
@@ -2079,6 +2087,7 @@
   }
 
   function openQuizSettingsModal() {
+    qsDropdownAutoClosed = false;
     const input = document.getElementById('qsWordCount');
     if (input) input.value = '20';
     document.querySelectorAll('.qs-skill-check').forEach(el => {
@@ -2166,7 +2175,10 @@
 
     closeQuizSettingsModal();
     const ids = topicIds.join(',');
-    window.location.href = `writing-quiz.html?topicIds=${ids}&wordCount=${wordCount}&timeLimit=${getTimeLimit()}`;
+    const skill = skills[0];
+    const pageMap = { speaking: 'learn-en-vi.html', listening: 'listen.html', writing: 'writing-quiz.html' };
+    const page = pageMap[skill] || 'writing-quiz.html';
+    window.location.href = `${page}?topicIds=${ids}&wordCount=${wordCount}&timeLimit=${getTimeLimit()}`;
   }
 
   // ===== QUIZ LOGIC =====

@@ -1,5 +1,5 @@
 /**
- * VocabMaster — Spaced Repetition Reminder System
+ * Lixi Card — Spaced Repetition Reminder System
  * ─────────────────────────────────────────────────
  * When a user confirms completing a topic study session (step 1 = first time),
  * the system schedules review reminders at:

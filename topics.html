@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chủ đề từ vựng - VocabMaster</title>
+<title>Chủ đề từ vựng - Lixi Card</title>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Project main stylesheet -->
@@ -61,11 +61,6 @@
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid rgba(255, 255, 255, 0.8);
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  }
-  .glass-panel:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
   }
   .dark .glass-panel {
     background: rgba(15, 23, 42, 0.55);
@@ -89,21 +84,8 @@
       0 6px 20px rgba(15, 23, 42, 0.05),
       0 16px 40px rgba(15, 23, 42, 0.06);
     overflow: hidden;
-    transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.32s ease,
-      border-color 0.32s ease;
-    cursor: pointer;
     width: 100%;
     min-height: 420px;
-  }
-  .topic-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(99, 102, 241, 0.18);
-    box-shadow:
-      0 2px 6px rgba(15, 23, 42, 0.03),
-      0 8px 20px rgba(15, 23, 42, 0.06),
-      0 16px 36px rgba(15, 23, 42, 0.06);
   }
   .dark .topic-card {
     background: #1e293b;
@@ -111,12 +93,6 @@
     box-shadow:
       0 2px 8px rgba(0, 0, 0, 0.25),
       0 8px 24px rgba(0, 0, 0, 0.3);
-  }
-  .dark .topic-card:hover {
-    border-color: rgba(129, 140, 248, 0.3);
-    box-shadow:
-      0 4px 12px rgba(0, 0, 0, 0.3),
-      0 16px 36px rgba(0, 0, 0, 0.35);
   }
 
   /* ===== BANNER — ảnh bìa + badge overlay ===== */
@@ -146,10 +122,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .topic-card:hover .tc-banner img {
-    transform: scale(1.03);
   }
   .tc-banner .tc-icon {
     display: flex;
@@ -186,7 +158,6 @@
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     transition: transform 0.2s ease;
   }
-  .topic-card:hover .tc-badge { transform: translateY(-1px); }
 
   /* ===== CARD BODY ===== */
   .tc-body {
@@ -212,6 +183,8 @@
     letter-spacing: -0.1px;
   }
   .dark .tc-title { color: #f1f5f9; }
+  .topic-card:hover .tc-title { color: #F59E0B; }
+  .dark .topic-card:hover .tc-title { color: #FBBF24; }
 
   /* ===== PROGRESS BAR ===== */
   .tc-progress-wrap { margin-bottom: 16px; }
@@ -1687,13 +1660,8 @@
         </div>
       `;
 
-      // Điều hướng chuẩn xác: Bấm nút thì đi học, bấm chỗ khác trong card thì vào chi tiết
+      // Click vào bất cứ đâu trên thẻ cũng chuyển sang trang chi tiết
       card.addEventListener('click', (e) => {
-        if (e.target.closest('.tc-btn')) {
-          e.stopPropagation();
-          window.location.href = `topic-detail.html?id=${t.id}`;
-          return;
-        }
         window.location.href = `topic-detail.html?id=${t.id}`;
       });
 

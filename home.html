@@ -3,18 +3,443 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trang chủ — VocabMaster</title>
+<title>Trang chủ — Lixi Card</title>
 <link rel="stylesheet" href="css/main.css">
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-home:#ffffff;--card:#fff;--text:#1a1a1a;--text-secondary:#4a4a4a;--text-muted:#888;
+  --primary:#6366f1;--primary-dark:#4f46e5;--accent:#06b6d4;--accent-dark:#0891b2;
+  --gradient-1:linear-gradient(135deg,#6366f1,#06b6d4);
+  --gradient-2:linear-gradient(135deg,#a855f7,#6366f1);
+  --gradient-hero:#ffffff;
+  --stroke-color:#38bdf8;
+  --shadow-sm:0 4px 12px rgba(0,0,0,0.06);--shadow-md:0 8px 28px rgba(0,0,0,0.08);
+  --shadow-lg:0 16px 48px rgba(0,0,0,0.1);--radius-sm:12px;--radius-md:16px;--radius-lg:24px;
+  --max-w:1200px;--font-display:'Outfit',sans-serif;--font-body:'Inter',sans-serif
+}
+html{scroll-behavior:smooth}
+body.home-page{font-family:var(--font-body);background:var(--bg-home);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.home-page main{padding:0}
+body.home-page .container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--gradient-hero);min-height:100vh;display:flex;align-items:center;
+  isolation:isolate;padding-top:var(--nav-h)
+}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg .orb{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12;will-change:transform
+}
+.hero-bg .orb:nth-child(1){
+  width:500px;height:500px;background:#6366f1;top:-10%;left:-5%;
+  animation:float1 18s ease-in-out infinite
+}
+.hero-bg .orb:nth-child(2){
+  width:400px;height:400px;background:#06b6d4;bottom:-8%;right:-3%;
+  animation:float2 22s ease-in-out infinite
+}
+.hero-bg .orb:nth-child(3){
+  width:300px;height:300px;background:#a855f7;top:40%;left:50%;
+  animation:float3 20s ease-in-out infinite
+}
+@keyframes float1{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(80px,-60px) scale(1.1)}
+  66%{transform:translate(-40px,40px) scale(0.9)}
+}
+@keyframes float2{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(-60px,40px) scale(1.15)}
+  66%{transform:translate(50px,-30px) scale(0.92)}
+}
+@keyframes float3{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(30px,-80px) scale(1.08)}
+  50%{transform:translate(-50px,-20px) scale(0.95)}
+  75%{transform:translate(20px,60px) scale(1.05)}
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,0,0,0.06) 1px,transparent 1px);
+  background-size:32px 32px
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:120px 0 80px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);
+  backdrop-filter:blur(12px);padding:8px 18px;border-radius:99px;
+  font-size:0.85rem;color:#6366f1;font-weight:600;margin-bottom:28px
+}
+.hero h1{
+  font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5.2rem);font-weight:900;
+  line-height:1.05;letter-spacing:-0.04em;color:#1a1a1a;margin-bottom:20px
+}
+.hero h1 .highlight{
+  -webkit-text-stroke:2px var(--stroke-color);color:transparent;
+  -webkit-text-fill-color:transparent;background:none
+}
+.hero p{
+  font-size:clamp(1rem,2vw,1.2rem);color:#4a4a4a;
+  max-width:580px;margin:0 auto 36px;font-weight:400;line-height:1.7
+}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  font-family:var(--font-body);font-weight:700;font-size:1rem;
+  padding:14px 36px;border-radius:99px;border:none;cursor:pointer;
+  background:var(--gradient-1);color:#fff;
+  box-shadow:0 8px 24px rgba(99,102,241,0.35);
+  transition:transform 0.25s ease,box-shadow 0.25s ease;
+  text-decoration:none;display:inline-flex;align-items:center;gap:10px
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(99,102,241,0.45)}
+.btn-secondary{
+  font-family:var(--font-body);font-weight:600;font-size:1rem;
+  padding:14px 30px;border-radius:99px;border:1px solid #e0e0e0;
+  cursor:pointer;background:#1a1a1a;
+  color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:background 0.25s ease,opacity 0.25s ease
+}
+.btn-secondary:hover{background:#333}
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;margin-top:60px;flex-wrap:wrap
+}
+.hero-stat{text-align:center}
+.hero-stat .num{
+  font-family:var(--font-display);font-size:2rem;font-weight:900;color:#1a1a1a;display:block
+}
+.hero-stat .label{font-size:0.82rem;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600}
+
+/* ===== SECTIONS ===== */
+.home-page section{padding:100px 0}
+.section-label{
+  font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+  background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:10px;display:inline-block
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:900;
+  letter-spacing:-0.03em;margin-bottom:14px
+}
+.section-desc{
+  color:var(--text-secondary);font-size:1.05rem;max-width:580px;line-height:1.7
+}
+.section-header{text-align:center;margin-bottom:56px}
+.section-header .section-desc{margin:0 auto}
+
+/* ===== FEATURES ===== */
+.features{background:var(--bg-home)}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.feature-card{
+  background:var(--card);border-radius:var(--radius-md);padding:32px 28px;
+  border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow-sm);
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+  position:relative;overflow:hidden
+}
+.feature-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--gradient-1);opacity:0;transition:opacity 0.3s ease
+}
+.feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.feature-card:hover::after{opacity:1}
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:18px
+}
+.feature-card h3{font-family:var(--font-display);font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.feature-card p{color:var(--text-secondary);font-size:0.92rem;line-height:1.65}
+
+/* ===== STATS ===== */
+.stats{background:#fff;border-top:1px solid rgba(0,0,0,0.04)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:center}
+.stat-item{padding:24px}
+.stat-item .num{
+  font-family:var(--font-display);font-size:clamp(2.4rem,4vw,3.4rem);font-weight:900;
+  background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;display:block;line-height:1.1
+}
+.stat-item .label{font-size:0.95rem;color:var(--text-secondary);font-weight:500;margin-top:4px}
+
+/* ===== HOW IT WORKS ===== */
+.how-it-works{background:var(--bg-home)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.step{text-align:center;padding:0 12px}
+.step-num{
+  width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--gradient-1);color:#fff;font-family:var(--font-display);
+  font-weight:900;font-size:1.4rem;margin:0 auto 18px;box-shadow:0 8px 24px rgba(99,102,241,0.25)
+}
+.step h4{font-family:var(--font-display);font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.step p{color:var(--text-secondary);font-size:0.9rem;line-height:1.65}
+.step-arrow{display:none}
+@media(min-width:900px){
+  .steps{position:relative}
+  .step-arrow{
+    display:block;position:absolute;top:30px;font-size:1.6rem;
+    color:var(--text-muted);transform:translateX(-50%)
+  }
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:#fff;border-top:1px solid rgba(0,0,0,0.04)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.testimonial-card{
+  background:var(--card);border-radius:var(--radius-md);padding:28px;
+  border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow-sm);
+  transition:transform 0.3s ease,box-shadow 0.3s ease
+}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.testimonial-stars{color:#f59e0b;font-size:1rem;margin-bottom:12px;letter-spacing:2px}
+.testimonial-card blockquote{
+  font-size:0.92rem;color:var(--text-secondary);line-height:1.7;font-style:italic;margin-bottom:16px
+}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-author .avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--gradient-2);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem;
+  flex-shrink:0
+}
+.testimonial-author strong{font-size:0.9rem;font-weight:700;display:block}
+.testimonial-author span{font-size:0.8rem;color:var(--text-muted)}
+
+/* ===== CTA BANNER ===== */
+.cta-banner{background:var(--gradient-hero);border-radius:var(--radius-lg);padding:60px 48px;text-align:center;margin-bottom:0}
+.cta-banner h2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:#fff;margin-bottom:12px}
+.cta-banner p{color:rgba(255,255,255,0.7);max-width:480px;margin:0 auto 28px;font-size:1rem}
+.cta-banner .btn-primary{font-size:1.05rem;padding:16px 42px}
+
+/* ===== NAVBAR OVERRIDE FOR LIGHT HERO ===== */
+body.home-page .navbar{
+  background:#ffffff !important;
+  border-bottom:1px solid rgba(0,0,0,0.06) !important;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04) !important;
+  backdrop-filter:none !important
+}
+body.home-page .navbar .nav-link-item{color:#1a1a1a !important}
+body.home-page .navbar .navbar-icon-btn{
+  border-color:#e0e0e0 !important;
+  background:#ffffff !important;
+  color:#4a4a4a !important;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06) !important
+}
+
+/* ===== DARK MODE OVERRIDES ===== */
+body.home-page.dark{--bg-home:#0f172a;--card:#1e293b;--text:#f1f5f9;--text-secondary:#94a3b8;--text-muted:#64748b}
+body.home-page.dark .hero{background:linear-gradient(135deg,#0a0a1a 0%,#1a1040 30%,#0f172a 100%)}
+body.home-page.dark .hero h1{color:#fff}
+body.home-page.dark .hero h1 .highlight{-webkit-text-stroke-color:#38bdf8}
+body.home-page.dark .hero p{color:rgba(255,255,255,0.7)}
+body.home-page.dark .hero-stat .num{color:#fff}
+body.home-page.dark .hero-stat .label{color:rgba(255,255,255,0.5)}
+body.home-page.dark .hero-badge{color:#a5b4fc;background:rgba(99,102,241,0.2);border-color:rgba(99,102,241,0.3)}
+body.home-page.dark .btn-secondary{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85)}
+body.home-page.dark .btn-secondary:hover{background:rgba(255,255,255,0.2)}
+body.home-page.dark .hero-bg .orb{opacity:0.35}
+body.home-page.dark .hero-bg::after{background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px)}
+body.home-page.dark .navbar{background:rgba(15,23,42,0.8) !important;border-bottom-color:rgba(255,255,255,0.08) !important}
+body.home-page.dark .navbar .nav-link-item{color:rgba(255,255,255,0.85) !important}
+body.home-page.dark .stats,
+body.home-page.dark .testimonials,
+body.home-page.dark .cta-banner + section{background:#0f172a}
+body.home-page.dark .feature-card,
+body.home-page.dark .testimonial-card{border-color:rgba(255,255,255,0.06)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .home-page section{padding:60px 0}
+  .hero{padding-top:var(--nav-h);min-height:auto}
+  .hero-stats{gap:24px}
+  .hero-stat .num{font-size:1.5rem}
+  .hero-content{padding:80px 0 60px}
+  .feature-grid,.steps,.testimonial-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .cta-banner{padding:40px 24px;border-radius:var(--radius-md)}
+  .section-header{margin-bottom:36px}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%;justify-content:center}
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body>
+<body class="home-page">
 
 <!-- Navbar -->
 <div data-include="header"></div>
 
-<main class="container glass-panel" style="padding-top: var(--nav-h); padding-bottom: 60px;">
-  <!-- Trang trống -->
-</main>
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span>Master vocabulary</span>
+    </div>
+    <h1>Learn English<br><span class="highlight">Words That Stick</span></h1>
+    <p>Smart flashcards, image-based hints, and spaced repetition help you remember vocabulary forever. Start your journey today.</p>
+    <div class="hero-actions">
+      <a href="topics.html" class="btn-primary" id="heroCta">Start Learning <span>&rarr;</span></a>
+      <a href="#how-it-works" class="btn-secondary">How It Works <span>&#9654;</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" data-count="12000">0</span>
+        <span class="label">Words</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" data-count="65000">0</span>
+        <span class="label">Learners</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" data-count="4.9">0</span>
+        <span class="label">Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">Everything you need to master vocabulary</h2>
+      <p class="section-desc">Powerful tools designed to make learning English vocabulary fast, fun, and effective.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#eef2ff;color:#6366f1;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>Smart Flashcards</h3>
+        <p>Spaced repetition algorithm shows you each word at the optimal time for long-term retention.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#f0fdf4;color:#16a34a;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <h3>Image Hints</h3>
+        <p>Visual memory aids boost recall. Each word can have an associated image to anchor meaning.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fef2f2;color:#ef4444;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Progress Tracking</h3>
+        <p>Visual charts show your learning streaks, words mastered, and areas needing review.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fffbeb;color:#f59e0b;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Practice Modes</h3>
+        <p>Multiple quiz types — writing, listening, matching — keep learning fresh and engaging.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="num" data-target="12000" data-suffix="+">0</span>
+        <span class="label">Words in library</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="65000" data-suffix="+">0</span>
+        <span class="label">Active learners</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="500000" data-suffix="+">0</span>
+        <span class="label">Flashcards reviewed</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="98" data-suffix="%">0</span>
+        <span class="label">Satisfaction rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">How it works</span>
+      <h2 class="section-title">Three simple steps</h2>
+      <p class="section-desc">Get started in minutes and build a lasting vocabulary habit.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Choose a Topic</h4>
+        <p>Pick from hundreds of curated word lists or create your own custom topic.</p>
+        <div class="step-arrow" style="right:calc(100% + 8px);">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Learn &amp; Review</h4>
+        <p>Flip through flashcards with images and audio. Mark words you know.</p>
+        <div class="step-arrow" style="right:calc(100% + 8px);">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Test Yourself</h4>
+        <p>Take quizzes, track your streaks, and watch your vocabulary grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What learners say</h2>
+      <p class="section-desc">Join thousands of learners who have transformed their English vocabulary.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"I tripled my IELTS vocabulary in just two months. The image hints make words impossible to forget!"</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">LH</div>
+          <div><strong>Linh H.</strong><span>IELTS Learner</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"The spaced repetition system is brilliant. I finally found a method that keeps words in my long-term memory."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">TM</div>
+          <div><strong>Trung M.</strong><span>University Student</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"Simple, beautiful, and effective. I use it every day and my vocabulary has improved dramatically."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar">PA</div>
+          <div><strong>Phuong A.</strong><span>English Teacher</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section style="padding:60px 0 100px;background:#fff;">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Ready to master English vocabulary?</h2>
+      <p>Join 65,000+ learners and start building words that stick — for free.</p>
+      <a href="topics.html" class="btn-primary">Get Started Free <span>&rarr;</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- Footer -->
 <div data-include="footer"></div>
@@ -53,6 +478,34 @@
     localStorage.removeItem('vm_user');
     window.location.href = 'index.html';
   }
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.count) || parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const isDecimal = target % 1 !== 0;
+    const duration = 2000;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = eased * target;
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString()) + suffix;
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.hero-stat .num, .stat-item .num').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>

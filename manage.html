@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quản lý học tập - VocabMaster</title>
-<!-- Tailwind CSS -->
+<title>Quản lý học tập - Lixi Card</title>
+<!-- Tailwind CSS (kept for compatibility) -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Project main stylesheet -->
 <link rel="stylesheet" href="css/main.css">
@@ -13,219 +13,314 @@
 <!-- Phosphor Icons -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <style>
-  :root {
-    --tc-glass: rgba(255, 255, 255, 0.72);
-    --tc-glass-soft: rgba(255, 255, 255, 0.56);
-    --tc-glass-strong: rgba(255, 255, 255, 0.82);
-    --tc-glass-border: rgba(148, 163, 184, 0.2);
-    --tc-glass-border-light: rgba(255, 255, 255, 0.9);
-    --tc-glass-blur: blur(24px) saturate(1.7);
-    --tc-glass-bevel:
-      inset 0 1px 2px rgba(255, 255, 255, 0.88),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.35),
-      inset 1px 0 1px rgba(255, 255, 255, 0.45);
-    --tc-glass-shadow:
-      0 14px 34px rgba(15, 23, 42, 0.06),
-      0 6px 16px rgba(15, 23, 42, 0.04);
-    --tc-glass-radius: 28px;
-  }
+:root {
+  --brand-blue: #00B4D8;
+  --brand-teal: #6C63FF;
+  --brand-gradient: linear-gradient(135deg, #6C63FF, #00B4D8);
+  --brand-gradient-warm: linear-gradient(135deg, #F97316, #F59E0B, #EAB308);
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --card-radius: 24px;
+  --glass-blur: blur(20px) saturate(1.6);
+}
 
-  body.dark {
-    --tc-glass: rgba(15, 23, 42, 0.45);
-    --tc-glass-strong: rgba(15, 23, 42, 0.6);
-    --tc-glass-border: rgba(255, 255, 255, 0.16);
-    --tc-glass-border-light: rgba(255, 255, 255, 0.22);
-    --tc-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    --tc-glass-bevel:
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.18),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.06),
-      inset 1.5px 0 1.5px rgba(255, 255, 255, 0.08);
-  }
+body.dark {
+  --card-bg: rgba(15, 23, 42, 0.55);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
 
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  }
-  .glass-panel:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
-  }
-  .dark .glass-panel {
-    background: rgba(15, 23, 42, 0.55);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-  }
+body { min-height: 100vh; transition: background 0.3s; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -30;
+  background:
+    radial-gradient(ellipse at 15% 25%, rgba(108, 99, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(0, 180, 216, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(108, 99, 255, 0.04) 0%, transparent 45%),
+    linear-gradient(160deg, #f8faff 0%, #f0f4ff 100%);
+}
+body.dark { background: #0b0f19 !important; }
+body.dark::before {
+  background:
+    radial-gradient(ellipse at 15% 25%, rgba(108, 99, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(0, 180, 216, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(108, 99, 255, 0.08) 0%, transparent 45%),
+    linear-gradient(160deg, #0f172a 0%, #0b0f19 50%, #030712 100%);
+}
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -30;
-    background:
-      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
-      radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
-      radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
-      radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
-      linear-gradient(135deg, #ffffff 0%, #fefeff 100%);
-  }
-  body.dark {
-    background: #0b0f19 !important;
-  }
-  body.dark::before {
-    background:
-      radial-gradient(circle at 20% 20%, rgba(30, 41, 59, 0.8) 0%, transparent 55%),
-      radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.2) 0%, transparent 50%),
-      radial-gradient(circle at 75% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
-      linear-gradient(160deg, #0f172a 0%, #0b0f19 50%, #030712 100%);
-  }
+/* ── Glass Card ── */
+.glass-modern {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--card-radius);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.glass-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+body.dark .glass-modern:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Stat Cards ── */
+.stat-card { display: flex; align-items: center; gap: 20px; padding: 28px 32px; }
+.stat-icon {
+  width: 60px; height: 60px; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; flex-shrink: 0;
+}
+.stat-icon.grad-blue { background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #6C63FF; }
+.stat-icon.grad-emerald { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+body.dark .stat-icon.grad-blue { background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(108,99,255,0.08)); }
+body.dark .stat-icon.grad-emerald { background: linear-gradient(135deg, rgba(5,150,105,0.2), rgba(5,150,105,0.08)); }
+.stat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+body.dark .stat-label { color: #64748b; }
+.stat-value { font-family: 'Outfit', 'Inter', sans-serif; font-size: 2.4rem; font-weight: 900; color: #0f172a; line-height: 1.1; margin-top: 2px; }
+body.dark .stat-value { color: #f1f5f9; }
+
+/* ── Streak Banner ── */
+.streak-banner {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7, #FDE68A);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  box-shadow: 0 8px 32px rgba(251, 191, 36, 0.12);
+  border-radius: var(--card-radius);
+  padding: 24px 32px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+@media(min-width:768px){ .streak-banner { flex-direction: row; align-items: center; justify-content: space-between; } }
+body.dark .streak-banner {
+  background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(251,191,36,0.06));
+  border-color: rgba(251, 191, 36, 0.15);
+}
+.streak-left { display: flex; align-items: center; gap: 18px; }
+.streak-fire {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, #F97316, #F59E0B);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: #fff; flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+  animation: pulse-fire 2s ease-in-out infinite;
+}
+@keyframes pulse-fire {
+  0%,100%{box-shadow:0 8px 24px rgba(249,115,22,0.3);transform:scale(1)}
+  50%{box-shadow:0 8px 32px rgba(249,115,22,0.5);transform:scale(1.04)}
+}
+.streak-left h2 { font-size: 1.1rem; font-weight: 800; color: #92400e; }
+.streak-left p { font-size: 0.85rem; color: #b45309; margin-top: 2px; }
+body.dark .streak-left h2 { color: #fbbf24; }
+body.dark .streak-left p { color: #f59e0b; }
+.streak-right { text-align: center; }
+@media(min-width:768px){ .streak-right { text-align: right; } }
+.streak-count { font-family: 'Outfit', 'Inter', sans-serif; font-size: 3rem; font-weight: 900; color: #EA580C; display: flex; align-items: center; justify-content: center; gap: 4px; }
+@media(min-width:768px){ .streak-count { justify-content: flex-end; } }
+.streak-count span { font-size: 1rem; font-weight: 700; color: #92400e; }
+body.dark .streak-count span { color: #fbbf24; }
+.streak-status { font-size: 0.8rem; color: #b45309; font-weight: 600; margin-top: 2px; }
+
+/* ── Skill Cards ── */
+.skill-card {
+  padding: 24px; border-radius: var(--card-radius);
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  display: flex; flex-direction: column; min-height: 180px;
+}
+.skill-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+body.dark .skill-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+.skill-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.skill-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.skill-icon.purple { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #9333ea; }
+.skill-icon.sky { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; }
+.skill-icon.amber { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; }
+.skill-icon.rose { background: linear-gradient(135deg, #ffe4e6, #fecdd3); color: #e11d48; }
+body.dark .skill-icon.purple { background: linear-gradient(135deg, rgba(147,51,234,0.2), rgba(147,51,234,0.08)); }
+body.dark .skill-icon.sky { background: linear-gradient(135deg, rgba(2,132,199,0.2), rgba(2,132,199,0.08)); }
+body.dark .skill-icon.amber { background: linear-gradient(135deg, rgba(217,119,6,0.2), rgba(217,119,6,0.08)); }
+body.dark .skill-icon.rose { background: linear-gradient(135deg, rgba(225,29,72,0.2), rgba(225,29,72,0.08)); }
+.skill-level {
+  padding: 3px 12px; border-radius: 99px;
+  font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.skill-level.purple { background: rgba(147,51,234,0.1); color: #9333ea; }
+.skill-level.sky { background: rgba(2,132,199,0.1); color: #0284c7; }
+.skill-level.amber { background: rgba(217,119,6,0.1); color: #d97706; }
+.skill-level.rose { background: rgba(225,29,72,0.1); color: #e11d48; }
+.skill-name { font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+body.dark .skill-name { color: #f1f5f9; }
+.skill-desc { font-size: 0.8rem; color: #94a3b8; }
+body.dark .skill-desc { color: #64748b; }
+.skill-progress-track {
+  width: 100%; height: 8px; border-radius: 99px;
+  background: rgba(0,0,0,0.05); margin-top: 12px; overflow: hidden;
+}
+body.dark .skill-progress-track { background: rgba(255,255,255,0.06); }
+.skill-progress-fill {
+  height: 100%; border-radius: 99px; width: 0%;
+  transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.skill-pct { font-size: 0.7rem; text-align: right; margin-top: 4px; font-weight: 700; }
+
+/* ── Chart Section ── */
+.chart-wrap {
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  padding: 28px 32px;
+}
+.chart-title { font-size: 1.1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+body.dark .chart-title { color: #f1f5f9; }
+.chart-title i { color: #6C63FF; font-size: 1.3rem; }
+.chart-container { position: relative; height: 300px; width: 100%; }
+
+/* ── Section title ── */
+.section-head { font-size: 1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+body.dark .section-head { color: #f1f5f9; }
+.section-head i { font-size: 1.2rem; color: #6C63FF; }
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .stat-card { padding: 20px 24px; }
+  .stat-value { font-size: 1.8rem; }
+  .stat-icon { width: 48px; height: 48px; font-size: 1.4rem; border-radius: 14px; }
+  .streak-banner { padding: 20px 24px; }
+  .streak-count { font-size: 2.4rem; }
+  .skill-card { padding: 20px; min-height: 160px; }
+  .chart-wrap { padding: 20px 16px; }
+}
 </style>
 </head>
-<body class="text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen">
+<body>
 
 <!-- Shared header -->
 <div data-include="header"></div>
 
 <main class="max-w-6xl mx-auto px-6 py-8 space-y-6 container" style="padding-top: calc(var(--nav-h) + 16px);">
-  <!-- Stats Section -->
-  <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-    <!-- Box 1: Tổng số từ đã học -->
-    <div class="glass-panel p-6 rounded-[24px] flex items-center gap-5">
-      <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl">
+
+  <!-- ===== STAT CARDS ===== -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="glass-modern stat-card">
+      <div class="stat-icon grad-blue">
         <i class="ph ph-graduation-cap"></i>
       </div>
       <div>
-        <div class="text-xs font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Tổng số từ đã học</div>
-        <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1" id="totalWords">0</div>
+        <div class="stat-label">Tổng số từ đã học</div>
+        <div class="stat-value" id="totalWords">0</div>
       </div>
     </div>
-    
-    <!-- Box 2: Thời gian học -->
-    <div class="glass-panel p-6 rounded-[24px] flex items-center gap-5">
-      <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl">
+    <div class="glass-modern stat-card">
+      <div class="stat-icon grad-emerald">
         <i class="ph ph-timer"></i>
       </div>
       <div>
-        <div class="text-xs font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Thời gian học</div>
-        <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1" id="studyTime">0 phút</div>
+        <div class="stat-label">Thời gian học</div>
+        <div class="stat-value" id="studyTime">0 phút</div>
       </div>
     </div>
   </section>
 
-  <!-- Streak Section -->
-  <section class="glass-panel p-6 rounded-[24px] flex flex-col md:flex-row items-center justify-between gap-6">
-    <div class="flex items-center gap-5">
-      <div class="w-16 h-16 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center text-4xl animate-pulse">
-        <i class="ph-fill ph-fire"></i>
-      </div>
+  <!-- ===== STREAK BANNER ===== -->
+  <section class="streak-banner">
+    <div class="streak-left">
+      <div class="streak-fire"><i class="ph-fill ph-fire"></i></div>
       <div>
-        <h2 class="text-lg font-bold text-slate-800 dark:text-slate-200">Chuỗi học tập hàng ngày</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Duy trì chuỗi học tập bằng cách truy cập ứng dụng mỗi ngày!</p>
+        <h2>Chuỗi học tập hàng ngày</h2>
+        <p>Duy trì chuỗi học tập bằng cách truy cập ứng dụng mỗi ngày!</p>
       </div>
     </div>
-    <div class="text-center md:text-right">
-      <div class="text-4xl font-black text-amber-500 flex items-center justify-center md:justify-end gap-1">
+    <div class="streak-right">
+      <div class="streak-count">
         <span id="streakCount">0</span>
-        <span class="text-lg font-bold text-slate-700 dark:text-slate-300"> ngày</span>
+        <span>ngày</span>
       </div>
-      <p class="text-xs text-slate-400 dark:text-slate-500 mt-1" id="streakStatus">Bạn đã duy trì chuỗi học tập hôm nay!</p>
+      <div class="streak-status" id="streakStatus">Bạn đã duy trì chuỗi học tập hôm nay!</div>
     </div>
   </section>
 
-  <!-- Skills Section -->
-  <section class="space-y-4">
-    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-      <i class="ph ph-chart-bar text-xl text-indigo-500"></i> Thành tích kỹ năng (Demo)
-    </h3>
+  <!-- ===== SKILL ACHIEVEMENT ===== -->
+  <section>
+    <div class="section-head">
+      <i class="ph ph-chart-bar"></i> Thành tích kỹ năng
+    </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Nghe (Listening) -->
-      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
-        <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl">
-            <i class="ph ph-headphones"></i>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-purple-100/50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-[10px] font-bold uppercase tracking-wider">Level B</span>
+      <!-- Nghe -->
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon purple"><i class="ph ph-headphones"></i></div>
+          <span class="skill-level purple">Level B</span>
         </div>
-        <div class="mt-4">
-          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Nghe</div>
-          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 15 bài học nghe</div>
-          <!-- Progress bar -->
-          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-            <div class="bg-purple-600 h-full rounded-full" style="width: 75%"></div>
-          </div>
-          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">75% hoàn thành</div>
+        <div class="skill-name">Kỹ năng Nghe</div>
+        <div class="skill-desc">Đã học: 15 bài học nghe</div>
+        <div class="skill-progress-track">
+          <div class="skill-progress-fill" style="background:linear-gradient(90deg,#a855f7,#7c3aed)" data-target="75"></div>
         </div>
+        <div class="skill-pct" style="color:#7c3aed;">75% hoàn thành</div>
       </div>
 
-      <!-- Đọc (Reading) -->
-      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
-        <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-2xl">
-            <i class="ph ph-book-open"></i>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-sky-100/50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-[10px] font-bold uppercase tracking-wider">Level A</span>
+      <!-- Đọc -->
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon sky"><i class="ph ph-book-open"></i></div>
+          <span class="skill-level sky">Level A</span>
         </div>
-        <div class="mt-4">
-          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Đọc</div>
-          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 12 bài đọc hiểu</div>
-          <!-- Progress bar -->
-          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-            <div class="bg-sky-600 h-full rounded-full" style="width: 60%"></div>
-          </div>
-          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">60% hoàn thành</div>
+        <div class="skill-name">Kỹ năng Đọc</div>
+        <div class="skill-desc">Đã học: 12 bài đọc hiểu</div>
+        <div class="skill-progress-track">
+          <div class="skill-progress-fill" style="background:linear-gradient(90deg,#38bdf8,#0ea5e9)" data-target="60"></div>
         </div>
+        <div class="skill-pct" style="color:#0ea5e9;">60% hoàn thành</div>
       </div>
 
-      <!-- Viết (Writing) -->
-      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
-        <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">
-            <i class="ph ph-pencil-line"></i>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-amber-100/50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[10px] font-bold uppercase tracking-wider">Level A</span>
+      <!-- Viết -->
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon amber"><i class="ph ph-pencil-line"></i></div>
+          <span class="skill-level amber">Level A</span>
         </div>
-        <div class="mt-4">
-          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Viết</div>
-          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 8 bài luận viết</div>
-          <!-- Progress bar -->
-          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-            <div class="bg-amber-500 h-full rounded-full" style="width: 45%"></div>
-          </div>
-          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">45% hoàn thành</div>
+        <div class="skill-name">Kỹ năng Viết</div>
+        <div class="skill-desc">Đã học: 8 bài luận viết</div>
+        <div class="skill-progress-track">
+          <div class="skill-progress-fill" style="background:linear-gradient(90deg,#fbbf24,#f59e0b)" data-target="45"></div>
         </div>
+        <div class="skill-pct" style="color:#f59e0b;">45% hoàn thành</div>
       </div>
 
-      <!-- Nói (Speaking) -->
-      <div class="glass-panel p-5 rounded-[24px] flex flex-col justify-between min-h-[160px]">
-        <div class="flex justify-between items-start">
-          <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl">
-            <i class="ph ph-microphone"></i>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-rose-100/50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-[10px] font-bold uppercase tracking-wider">Level B</span>
+      <!-- Nói -->
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon rose"><i class="ph ph-microphone"></i></div>
+          <span class="skill-level rose">Level B</span>
         </div>
-        <div class="mt-4">
-          <div class="text-sm font-bold text-slate-800 dark:text-slate-200">Kỹ năng Nói</div>
-          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Đã học: 50 từ phát âm</div>
-          <!-- Progress bar -->
-          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-            <div class="bg-rose-500 h-full rounded-full" style="width: 50%"></div>
-          </div>
-          <div class="text-[10px] text-right text-slate-400 dark:text-slate-500 mt-1 font-semibold">50% hoàn thành</div>
+        <div class="skill-name">Kỹ năng Nói</div>
+        <div class="skill-desc">Đã học: 50 từ phát âm</div>
+        <div class="skill-progress-track">
+          <div class="skill-progress-fill" style="background:linear-gradient(90deg,#fb7185,#f43f5e)" data-target="50"></div>
         </div>
+        <div class="skill-pct" style="color:#f43f5e;">50% hoàn thành</div>
       </div>
     </div>
   </section>
 
-  <!-- Weekly Chart Section -->
-  <section class="glass-panel p-6 rounded-[24px]">
-    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 mb-4">
-      <i class="ph ph-chart-line text-xl text-indigo-500"></i> Từ vựng đã học trong tuần
-    </h3>
-    <div style="position: relative; height: 300px; width: 100%;">
+  <!-- ===== WEEKLY CHART ===== -->
+  <section class="chart-wrap">
+    <div class="chart-title">
+      <i class="ph ph-chart-line"></i> Từ vựng đã học trong tuần
+    </div>
+    <div class="chart-container">
       <canvas id="weeklyChart"></canvas>
     </div>
   </section>
@@ -239,122 +334,136 @@
 <script src="js/reminders.js"></script>
 <script src="js/api.js"></script>
 <script>
-  (async () => {
-    const ok = await VM.init();
-    if(!ok){ window.location.href='index.html'; return; }
-    
-    const user = VM.user;
-    if(user.avatar) {
-      if(user.avatar.startsWith('data:') || user.avatar.startsWith('http') || user.avatar.length > 10) {
-        const avatarBtn = document.getElementById('avatarBtn');
-        if (avatarBtn) {
-          avatarBtn.innerHTML = `<img src="${user.avatar}" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">`;
-        }
+(async () => {
+  const ok = await VM.init();
+  if(!ok){ window.location.href='index.html'; return; }
+  
+  const user = VM.user;
+  if(user.avatar) {
+    if(user.avatar.startsWith('data:') || user.avatar.startsWith('http') || user.avatar.length > 10) {
+      const avatarBtn = document.getElementById('avatarBtn');
+      if (avatarBtn) {
+        avatarBtn.innerHTML = `<img src="${user.avatar}" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">`;
       }
     }
-
-    const isDark = localStorage.getItem('vm_dark') === '1';
-    if(isDark) { 
-      document.body.classList.add('dark'); 
-      document.documentElement.classList.add('dark');
-    }
-
-    // Load total words learned
-    const totalWords = VM.progress.total_words_learned || 0;
-    document.getElementById('totalWords').textContent = totalWords;
-    
-    // Estimate study time (2 minutes per word learned)
-    const minutes = totalWords * 2;
-    document.getElementById('studyTime').textContent = `${minutes} phút`;
-
-    // Check and update streak
-    const todayStr = new Date().toLocaleDateString('en-CA');
-    let currentStreak = VM.progress.streak || 0;
-    let lastStudyDateStr = null;
-
-    if (VM.progress.last_study_date) {
-      lastStudyDateStr = new Date(VM.progress.last_study_date).toLocaleDateString('en-CA');
-    }
-
-    if (!lastStudyDateStr) {
-      // First access
-      currentStreak = 1;
-      VM.progress.streak = currentStreak;
-      VM.progress.last_study_date = new Date().toISOString();
-      await VM.saveProgress();
-    } else if (lastStudyDateStr !== todayStr) {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const yesterdayStr = yesterday.toLocaleDateString('en-CA');
-
-      if (lastStudyDateStr === yesterdayStr) {
-        currentStreak += 1;
-      } else {
-        currentStreak = 1;
-      }
-      VM.progress.streak = currentStreak;
-      VM.progress.last_study_date = new Date().toISOString();
-      await VM.saveProgress();
-    }
-
-    document.getElementById('streakCount').textContent = currentStreak;
-
-    // Initialize Weekly Study Chart
-    const ctx = document.getElementById('weeklyChart').getContext('2d');
-    const isDarkTheme = document.body.classList.contains('dark');
-    const primaryColor = '#6366f1'; // Indigo 500
-    const textColor = isDarkTheme ? '#94a3b8' : '#64748b';
-    const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
-
-    // Weekly data demo
-    const weeklyData = [4, 8, 12, 6, 18, 14, 22];
-
-    new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'],
-        datasets: [{
-          label: 'Số từ đã học',
-          data: weeklyData,
-          borderColor: primaryColor,
-          backgroundColor: 'rgba(99, 102, 241, 0.08)',
-          borderWidth: 3,
-          tension: 0.35,
-          fill: true,
-          pointBackgroundColor: primaryColor,
-          pointBorderColor: '#ffffff',
-          pointBorderWidth: 2,
-          pointRadius: 5,
-          pointHoverRadius: 7
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: textColor, font: { weight: '600' } }
-          },
-          y: {
-            grid: { color: gridColor },
-            ticks: { color: textColor, font: { weight: '600' } },
-            border: { dash: [5, 5] }
-          }
-        }
-      }
-    });
-  })();
-
-  function logout(){ 
-    localStorage.removeItem('vm_token');
-    localStorage.removeItem('vm_user');
-    sessionStorage.removeItem('vm_pass');
-    window.location.href='index.html'; 
   }
+
+  const isDark = localStorage.getItem('vm_dark') === '1';
+  if(isDark) { 
+    document.body.classList.add('dark'); 
+    document.documentElement.classList.add('dark');
+  }
+
+  // Load total words learned
+  const totalWords = VM.progress.total_words_learned || 0;
+  document.getElementById('totalWords').textContent = totalWords;
+  
+  // Estimate study time (2 minutes per word learned)
+  const minutes = totalWords * 2;
+  document.getElementById('studyTime').textContent = `${minutes} phút`;
+
+  // Check and update streak
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  let currentStreak = VM.progress.streak || 0;
+  let lastStudyDateStr = null;
+
+  if (VM.progress.last_study_date) {
+    lastStudyDateStr = new Date(VM.progress.last_study_date).toLocaleDateString('en-CA');
+  }
+
+  if (!lastStudyDateStr) {
+    currentStreak = 1;
+    VM.progress.streak = currentStreak;
+    VM.progress.last_study_date = new Date().toISOString();
+    await VM.saveProgress();
+  } else if (lastStudyDateStr !== todayStr) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = yesterday.toLocaleDateString('en-CA');
+
+    if (lastStudyDateStr === yesterdayStr) {
+      currentStreak += 1;
+    } else {
+      currentStreak = 1;
+    }
+    VM.progress.streak = currentStreak;
+    VM.progress.last_study_date = new Date().toISOString();
+    await VM.saveProgress();
+  }
+
+  document.getElementById('streakCount').textContent = currentStreak;
+
+  // Animate skill progress bars on load
+  setTimeout(() => {
+    document.querySelectorAll('.skill-progress-fill').forEach(bar => {
+      const target = bar.dataset.target;
+      bar.style.width = target + '%';
+    });
+  }, 200);
+
+  // Initialize Weekly Study Chart
+  const ctx = document.getElementById('weeklyChart').getContext('2d');
+  const isDarkTheme = document.body.classList.contains('dark');
+  const primaryColor = '#6C63FF';
+  const textColor = isDarkTheme ? '#94a3b8' : '#64748b';
+  const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
+
+  const weeklyData = [4, 8, 12, 6, 18, 14, 22];
+
+  const gradientFill = ctx.createLinearGradient(0, 0, 0, 300);
+  gradientFill.addColorStop(0, 'rgba(108, 99, 255, 0.25)');
+  gradientFill.addColorStop(0.5, 'rgba(0, 180, 216, 0.12)');
+  gradientFill.addColorStop(1, 'rgba(108, 99, 255, 0.01)');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'],
+      datasets: [{
+        label: 'Số từ đã học',
+        data: weeklyData,
+        borderColor: primaryColor,
+        backgroundColor: gradientFill,
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#ffffff',
+        pointBorderColor: primaryColor,
+        pointBorderWidth: 3,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        pointHoverBorderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: textColor, font: { weight: '600', size: 12 } }
+        },
+        y: {
+          grid: { color: gridColor, drawTicks: false },
+          ticks: { color: textColor, font: { weight: '600', size: 12 }, padding: 8 },
+          border: { dash: [4, 4] }
+        }
+      },
+      interaction: {
+        intersect: false,
+        mode: 'index'
+      }
+    }
+  });
+})();
+
+function logout(){ 
+  localStorage.removeItem('vm_token');
+  localStorage.removeItem('vm_user');
+  sessionStorage.removeItem('vm_pass');
+  window.location.href='index.html'; 
+}
 </script>
 </body>
 </html>

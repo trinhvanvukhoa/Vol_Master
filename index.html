@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VocabMaster - Học Từ Vựng Tiếng Anh</title>
+<title>Lixi Card - Học Từ Vựng Tiếng Anh</title>
 <meta name="description" content="Nền tảng học từ vựng tiếng Anh chuyên nghiệp.">
 <link rel="stylesheet" href="css/main.css">
 <!-- Professional Icons (Phosphor Icons) -->
@@ -120,8 +120,8 @@
 <div class="login-container">
   <div class="login-card glass-panel">
     <div class="login-logo">
-      <img src="asset/img/logo.png" alt="VocabMaster Logo" style="height: 72px; width: auto; object-fit: contain; border-radius: 16px; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;">
-      <h1>Vocab<span>Master</span></h1>
+      <img src="asset/img/logo.png" alt="Lixi Card Logo" style="height: 72px; width: auto; object-fit: contain; border-radius: 16px; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;">
+      <h1>Lixii<span> Card</span></h1>
       <p>Nền tảng học từ vựng chuyên nghiệp</p>
     </div>
 
@@ -254,7 +254,7 @@
   // If already logged in -> redirect
   (async () => {
     if(localStorage.getItem('vm_token')){
-      try { await Api.auth.me(); window.location.href='topics.html'; } catch { localStorage.removeItem('vm_token'); }
+      try { await Api.auth.me(); window.location.href='home.html'; } catch { localStorage.removeItem('vm_token'); }
     }
   })();
 
@@ -307,7 +307,7 @@
       localStorage.setItem('vm_token', result.token);
       localStorage.setItem('vm_user', JSON.stringify(result.user));
       sessionStorage.setItem('vm_pass', pass);
-      window.location.href='topics.html';
+      window.location.href='home.html';
     } catch(e) {
       showError(e.message || 'Email hoặc mật khẩu không chính xác');
       btn.innerHTML = ogHtml; 
@@ -333,7 +333,7 @@
       localStorage.setItem('vm_token', result.token);
       localStorage.setItem('vm_user', JSON.stringify(result.user));
       sessionStorage.setItem('vm_pass', pass);
-      window.location.href='topics.html';
+      window.location.href='home.html';
     } catch(e) {
       showError(e.message || 'Không thể tạo tài khoản');
       btn.innerHTML = ogHtml; 

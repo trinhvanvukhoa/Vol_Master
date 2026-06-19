@@ -1,7 +1,7 @@
 {
   "name": "hoc-tu-vung",
   "private": true,
-  "description": "VocabMaster — chạy lệnh từ thư mục gốc project",
+  "description": "Lixi Card — chạy lệnh từ thư mục gốc project",
   "scripts": {
     "start": "npm --prefix server start",
     "dev": "npm --prefix server run dev",

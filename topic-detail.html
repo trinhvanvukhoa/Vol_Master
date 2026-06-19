@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chi tiết Chủ đề - VocabMaster</title>
+<title>Chi tiết Chủ đề - Lixi Card</title>
 <link rel="stylesheet" href="css/main.css">
 <!-- Professional Icons (Phosphor Icons) -->
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -157,12 +157,7 @@
     border-color: rgba(255, 255, 255, 0.2);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
-  .detail-header:hover .detail-cover-wrap {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow:
-      0 12px 32px rgba(0, 0, 0, 0.12),
-      inset 0 1px 1px rgba(255, 255, 255, 0.75);
-  }
+
   .detail-cover-wrap img {
     width: 100%; height: 100%; object-fit: cover;
     display: block;
@@ -303,8 +298,7 @@
   .detail-header.has-cover .detail-title { text-shadow: 0 4px 18px rgba(0,0,0,0.08); }
   .detail-header.has-cover .detail-desc { color: var(--text); }
 
-  /* Slightly desaturate and scale down the image when header hovered to emphasize text */
-  .detail-header:hover .detail-cover-wrap img { transform: scale(0.98); filter: saturate(0.95) contrast(1.02); }
+
   .dark .detail-desc {
     color: rgba(255,255,255,0.7);
   }
@@ -373,11 +367,8 @@
     font-size: 0.94rem;
     letter-spacing: -0.1px;
   }
-  .btn-learn:hover {
-    background: #15803d;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
+  .btn-learn:hover { background: #15803d; }
+
   .learn-progress { position: absolute; left: 10px; right: 10px; bottom: -8px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 6px; overflow: hidden; }
   .learn-progress-fill { height:100%; width:0%; background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.12)); transition: width .45s ease; }
 
@@ -412,18 +403,10 @@
     cursor: pointer; transition: var(--transition);
     box-shadow: var(--shadow-xs);
   }
-  .btn-khac:hover {
-    background: var(--primary-light); color: var(--primary);
-    border-color: rgba(14,165,233,0.3); transform: translateY(-1px);
-  }
   .btn-khac i.chevron {
-    font-size: 0.85rem; transition: transform 0.22s ease;
+    font-size: 0.85rem;
   }
   .btn-khac[aria-expanded='true'] i.chevron { transform: rotate(180deg); }
-  .btn-khac[aria-expanded='true'] {
-    background: var(--primary-light); color: var(--primary);
-    border-color: rgba(14,165,233,0.25);
-  }
 
   /* ===== WORD CARD (base; grid overrides below) ===== */
   .word-card {
@@ -444,12 +427,7 @@
     background: rgba(0, 0, 0, 0.12);
     opacity: 0; transition: opacity 0.3s ease;
   }
-  .word-card:hover {
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(0, 0, 0, 0.04);
-    border-color: rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
-  }
-  .word-card:hover::before { opacity: 1; }
+
   .wc-img {
     width: 64px; height: 64px; border-radius: var(--radius-sm);
     object-fit: cover; background: var(--gradient-soft);
@@ -674,10 +652,6 @@
 
   /* ===== WORD GROUPING ===== */
   .word-card.selectable { cursor: pointer; user-select: none; }
-  .word-card.selectable:hover {
-    border-color: rgba(0, 0, 0, 0.12);
-    background: rgba(255, 255, 255, 0.65);
-  }
   .word-card.selected {
     border-color: rgba(0, 0, 0, 0.14) !important;
     background: rgba(255, 255, 255, 0.65) !important;
@@ -1451,21 +1425,7 @@
       transparent 56%
     );
   }
-  /* Hover — nổi lên nhẹ, border sáng hơn */
-  #wordList .word-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: rgba(14, 165, 233, 0.24) !important;
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10) !important;
-  }
-  .dark #wordList .word-card:hover {
-    border-color: rgba(255, 255, 255, 0.32) !important;
-    box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.5),
-      0 20px 52px rgba(0, 0, 0, 0.4),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.22),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.08),
-      inset 1.5px 0 1.5px rgba(255, 255, 255, 0.1) !important;
-  }
+
   #wordList .word-card::after {
     display: none !important;
   }
@@ -1537,6 +1497,8 @@
     color: #38bdf8;
     text-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
   }
+  #wordList .word-card:hover .wc-en-word { color: #F59E0B !important; }
+  .dark #wordList .word-card:hover .wc-en-word { color: #FBBF24 !important; }
 
   /* Nghĩa tiếng Việt — dưới tiếng Anh */
   #wordList .wc-vi-word {
@@ -1783,67 +1745,7 @@
     background: var(--bg);
   }
 
-  /* ===== Banner progress (glass chip) ===== */
-  .banner-progress-container {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: var(--td-glass-soft);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  }
-  .banner-progress-text {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 0.85rem;
-    font-weight: 700 !important;
-    font-family: 'Inter', sans-serif;
-  }
-  .progress-label {
-    color: var(--text-secondary);
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-  .pct-num {
-    color: var(--text);
-  }
-  .count-num {
-    color: var(--text-secondary);
-    font-weight: 800 !important;
-  }
-  .dark .count-num {
-    color: rgba(255, 255, 255, 0.6);
-  }
-  .banner-progress-track {
-    width: 100%;
-    height: 12px;
-    background: rgba(0, 0, 0, 0.08);
-    border-radius: 99px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-  }
-  .dark .banner-progress-track {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.05);
-  }
-  .banner-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #737373 0%, #404040 100%);
-    border-radius: 99px;
-    box-shadow: none;
-    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+
 
   /* ===== HEADER & NAVBAR GLASS (topic-detail) ===== */
   .topic-detail-page .navbar {
@@ -1878,6 +1780,13 @@
   .dark .btn-outline {
     background: rgba(38, 38, 38, 0.45) !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .btn-outline:hover {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
   }
   .btn-learn, .btn-khac {
     font-weight: 850 !important;
@@ -1944,12 +1853,7 @@
     z-index: 50 !important;
   }
 
-  #wordList .word-card:hover,
-  .dark #wordList .word-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: rgba(14, 165, 233, 0.24) !important;
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10) !important;
-  }
+
 
   #wordList .wc-media {
     grid-column: 1 !important;
@@ -2416,16 +2320,6 @@
         </div>
 
         <div class="detail-meta-block">
-          <div class="banner-progress-container">
-            <div class="banner-progress-text">
-              <span class="progress-label">Tiến độ</span>
-              <span class="pct-num" id="bannerProgressPct">0%</span>
-            </div>
-            <div class="count-num" id="bannerProgressCount" style="font-size:0.8rem;color:var(--text-muted);">Đang tải tiến trình...</div>
-            <div class="banner-progress-track">
-              <div class="banner-progress-fill" id="bannerProgressFill" style="width: 0%;"></div>
-            </div>
-          </div>
           <div class="stats-row">
             <div class="stat-item">
               <span class="val" id="statTotal"><i class="ph ph-cardholder" style="font-size:1.15rem; opacity:0.8;"></i> 0</span>
@@ -2862,16 +2756,6 @@
     document.getElementById('statTotal').innerHTML    = `<i class="ph ph-cardholder" style="font-size:1.15rem;opacity:0.8;margin-right:4px;vertical-align:-2px;"></i> ${totalWords}`;
     document.getElementById('statLearned').innerHTML  = `<i class="ph ph-check-circle" style="font-size:1.15rem;opacity:0.85;margin-right:4px;vertical-align:-2px;"></i> ${learned}`;
     document.getElementById('statProgress').innerHTML = `<i class="ph ph-sprout" style="font-size:1.15rem;opacity:0.85;margin-right:4px;vertical-align:-2px;"></i> ${pct}%`;
-
-    // Update banner glowing progress bar
-    try {
-      const bpf = document.getElementById('bannerProgressFill');
-      if (bpf) bpf.style.width = `${pct}%`;
-      const bpp = document.getElementById('bannerProgressPct');
-      if (bpp) bpp.textContent = `${pct}%`;
-      const bpc = document.getElementById('bannerProgressCount');
-      if (bpc) bpc.textContent = `${learned} / ${totalWords} từ đã học`;
-    } catch(e) {}
 
     try {
       const lf = document.getElementById('learnProgressFill');
@@ -3896,24 +3780,39 @@ Danh sách từ vựng của tôi:
     localStorage.setItem('vm_dark', isDark ? '1' : '0');
   });
   
-  // Actions dropdown toggle (updates aria-expanded)
+  // Actions dropdown toggle – hover instead of click
+  const actionsDropdown = document.querySelector('.actions-dropdown');
   const actionsToggle = document.getElementById('actionsToggle');
-  if (actionsToggle) {
-    actionsToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const m = document.getElementById('actionsMenu');
-      if (!m) return;
-      const isOpen = m.classList.toggle('open');
-      actionsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  const actionsMenu = document.getElementById('actionsMenu');
+  function openActionsDropdown() {
+    if (actionsMenu) actionsMenu.classList.add('open');
+    if (actionsToggle) actionsToggle.setAttribute('aria-expanded', 'true');
+  }
+  function closeActionsDropdown() {
+    if (actionsMenu) actionsMenu.classList.remove('open');
+    if (actionsToggle) actionsToggle.setAttribute('aria-expanded', 'false');
+  }
+  let actionsHoverTimer = null;
+  if (actionsDropdown) {
+    actionsDropdown.addEventListener('mouseenter', () => {
+      clearTimeout(actionsHoverTimer);
+      openActionsDropdown();
+    });
+    actionsDropdown.addEventListener('mouseleave', () => {
+      actionsHoverTimer = setTimeout(closeActionsDropdown, 200);
+    });
+  }
+  if (actionsMenu) {
+    actionsMenu.addEventListener('mouseenter', () => {
+      clearTimeout(actionsHoverTimer);
+    });
+    actionsMenu.addEventListener('mouseleave', () => {
+      actionsHoverTimer = setTimeout(closeActionsDropdown, 200);
     });
   }
   document.addEventListener('click', e => {
-    if(!e.target.closest('#actionsToggle') && !e.target.closest('#actionsMenu')) {
-      const m = document.getElementById('actionsMenu');
-      if(m) {
-        m.classList.remove('open');
-        if (actionsToggle) actionsToggle.setAttribute('aria-expanded', 'false');
-      }
+    if(!e.target.closest('.actions-dropdown')) {
+      closeActionsDropdown();
     }
     // Đóng menu nhóm khi click ra ngoài
     if (!e.target.closest('.btn-group-menu') && !e.target.closest('.group-card-panel')) {

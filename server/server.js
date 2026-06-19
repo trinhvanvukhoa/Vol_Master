@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // ─── Serve frontend static files ───
 app.get('/dashboard.html', (req, res) => {
-  res.redirect('/topics.html');
+  res.redirect('/home.html');
 });
 app.use(express.static(path.join(__dirname, '..')));
 
@@ -68,7 +68,7 @@ const { connectWithRetry } = require('./config/db');
 
 
     app.listen(PORT, () => {
-      console.log(`🚀 VocabMaster API running at http://localhost:${PORT}`);
+      console.log(`🚀 Lixi Card API running at http://localhost:${PORT}`);
       console.log(`📋 Endpoints:`);
       console.log(`   POST /api/auth/register`);
       console.log(`   POST /api/auth/login`);

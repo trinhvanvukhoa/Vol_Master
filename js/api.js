@@ -1,5 +1,5 @@
 // ============================================================
-// VocabMaster - API Client (Frontend ↔ Node.js Backend)
+// Lixi Card - API Client (Frontend ↔ Node.js Backend)
 // ============================================================
 
 const API_URL = 'http://localhost:3001/api';
